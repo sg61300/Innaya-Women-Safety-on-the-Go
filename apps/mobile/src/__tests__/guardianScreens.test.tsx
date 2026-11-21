@@ -253,10 +253,11 @@ test("guardian SOS patch prompt auto-dismisses to a plain 112 call after 5 s", a
   }
 });
 
-test("guardian profile: switch to My Safety updates the profile role and navigates home", async () => {
+test("guardian profile: switch to My Safety updates the profile role and routes through / (user gates incl. safety words)", async () => {
   const { getByTestId } = await mount(<GuardianProfile />);
   await press(getByTestId("guardian-switch-role"));
-  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/(user)/home"));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/"));
+  expect(mockReplace).not.toHaveBeenCalledWith("/(user)/home");
   expect(mockUpdateEq).toHaveBeenCalledWith("id", "g1");
 });
 

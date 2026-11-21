@@ -156,8 +156,10 @@ export default function GuardianProfileScreen() {
     const { data } = await supabase.auth.getUser();
     const uid = data?.user?.id;
     if (uid) await supabase.from("profiles").update({ role_last_used: "user" }).eq("id", uid);
-    set({ role: "user" });
-    router.replace("/(user)/home");
+    set({ role: "user", profile: { ...(useSession.getState().profile ?? {}), role_last_used: "user" } });
+    // Through "/" (was straight to home) so decideRoute runs the user gates:
+    // a user must never skip the safety words (founder 2026-11-21 spec).
+    router.replace("/");
   };
 
   return (

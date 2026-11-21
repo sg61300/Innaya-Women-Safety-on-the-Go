@@ -10,6 +10,7 @@ import { TextLink } from "../../src/components/TextLink";
 import { supabase } from "../../src/lib/supabase";
 import { events } from "../../src/lib/events";
 import { useSession } from "../../src/store/session";
+import { getSetupRole } from "../../src/lib/setupRole";
 import i18n from "../../src/i18n";
 
 type OtpType = "signup" | "recovery";
@@ -58,6 +59,10 @@ export default function Otp() {
     // on the next screen (the permissions screen was left with the keyboard open).
     Keyboard.dismiss();
     if (type === "recovery") router.replace({ pathname: "/(auth)/reset", params: { stage: "new" } });
+    // Founder 2026-11-21 "Shorter guardian setup": a guardian goes back through
+    // "/" so app/index.tsx writes her role to the new account and routes the
+    // guardian steps. The user path is unchanged.
+    else if ((await getSetupRole()) === "guardian") router.replace("/");
     else router.replace("/(setup)/permissions");
   }
 

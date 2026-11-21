@@ -46,7 +46,9 @@ describe("training-data consent (C7)", () => {
     expect(getByLabelText("Use my journey data to improve detection").props.value).toBe(false);
   });
 
-  it("Continue with the toggle off writes false, logs consent_c7, and routes home", async () => {
+  // Routes through "/" (was straight home) so decideRoute applies the safety-words
+  // gate; a user who set her words earlier lands on home from there.
+  it("Continue with the toggle off writes false, logs consent_c7, and routes back to /", async () => {
     const { getByTestId } = await renderIn();
     await act(async () => {
       fireEvent.press(getByTestId("training-continue"));
@@ -56,7 +58,7 @@ describe("training-data consent (C7)", () => {
     );
     expect(mockEq).toHaveBeenCalledWith("id", "u1");
     expect(mockLog).toHaveBeenCalledWith("consent_c7", { version: TERMS_VERSION, on: false });
-    expect(mockReplace).toHaveBeenCalledWith("/(user)/home");
+    expect(mockReplace).toHaveBeenCalledWith("/");
   });
 
   it("turning the toggle on writes consent_c7_training true", async () => {

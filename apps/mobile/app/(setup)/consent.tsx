@@ -73,7 +73,10 @@ export default function ConsentScreen() {
       if (error) throw error;
       await events.log("consent", { version: TERMS_VERSION });
       set({ profile: { ...(profile ?? {}), terms_version: TERMS_VERSION, terms_accepted_at: at } });
-      router.replace("/(setup)/training-consent");
+      // Founder 2026-11-21 "Shorter guardian setup": a guardian skips the training
+      // consent; "/" sends her on to trustees. The user path is unchanged.
+      if (useSession.getState().role === "guardian") router.replace("/");
+      else router.replace("/(setup)/training-consent");
     } catch (e) {
       setSaveErr(i18n.t("consent.saveError"));
       console.warn("[consent] save failed", (e as Error).message);

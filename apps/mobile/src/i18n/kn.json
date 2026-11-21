@@ -793,5 +793,18 @@
   "cancelFlow.simDone": "ಮುಗಿದಿದೆ",
   "cancelFlow.recording": "ರೆಕಾರ್ಡಿಂಗ್… {{n}}ಸೆ",
   "cancelFlow.uploadFailed": "ಅಪ್‌ಲೋಡ್ ವಿಫಲ. ಏನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "cancelFlow.notActive": "ಅಲಾರಂ ಇನ್ನು ಸಕ್ರಿಯವಾಗಿಲ್ಲ."
+  "cancelFlow.notActive": "ಅಲಾರಂ ಇನ್ನು ಸಕ್ರಿಯವಾಗಿಲ್ಲ.",
+  "setupRole.title": "How will you use INNAYA?",
+  "setupRole.sub": "You can switch later in Profile.",
+  "setupRole.userTitle": "Keep me safe",
+  "setupRole.userBody": "Plan safe journeys and choose guardians who watch over you.",
+  "setupRole.guardianTitle": "I am a guardian",
+  "setupRole.guardianBody": "Someone added you as her guardian. Watch over her when she travels.",
+  "guardianSetup.nameTitle": "What should we call you?",
+  "guardianSetup.nameSub": "Your name shows on your guardian profile.",
+  "guardianSetup.nameRequired": "Please enter your name.",
+  "guardianSetup.saveError": "Could not save. Check your connection and try again.",
+  "guardianSetup.continue": "Continue",
+  "guardianSetup.notificationsReason": "Requests to watch over her and alarms reach you as notifications. Allow them so you do not miss one.",
+  "profile.switchToGuardian": "Switch to Guardian"
 }

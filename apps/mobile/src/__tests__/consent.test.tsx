@@ -102,6 +102,18 @@ describe("consent (C1) gate", () => {
     expect(mockReplace).toHaveBeenCalledWith("/(setup)/training-consent");
   });
 
+  // Founder 2026-11-21 "Shorter guardian setup": a guardian skips training consent.
+  it("a guardian who agrees goes back to / (on to trustees), not to training-consent", async () => {
+    useSession.setState({ userId: "u1", profile: null, role: "guardian" });
+    const { getByTestId } = await renderIn();
+    await scrollToEnd(getByTestId);
+    await press(getByTestId("consent-check"));
+    await press(getByTestId("consent-agree"));
+    expect(mockReplace).toHaveBeenCalledWith("/");
+    expect(mockReplace).not.toHaveBeenCalledWith("/(setup)/training-consent");
+    useSession.setState({ role: "user" });
+  });
+
   it("does not save or navigate while the box is unchecked", async () => {
     const { getByTestId } = await renderIn();
     await press(getByTestId("consent-agree"));
