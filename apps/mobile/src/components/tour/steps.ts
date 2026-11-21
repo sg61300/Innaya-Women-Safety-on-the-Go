@@ -6,7 +6,9 @@ export type TourRoute =
   | "/(user)/home"
   | "/(user)/regions"
   | "/(user)/journey/new"
-  | "/(user)/simulate";
+  | "/(user)/simulate"
+  | "/(guardian)/trustees"
+  | "/(guardian)/profile";
 
 export type TourStep = {
   id: string;
@@ -46,3 +48,29 @@ export const TOUR_STEPS: TourStep[] = [
   // 2026-11-17 "guardians app can have their own separate intro."). The tour.guardians
   // copy stays in i18n for that intro.
 ];
+
+// Guardian intro (founder 2026-11-21 "Both", "First open, replay button"): its
+// own steps, seen key and Help button on the guardian side; the user tour above
+// is untouched. Copy lives in i18n `tour.<id>.*` and only describes what the
+// guardian screens do today. Steps with targetId "none" have no on-screen
+// target (the request sheet and the live view only exist during a journey), so
+// the card shows centred.
+const gstep = (id: string, route: TourRoute, targetId: string, emoji: string, tip: "above" | "below"): TourStep => ({
+  ...step(id, route, emoji, tip),
+  targetId,
+});
+
+export const GUARDIAN_TOUR_STEPS: TourStep[] = [
+  gstep("gTrustees", "/(guardian)/trustees", "guardianList", "👥", "below"),
+  gstep("gRequest", "/(guardian)/trustees", "none", "🙋", "below"),
+  gstep("gLive", "/(guardian)/trustees", "none", "📍", "below"),
+  gstep("gSos", "/(guardian)/trustees", "sos", "🆘", "above"),
+  gstep("gLoud", "/(guardian)/profile", "guardianLoud", "🔔", "below"),
+  gstep("gHelp", "/(guardian)/trustees", "guardianHelp", "❓", "below"),
+];
+
+export type TourKind = "user" | "guardian";
+export const TOURS: Record<TourKind, { steps: TourStep[]; seenKey: string }> = {
+  user: { steps: TOUR_STEPS, seenKey: "vaira.tourSeen" },
+  guardian: { steps: GUARDIAN_TOUR_STEPS, seenKey: "vaira.guardianTourSeen" },
+};

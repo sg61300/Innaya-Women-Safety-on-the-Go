@@ -6,7 +6,7 @@ import { ThemeProvider } from "../theme";
 // Pre-35 item C (R43): toggling "always alert me loudly" writes loud_override
 // to the profile (keeping the AsyncStorage cache), and a DB value is preferred
 // on mount.
-jest.mock("expo-router", () => ({ useRouter: () => ({ replace: jest.fn() }) }));
+jest.mock("expo-router", () => ({ useRouter: () => ({ replace: jest.fn(), navigate: jest.fn() }) }));
 jest.mock("@react-native-async-storage/async-storage", () =>
   require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
@@ -57,9 +57,12 @@ jest.mock("../lib/supabase", () => ({
 }));
 
 import GuardianProfile from "../../app/(guardian)/profile";
+// The loud-override card is a guardian intro target, so the screen renders inside
+// the TourProvider (as it does in the app, mounted at the root layout).
+import { TourProvider } from "../components/tour/TourProvider";
 
 const mount = async () => {
-  const u = await render(<ThemeProvider><GuardianProfile /></ThemeProvider>);
+  const u = await render(<ThemeProvider><TourProvider><GuardianProfile /></TourProvider></ThemeProvider>);
   await act(async () => {});
   return u;
 };

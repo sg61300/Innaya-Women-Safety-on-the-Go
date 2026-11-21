@@ -14,6 +14,7 @@ import { useSession } from "../../src/store/session";
 import { supabase } from "../../src/lib/supabase";
 import { ALARM_CHANNEL_ID } from "../../src/lib/permissions";
 import i18n from "../../src/i18n";
+import { TourTarget } from "../../src/components/tour/TourProvider";
 
 const LOUD_KEY = "vaira.guardian.loudOverride";
 
@@ -174,6 +175,7 @@ export default function GuardianProfileScreen() {
           <Text variant="bodyStrong" color="primary" testID="guardian-profile-phone">{phone || i18n.t("guardian.profile.notAdded")}</Text>
         </Card>
 
+        <TourTarget id="guardianLoud">
         <Card style={{ gap: 8 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
             <View style={{ flex: 1 }}>
@@ -188,6 +190,7 @@ export default function GuardianProfileScreen() {
             <Text testID="guardian-loud-dnd-denied" variant="caption" color={p.stateDanger}>{i18n.t("guardian.profile.dndDenied")}</Text>
           ) : null}
         </Card>
+        </TourTarget>
 
         <Button3D testID="guardian-switch-role" full icon={UserCog} label={i18n.t("guardian.profile.switchToMySafety")} onPress={switchToMySafety} />
       </View>

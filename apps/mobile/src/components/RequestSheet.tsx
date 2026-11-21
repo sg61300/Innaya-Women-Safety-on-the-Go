@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useGuardianUi } from "../store/guardianUi";
 import { View, Modal, Pressable } from "react-native";
 import * as Notifications from "expo-notifications";
 import { ChevronDown } from "lucide-react-native";
@@ -51,6 +52,13 @@ export function RequestSheet() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Tell the guardian side the sheet is open, so the guardian intro never
+  // starts over it and hides if it is running.
+  useEffect(() => {
+    useGuardianUi.setState({ requestOpen: !!req });
+  }, [req]);
+  useEffect(() => () => useGuardianUi.setState({ requestOpen: false }), []);
 
   const clear = () => {
     if (timer.current) clearTimeout(timer.current);

@@ -37,3 +37,31 @@ test("Done label comes from i18n on the last step (B1)", async () => {
   const { getByText } = await render(<ThemeProvider initial="midnight"><TourOverlay /></ThemeProvider>);
   getByText("DONE_I18N");
 });
+
+// Guardian intro safety (founder 2026-11-21 spec): its veil lets touches through
+// so SOS and the trustee cards under it stay usable; the user tour veil is
+// unchanged (no pointerEvents prop, blocks as before).
+test("guardian intro veil passes touches through; the user tour veil does not", async () => {
+  const { GUARDIAN_TOUR_STEPS } = require("../components/tour/steps");
+  const veils = (r: any) => {
+    const out: any[] = [];
+    const walk = (n: any) => {
+      if (!n || typeof n !== "object") return;
+      if (Array.isArray(n)) return n.forEach(walk);
+      const st = [n.props?.style].flat(Infinity).reduce((a: any, x: any) => ({ ...a, ...(x || {}) }), {});
+      if (st.backgroundColor === "rgba(12,10,30,0.6)") out.push(n);
+      walk(n.children);
+    };
+    walk(r.toJSON());
+    return out;
+  };
+  Object.assign(mockTour, { index: 1, rect: null, kind: "guardian", steps: GUARDIAN_TOUR_STEPS });
+  const g = await render(<ThemeProvider initial="midnight"><TourOverlay /></ThemeProvider>);
+  expect(veils(g).length).toBeGreaterThan(0);
+  for (const v of veils(g)) expect(v.props.pointerEvents).toBe("none");
+  g.unmount();
+  Object.assign(mockTour, { index: 1, rect: null, kind: "user", steps: undefined });
+  const u = await render(<ThemeProvider initial="midnight"><TourOverlay /></ThemeProvider>);
+  expect(veils(u).length).toBeGreaterThan(0);
+  for (const v of veils(u)) expect(v.props.pointerEvents).toBeUndefined();
+});

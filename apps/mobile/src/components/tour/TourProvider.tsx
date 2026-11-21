@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { View, Dimensions, findNodeHandle, type StyleProp, type ViewStyle } from "react-native";
 import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { TOUR_STEPS } from "./steps";
+import { TOURS, type TourKind, type TourStep } from "./steps";
 
 export type TourRect = { x: number; y: number; w: number; h: number };
 type Scroller = { scrollTo: (o: { y: number; animated?: boolean }) => void };
@@ -11,10 +11,18 @@ type TourContext = {
   active: boolean;
   index: number;
   rect: TourRect | null;
-  start: () => void;
+  // Which tour is running and its steps (user tour by default; the guardian
+  // intro is a separate step list with its own seen key).
+  kind: TourKind;
+  steps: TourStep[];
+  // Pass "guardian" for the guardian intro; anything else starts the user tour.
+  start: (kind?: TourKind | unknown) => void;
   next: () => void;
   prev: () => void;
   close: () => void;
+  // Hide the tour WITHOUT marking it seen (a safety screen or request took over;
+  // it can start again on a later first open).
+  dismiss: () => void;
   registerTarget: (id: string, ref: React.RefObject<View | null>) => void;
   registerScroller: (route: string, ref: React.RefObject<Scroller | null>) => void;
   // The targetId of the current step, so a TourTarget can re-measure itself when
@@ -32,8 +40,11 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   const targets = useRef(new Map<string, React.RefObject<View | null>>());
   const scrollers = useRef(new Map<string, React.RefObject<Scroller | null>>());
   const indexRef = useRef(0);
+  const kindRef = useRef<TourKind>("user");
+  const stepsOf = () => TOURS[kindRef.current].steps;
   const scrolledFor = useRef<number>(-1); // step we have already auto-scrolled, so we scroll once
   const [active, setActive] = useState(false);
+  const [kind, setKind] = useState<TourKind>("user");
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<TourRect | null>(null);
 
@@ -41,7 +52,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   // its screen so it comes into view before the spotlight settles on it.
   const scrollIntoView = useCallback((i: number, node: View) => {
     if (scrolledFor.current === i) return; // once per step
-    const scroller = scrollers.current.get(TOUR_STEPS[i].route)?.current;
+    const scroller = scrollers.current.get(stepsOf()[i].route)?.current;
     const handle = scroller ? findNodeHandle(scroller as unknown as number | React.Component) : null;
     if (!scroller || handle == null || typeof node.measureLayout !== "function") return;
     scrolledFor.current = i;
@@ -56,7 +67,10 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   // every 100 ms up to 10× until the target has a non-zero box. F6: once a box is
   // known, scroll it into view if it is off-screen, then keep the spotlight on it.
   const measure = useCallback((i: number, attempt = 0) => {
-    const step = TOUR_STEPS[i];
+    const step = stepsOf()[i];
+    if (!step) return;
+    // A step with no on-screen target shows its card centred straight away.
+    if (step.targetId === "none") { setRect(null); return; }
     const node = targets.current.get(step.targetId)?.current;
     if (node && typeof node.measureInWindow === "function") {
       node.measureInWindow((x, y, w, h) => {
@@ -84,9 +98,10 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   }, [scrollIntoView]);
 
   const goto = useCallback((to: number) => {
-    const clamped = Math.max(0, Math.min(to, TOUR_STEPS.length - 1));
-    const fromRoute = TOUR_STEPS[indexRef.current].route;
-    const toRoute = TOUR_STEPS[clamped].route;
+    const steps = stepsOf();
+    const clamped = Math.max(0, Math.min(to, steps.length - 1));
+    const fromRoute = steps[indexRef.current].route;
+    const toRoute = steps[clamped].route;
     // navigate (not push): reuses a route already in the stack instead of
     // stacking a new screen each step, so Back after "Done" returns to the
     // pre-tour screen rather than unwinding all 11 steps (B2).
@@ -98,15 +113,21 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     measure(clamped);
   }, [router, measure]);
 
-  const start = useCallback(() => {
+  const start = useCallback((arg?: unknown) => {
+    // Only the literal "guardian" starts the guardian intro; anything else (no
+    // argument, or a press event when start is passed straight to onPress)
+    // starts the user tour exactly as before.
+    const which: TourKind = arg === "guardian" ? "guardian" : "user";
+    kindRef.current = which;
     indexRef.current = 0;
     scrolledFor.current = -1;
-    router.navigate(TOUR_STEPS[0].route as never);
+    router.navigate(TOURS[which].steps[0].route as never);
+    setKind(which);
     setActive(true);
     setIndex(0);
     setRect(null);
     measure(0);
-    console.log("[tour] start");
+    console.log(which === "user" ? "[tour] start" : `[tour] start ${which}`);
   }, [router, measure]);
 
   const next = useCallback(() => goto(indexRef.current + 1), [goto]);
@@ -117,8 +138,12 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
 
   const close = useCallback(() => {
     setActive(false);
-    AsyncStorage.setItem("vaira.tourSeen", "1").catch((e) => console.warn("[tour] persist failed", e));
+    AsyncStorage.setItem(TOURS[kindRef.current].seenKey, "1").catch((e) => console.warn("[tour] persist failed", e));
     console.log("[tour] closed at", indexRef.current);
+  }, []);
+  const dismiss = useCallback(() => {
+    setActive(false);
+    console.log("[tour] dismissed at", indexRef.current, kindRef.current);
   }, []);
 
   const registerTarget = useCallback((id: string, ref: React.RefObject<View | null>) => {
@@ -128,10 +153,11 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     scrollers.current.set(route, ref);
   }, []);
 
-  const activeTargetId = active ? TOUR_STEPS[index]?.targetId ?? null : null;
+  const steps = TOURS[kind].steps;
+  const activeTargetId = active ? steps[index]?.targetId ?? null : null;
 
   return (
-    <Ctx.Provider value={{ active, index, rect, start, next, prev, close, registerTarget, registerScroller, activeTargetId, remeasure }}>
+    <Ctx.Provider value={{ active, index, rect, kind, steps, start, next, prev, close, dismiss, registerTarget, registerScroller, activeTargetId, remeasure }}>
       {children}
     </Ctx.Provider>
   );

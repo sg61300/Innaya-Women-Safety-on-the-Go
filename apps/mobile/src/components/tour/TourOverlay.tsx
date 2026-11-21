@@ -25,7 +25,13 @@ const COMPACT_SAVE = 2 * (16 - 10) + (8 - 4) + (6 - 2) + (14 - 8);
 const tr = (key: string) => i18n.t(key, { keySeparator: "." });
 
 export function TourOverlay() {
-  const { active, index, rect, next, prev, close } = useTour();
+  const tour = useTour();
+  const { active, index, rect, next, prev, close } = tour;
+  // The running tour's steps (user tour unless the guardian intro started).
+  const steps = tour.steps ?? TOUR_STEPS;
+  // Guardian intro: the veil lets touches through, so a safety action under it
+  // (SOS, a trustee card) is never blocked; only the card itself takes taps.
+  const passThrough = tour.kind === "guardian";
   const { p } = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = Dimensions.get("window");
@@ -52,8 +58,8 @@ export function TourOverlay() {
     })
   ).current;
 
-  const step = TOUR_STEPS[index];
-  const total = TOUR_STEPS.length;
+  const step = steps[index] ?? steps[0];
+  const total = steps.length;
   const isLast = index === total - 1;
 
   // The card's real size comes from layout, not a constant: its height varies
@@ -111,14 +117,14 @@ export function TourOverlay() {
       {/* Dim veil — four rectangles around the spotlight window, or full-screen */}
       {win ? (
         <>
-          <View style={{ position: "absolute", left: 0, top: 0, width, height: win.y, backgroundColor: VEIL }} />
-          <View style={{ position: "absolute", left: 0, top: win.y + win.h, width, height: Math.max(0, height - win.y - win.h), backgroundColor: VEIL }} />
-          <View style={{ position: "absolute", left: 0, top: win.y, width: win.x, height: win.h, backgroundColor: VEIL }} />
-          <View style={{ position: "absolute", left: win.x + win.w, top: win.y, width: Math.max(0, width - win.x - win.w), height: win.h, backgroundColor: VEIL }} />
+          <View pointerEvents={passThrough ? "none" : undefined} style={{ position: "absolute", left: 0, top: 0, width, height: win.y, backgroundColor: VEIL }} />
+          <View pointerEvents={passThrough ? "none" : undefined} style={{ position: "absolute", left: 0, top: win.y + win.h, width, height: Math.max(0, height - win.y - win.h), backgroundColor: VEIL }} />
+          <View pointerEvents={passThrough ? "none" : undefined} style={{ position: "absolute", left: 0, top: win.y, width: win.x, height: win.h, backgroundColor: VEIL }} />
+          <View pointerEvents={passThrough ? "none" : undefined} style={{ position: "absolute", left: win.x + win.w, top: win.y, width: Math.max(0, width - win.x - win.w), height: win.h, backgroundColor: VEIL }} />
           <Animated.View pointerEvents="none" style={[{ position: "absolute", left: win.x - 3, top: win.y - 3, width: win.w + 6, height: win.h + 6, borderRadius: 20, borderWidth: 2, borderColor: p.brandBright }, haloStyle]} />
         </>
       ) : (
-        <View style={{ position: "absolute", inset: 0, backgroundColor: VEIL }} />
+        <View pointerEvents={passThrough ? "none" : undefined} style={{ position: "absolute", inset: 0, backgroundColor: VEIL }} />
       )}
 
       {/* Tooltip card */}

@@ -1,12 +1,17 @@
 import { render, fireEvent, act, waitFor } from "@testing-library/react-native";
 import { Linking } from "react-native";
 import { ThemeProvider } from "../theme";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { TourProvider, useTour } from "../components/tour/TourProvider";
+import { useGuardianUi } from "../store/guardianUi";
 
 // ---- router ----
 const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
 let mockSearchParams: Record<string, string> = {};
+let mockPathname = "/trustees";
 jest.mock("expo-router", () => ({
+  usePathname: () => mockPathname,
   useRouter: () => ({ navigate: (...a: unknown[]) => mockNavigate(...a), replace: (...a: unknown[]) => mockReplace(...a), push: jest.fn() }),
   useLocalSearchParams: () => mockSearchParams,
 }));
@@ -108,8 +113,11 @@ import Monitor from "../../app/(guardian)/monitor/[journeyId]";
 
 // Render, then flush async effects (getUser / trustees / heartbeat) inside a
 // single act scope so nothing leaks into the next test (React 19 overlapping act).
+// Exposes the running tour for assertions (guardian intro tests).
+let tourApi: ReturnType<typeof useTour> | null = null;
+const TourProbe = () => { tourApi = useTour(); return null; };
 const mount = async (node: React.ReactElement) => {
-  const utils = await render(<ThemeProvider>{node}</ThemeProvider>);
+  const utils = await render(<ThemeProvider><TourProvider>{node}<TourProbe /></TourProvider></ThemeProvider>);
   await act(async () => {});
   return utils;
 };
@@ -119,8 +127,12 @@ const press = async (el: any) => {
   });
 };
 
-beforeEach(() => {
+beforeEach(async () => {
   jest.clearAllMocks();
+  // Most tests: the guardian intro was already seen, so no auto-start timer runs.
+  await AsyncStorage.setItem("vaira.guardianTourSeen", "1");
+  mockPathname = "/trustees";
+  tourApi = null;
   mockNotifCb = null;
   mockSearchParams = {};
   mockTrustees.mockResolvedValue([]);
@@ -197,11 +209,73 @@ test("trustees lists people and routes to the monitor screen on tap", async () =
   expect(mockNavigate).toHaveBeenCalledWith(expect.objectContaining({ pathname: "/(guardian)/monitor/[journeyId]", params: expect.objectContaining({ journeyId: "j1" }) }));
 });
 
-test("trustees shows and dismisses the first-time explainer", async () => {
-  const { getByTestId, queryByTestId } = await mount(<Trustees />);
-  expect(getByTestId("trustees-explainer")).toBeTruthy();
-  await press(getByTestId("trustees-explainer-close"));
-  await waitFor(() => expect(queryByTestId("trustees-explainer")).toBeNull());
+// Founder 2026-11-21 "Replace it" + "First open, replay button": the explainer
+// card is gone; the guardian intro starts once on first open and replays from Help.
+describe("guardian intro on trustees", () => {
+  const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 900)); });
+  test("the old explainer card is not shown", async () => {
+    const { queryByTestId } = await mount(<Trustees />);
+    expect(queryByTestId("trustees-explainer")).toBeNull();
+  });
+  test("first open (never seen) auto-starts the guardian intro, not the user tour", async () => {
+    await AsyncStorage.removeItem("vaira.guardianTourSeen");
+    await mount(<Trustees />);
+    await settle();
+    expect(tourApi?.active).toBe(true);
+    expect(tourApi?.kind).toBe("guardian");
+    expect(mockNavigate).toHaveBeenCalledWith("/(guardian)/trustees");
+  });
+  test("already seen: no auto-start", async () => {
+    await mount(<Trustees />);
+    await settle();
+    expect(tourApi?.active).toBe(false);
+  });
+  test("no auto-start while the request sheet is open (RequestSheet never covered)", async () => {
+    await AsyncStorage.removeItem("vaira.guardianTourSeen");
+    const { getByTestId } = await mount(<><Trustees /><RequestSheet /></>);
+    await act(async () => {
+      mockNotifCb?.({ notification: { request: { content: { data: { kind: "monitoring_request", journeyId: "j9", name: "Asha", time: "6 pm", from: "A", to: "B", minutes: 20 } } } } });
+    });
+    getByTestId("request-sheet");
+    expect(useGuardianUi.getState().requestOpen).toBe(true);
+    await settle();
+    expect(tourApi?.active).toBe(false);
+    getByTestId("request-sheet");
+    await press(getByTestId("request-decline"));
+  });
+  test("no auto-start while someone she protects is in an alarm", async () => {
+    await AsyncStorage.removeItem("vaira.guardianTourSeen");
+    mockTrustees.mockResolvedValue([
+      { contactId: "c1", ownerId: "o1", name: "Asha", tier: "primary", journey: { id: "j1", state: "EMERGENCY", from: "Home", to: "Work", startAt: "" } },
+    ]);
+    await mount(<Trustees />);
+    await settle();
+    expect(tourApi?.active).toBe(false);
+  });
+  test("no auto-start when a push already moved her off trustees", async () => {
+    await AsyncStorage.removeItem("vaira.guardianTourSeen");
+    mockPathname = "/monitor/j1";
+    await mount(<Trustees />);
+    await settle();
+    expect(tourApi?.active).toBe(false);
+  });
+  test("the Help button replays the guardian intro even after it was seen", async () => {
+    const { getByTestId } = await mount(<Trustees />);
+    expect(getByTestId("guardian-help").props.accessibilityLabel).toBe("Replay the guardian intro");
+    await press(getByTestId("guardian-help"));
+    expect(tourApi?.active).toBe(true);
+    expect(tourApi?.kind).toBe("guardian");
+  });
+  test("RequestSheet reports open/closed to the guardian side", async () => {
+    const { getByTestId } = await mount(<RequestSheet />);
+    expect(useGuardianUi.getState().requestOpen).toBe(false);
+    await act(async () => {
+      mockNotifCb?.({ notification: { request: { content: { data: { kind: "monitoring_request", journeyId: "j8", name: "Asha", time: "6 pm", from: "A", to: "B", minutes: 20 } } } } });
+    });
+    expect(useGuardianUi.getState().requestOpen).toBe(true);
+    await press(getByTestId("request-decline"));
+    await waitFor(() => expect(useGuardianUi.getState().requestOpen).toBe(false));
+  });
 });
 
 test("guardian SOS: raise → confirm → patch prompt → patch-in logs and dials 112", async () => {
