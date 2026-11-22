@@ -176,10 +176,10 @@ export default async function GuardianPage({ params, searchParams }: { params: P
   // ADR-043 I10: self-refresh while an alarm is live so the open cancel-request
   // card appears (and clears when resolved) without a manual reload.
   const liveAlarm = state === "EMERGENCY" || state === "CRITICAL" || state === "CANCEL_HOLD";
-  // First-visit explanation (founder 2026-11-21 "Both"). During a live alarm or
-  // when a vote / end-alarm card is shown it is a closed box below them and the
-  // status, so it never pushes a safety action down; otherwise it sits above
-  // the status.
+  // First-visit explanation (founder 2026-11-21 "Both", "Below status"). In the
+  // calm state it sits below her name and status; during a live alarm or when a
+  // vote / end-alarm card is shown it is a closed box at the end of the page,
+  // below them and the status, so it never pushes a safety action down.
   const introUrgent = liveAlarm || !!cancel || endShown;
 
   return (
@@ -192,10 +192,8 @@ export default async function GuardianPage({ params, searchParams }: { params: P
       )}
       {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}
       {cancel && <CancelRequestCard {...cancel} />}
-      {!introUrgent && <GuardianIntro urgent={false} />}
       {contactId && vapidPublicKey && <TurnOnAlerts token={token} publicKey={vapidPublicKey} />}
-      <GuardianStatus data={data} />
-      {introUrgent && <GuardianIntro urgent />}
+      <GuardianStatus data={data} intro={<GuardianIntro urgent={introUrgent} />} introAt={introUrgent ? "end" : "top"} />
     </>
   );
 }

@@ -56,8 +56,18 @@ describe("IntroView", () => {
 });
 
 // ---- placement on the real page ----
+// The mocked status view keeps the two real slots: introAt "top" renders the
+// intro right after her name + status strip, "end" after everything.
 jest.mock("@/app/g/[token]/GuardianStatus", () => ({
-  GuardianStatus: () => React.createElement("div", { id: "status" }),
+  GuardianStatus: ({ intro, introAt = "top" }: { intro?: React.ReactNode; introAt?: "top" | "end" }) =>
+    React.createElement(
+      "div",
+      { id: "status" },
+      React.createElement("span", { id: "status-strip" }),
+      introAt === "top" ? intro : null,
+      React.createElement("span", { id: "status-rest" }),
+      introAt === "end" ? intro : null
+    ),
   LinkExpired: () => React.createElement("div", { id: "expired" }),
 }));
 jest.mock("@/app/g/[token]/GuardianIntro", () => ({
@@ -100,17 +110,21 @@ describe("page placement", () => {
   });
   const pos = (h: string, s: string) => h.indexOf(s);
 
-  test("calm journey: the explanation (first-visit) sits above the status", async () => {
+  // Founder 2026-11-21 "Below status": calm = below her name + status strip,
+  // before the rest of the page.
+  test("calm journey: the explanation (first-visit) sits below her name + status, above the rest", async () => {
     const h = await render(signGuardianToken("j1", "c1"));
     expect(h).toContain('data-urgent="false"');
-    expect(pos(h, 'id="intro"')).toBeLessThan(pos(h, 'id="status"'));
+    expect(h.match(/id="intro"/g)).toHaveLength(1);
+    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status-strip"'));
+    expect(pos(h, 'id="intro"')).toBeLessThan(pos(h, 'id="status-rest"'));
   });
-  test.each(["EMERGENCY", "CRITICAL", "CANCEL_HOLD"])("live alarm (%s): collapsed and below the status", async (st) => {
+  test.each(["EMERGENCY", "CRITICAL", "CANCEL_HOLD"])("live alarm (%s): collapsed and below everything", async (st) => {
     setState(st);
     const h = await render(signGuardianToken("j1", "c1"));
     expect(h).toContain('data-urgent="true"');
     expect(h.match(/id="intro"/g)).toHaveLength(1);
-    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status"'));
+    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status-rest"'));
   });
   test("vote card present: collapsed and below the vote card and the status", async () => {
     tables.cancel_requests = openReq;
@@ -119,7 +133,7 @@ describe("page placement", () => {
     expect(card).toBeGreaterThan(-1);
     expect(h).toContain('data-urgent="true"');
     expect(pos(h, 'id="intro"')).toBeGreaterThan(card);
-    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status"'));
+    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status-rest"'));
   });
   test("end-alarm card present: collapsed and below it", async () => {
     mockEnd = { ok: true };
@@ -128,9 +142,52 @@ describe("page placement", () => {
     expect(end).toBeGreaterThan(-1);
     expect(h).toContain('data-urgent="true"');
     expect(pos(h, 'id="intro"')).toBeGreaterThan(end);
+    expect(pos(h, 'id="intro"')).toBeGreaterThan(pos(h, 'id="status-rest"'));
   });
   test("expired link: no explanation", async () => {
     const h = await render(signGuardianToken("j1", "c1") + "x");
     expect(h).not.toContain('id="intro"');
+  });
+});
+
+// ---- the real status view: where each slot lands, and the page's own look ----
+describe("GuardianStatus intro slot (real markup)", () => {
+  const { GuardianStatus } = jest.requireActual("@/app/g/[token]/GuardianStatus");
+  const data = {
+    name: "Priya", phone: "9876543210", fromLabel: "A", toLabel: "B", state: "SAFE", archived: false, live: true,
+    loc: null, battery: 0.8, lastContactTs: null, frames: [], frameError: false, history: [], mapEmbedSrc: null, mapLink: null,
+  };
+  const intro = React.createElement("div", { id: "slot" });
+  const at = (h: string, s: string) => h.indexOf(s);
+  test("top: below her name and the status strip, above the summary, inside the page shell", () => {
+    const h = renderToStaticMarkup(React.createElement(GuardianStatus, { data, intro, introAt: "top" }));
+    expect(at(h, 'id="slot"')).toBeGreaterThan(at(h, "g-hero__name"));
+    expect(at(h, 'id="slot"')).toBeGreaterThan(at(h, 'data-testid="state-banner"'));
+    expect(at(h, 'id="slot"')).toBeLessThan(at(h, 'class="g-summary"'));
+    expect(at(h, 'id="slot"')).toBeGreaterThan(at(h, 'class="g-shell"'));
+    expect(at(h, 'id="slot"')).toBeLessThan(at(h, "</main>"));
+  });
+  test("end: after the timeline and the footer links, still inside the page shell", () => {
+    const h = renderToStaticMarkup(React.createElement(GuardianStatus, { data, intro, introAt: "end" }));
+    expect(at(h, 'id="slot"')).toBeGreaterThan(at(h, "g-disclaimer-trigger"));
+    expect(at(h, 'id="slot"')).toBeGreaterThan(at(h, "g-timeline"));
+    expect(at(h, 'id="slot"')).toBeLessThan(at(h, "</main>"));
+  });
+  test("no intro given: nothing extra rendered", () => {
+    const h = renderToStaticMarkup(React.createElement(GuardianStatus, { data }));
+    expect(h).not.toContain('id="slot"');
+  });
+});
+
+describe("IntroView uses the page's own classes (no hard-coded light colours)", () => {
+  const noop = () => {};
+  test.each(["open", "link", "collapsed"] as const)("%s", (mode) => {
+    const h = renderToStaticMarkup(<IntroView mode={mode} onDone={noop} onAgain={noop} />);
+    expect(h).not.toMatch(/#fff|#ffffff|#1f2937|#374151|#d1d5db|background:/i);
+    if (mode !== "link") expect(h).toContain("g-card");
+  });
+  test("Got it reuses the page's ghost button", () => {
+    const h = renderToStaticMarkup(<IntroView mode="open" onDone={noop} onAgain={noop} />);
+    expect(h).toMatch(/class="g-btn g-btn--ghost[^"]*"[^>]*data-testid="guardian-intro-done"|data-testid="guardian-intro-done"[^>]*class="g-btn g-btn--ghost/);
   });
 });

@@ -2,6 +2,7 @@
 // a small inline script drives the live "updated Ns ago" ticker, and the
 // 3 s / 10 s poll stays on <meta http-equiv="refresh">. Reused by the real
 // page (DB-backed) and the dev-only fixture route.
+import type { ReactNode } from "react";
 
 export type GuardianData = {
   name: string;
@@ -77,7 +78,10 @@ function stripCopy(d: GuardianData) {
   }
 }
 
-export function GuardianStatus({ data }: { data: GuardianData }) {
+// intro: the first-visit explanation (GuardianIntro). introAt "top" places it
+// first in the content, right below her name and the status strip (calm);
+// "end" places it last, below everything (live alarm / vote / end-alarm card).
+export function GuardianStatus({ data, intro, introAt = "top" }: { data: GuardianData; intro?: ReactNode; introAt?: "top" | "end" }) {
   const d = data;
   const colour = d.archived ? ARCHIVED_COLOUR : STATE_COLOUR[d.state] ?? ARCHIVED_COLOUR;
   const darkText = !d.archived && d.state === "AMBER";
@@ -143,6 +147,7 @@ export function GuardianStatus({ data }: { data: GuardianData }) {
       </section>
 
       <div className="g-wrap">
+        {introAt === "top" && intro}
         <section className="g-summary" aria-label="Journey summary">
           <div className="g-summary__lead"><span className="g-summary__eyebrow">Journey overview</span><strong>{d.state === "IDLE" ? "No active journey" : `${label} journey`}</strong><span>{d.lastContactTs ? `Last contact ${ago(d.lastContactTs)}` : "Waiting for the first signal"}</span></div>
           <div className="g-summary__stats"><div><span>Battery</span><strong>{d.battery == null ? "—" : `${Math.round(d.battery * 100)}%`}</strong></div><div><span>Updates</span><strong>{d.live ? "Live" : "Paused"}</strong></div></div>
@@ -223,6 +228,7 @@ export function GuardianStatus({ data }: { data: GuardianData }) {
 
         <p className="g-misuse">Shared with you to help her. Please do not forward this link. <a href="mailto:abuse@example.com">Report misuse</a></p>
         <a className="g-disclaimer-trigger" href="#g-disclaimer-dialog">Privacy &amp; legal notice</a>
+        {introAt === "end" && intro}
       </div>
 
       <div id="g-disclaimer-dialog" className="g-disclaimer" role="dialog" aria-modal="true" aria-labelledby="g-disclaimer-title">
@@ -400,6 +406,19 @@ function GuardianStyle() {
 .g-disclaimer:target{display:grid;}
 .g-disclaimer__panel{width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(20,10,18,.28);}
 .g-disclaimer__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.g-disclaimer__eyebrow{display:block;color:var(--brand-b);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-disclaimer h2{margin:4px 0 0;font-family:var(--serif);font-size:27px;line-height:1.1}.g-disclaimer p{font-size:14px;line-height:1.55;color:var(--muted)}.g-disclaimer ul{margin:14px 0;padding-left:20px;color:var(--ink)}.g-disclaimer li{padding:4px 0;font-size:13.5px;line-height:1.45}.g-disclaimer__fine{font-size:12px!important}.g-disclaimer__close{color:var(--muted);font-size:28px;line-height:1;text-decoration:none;padding:0 2px}.g-disclaimer__done{width:100%;margin-top:6px;}
+
+/* first-visit explanation (GuardianIntro), founder 2026-11-21 "Match the dark page" */
+.g-intro{grid-column:1 / -1;}
+.g-intro .g-h2{margin-bottom:10px;}
+.g-intro__lines{margin:0 0 14px;padding-left:20px;color:var(--ink);}
+.g-intro__lines li{font-size:14.5px;line-height:1.5;margin:0 0 8px;}
+.g-intro__lines li::marker{color:var(--champagne);}
+.g-intro__done{width:100%;}
+.g-intro__summary{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px;display:flex;align-items:center;}
+.g-intro__body{margin-top:10px;}
+.g-intro__body .g-intro__lines{margin-bottom:0;}
+.g-intro--link{margin:-4px 0;}
+.g-intro__again{min-height:44px;padding:8px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
 /* link-expired card */
 .g-empty{text-align:center;padding:30px 22px;}

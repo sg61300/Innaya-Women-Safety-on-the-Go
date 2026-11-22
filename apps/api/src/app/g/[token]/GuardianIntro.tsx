@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 // First-visit explanation of the guardian page (founder 2026-11-21 "Both",
 // "First open, replay button"). Shown open on the first visit per browser
 // (localStorage) until "Got it"; afterwards a small "What is this page?" button
-// shows it again. During a live alarm, a vote card or the end-alarm card it is
-// always a closed <details> placed below those cards and the status, so it
-// never pushes a safety action down. Plain copy, true to what this page does.
+// shows it again. Founder 2026-11-21 "Below status": in the calm state it sits
+// below her name and status. During a live alarm, a vote card or the end-alarm
+// card it is always a closed <details> at the end of the page, below those cards
+// and the status, so it never pushes a safety action down. Plain copy, true to
+// what this page does.
 
 export const INTRO_SEEN_KEY = "innaya.guardianIntroSeen";
 
@@ -30,14 +32,16 @@ export const INTRO_LINES = [
 ];
 export const INTRO_AGAIN = "What is this page?";
 
-const box = { margin: 16, padding: 16, border: "1px solid #d1d5db", borderRadius: 12, background: "#fff" } as const;
-const text = { font: "15px/1.5 system-ui", color: "#374151", margin: "0 0 8px" } as const;
-
+// Founder 2026-11-21 "Match the dark page": the explanation is rendered inside
+// the guardian page shell and uses its own classes and tokens (.g-card, .g-h2,
+// .g-btn--ghost, --ink / --muted / --card, the page fonts and radius), so it
+// follows the page in its dark scheme (and its light scheme). Styles live in
+// GuardianStyle (GuardianStatus.tsx), next to the rest of the page.
 function Lines() {
   return (
-    <ul data-testid="guardian-intro-lines" style={{ margin: "0 0 4px", paddingLeft: 20 }}>
+    <ul data-testid="guardian-intro-lines" className="g-intro__lines">
       {INTRO_LINES.map((l) => (
-        <li key={l} style={text}>{l}</li>
+        <li key={l}>{l}</li>
       ))}
     </ul>
   );
@@ -47,26 +51,24 @@ export function IntroView({ mode, onDone, onAgain }: { mode: IntroMode; onDone: 
   if (mode === "pending") return null;
   if (mode === "collapsed")
     return (
-      // Bottom margin keeps the box clear of the fixed mobile call bar (.g-sticky)
-      // when scrolled to the end of the page.
-      <details data-testid="guardian-intro" data-mode="collapsed" style={{ ...box, marginBottom: 160 }}>
-        <summary style={{ font: "600 15px system-ui", color: "#1f2937", cursor: "pointer", minHeight: 24 }}>{INTRO_AGAIN}</summary>
-        <div style={{ marginTop: 12 }}><Lines /></div>
+      <details data-testid="guardian-intro" data-mode="collapsed" className="g-card g-intro">
+        <summary className="g-intro__summary">{INTRO_AGAIN}</summary>
+        <div className="g-intro__body"><Lines /></div>
       </details>
     );
   if (mode === "link")
     return (
-      <div data-testid="guardian-intro" data-mode="link" style={{ margin: "8px 16px" }}>
-        <button type="button" onClick={onAgain} style={{ minHeight: 44, padding: "10px 0", font: "600 15px system-ui", color: "#1f2937", background: "none", border: 0, textDecoration: "underline", cursor: "pointer" }}>
+      <div data-testid="guardian-intro" data-mode="link" className="g-intro g-intro--link">
+        <button type="button" onClick={onAgain} className="g-intro__again">
           {INTRO_AGAIN}
         </button>
       </div>
     );
   return (
-    <section data-testid="guardian-intro" data-mode="open" aria-labelledby="guardian-intro-title" style={box}>
-      <h2 id="guardian-intro-title" style={{ font: "700 18px system-ui", color: "#111827", margin: "0 0 10px" }}>{INTRO_TITLE}</h2>
+    <section data-testid="guardian-intro" data-mode="open" aria-labelledby="guardian-intro-title" className="g-card g-intro">
+      <h2 id="guardian-intro-title" className="g-h2">{INTRO_TITLE}</h2>
       <Lines />
-      <button type="button" data-testid="guardian-intro-done" onClick={onDone} style={{ width: "100%", minHeight: 48, padding: 12, font: "700 16px system-ui", color: "#fff", background: "#1f2937", border: 0, borderRadius: 8, cursor: "pointer" }}>
+      <button type="button" data-testid="guardian-intro-done" onClick={onDone} className="g-btn g-btn--ghost g-intro__done">
         Got it
       </button>
     </section>
