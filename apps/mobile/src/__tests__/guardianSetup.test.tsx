@@ -102,10 +102,12 @@ describe("guardian name step", () => {
 });
 
 describe("guardian notifications step", () => {
-  test("title is Notifications and a single step shows no progress dot", async () => {
-    const { getAllByText, queryByText, queryByTestId } = await mount(<GuardianNotifications />);
-    // Screen title + the card title (perm.notifications.title) both read "Notifications".
-    expect(getAllByText("Notifications")).toHaveLength(2);
+  test("screen title differs from the card title and a single step shows no progress dot", async () => {
+    const { getAllByText, getByText, queryByText, queryByTestId } = await mount(<GuardianNotifications />);
+    // Founder 2026-11-22 "Change screen title": screen title is its own line,
+    // the card title (perm.notifications.title) alone reads "Notifications".
+    getByText("Get her requests and alarms");
+    expect(getAllByText("Notifications")).toHaveLength(1);
     expect(queryByText("A few permissions")).toBeNull();
     expect(queryByTestId("perm-progress")).toBeNull();
   });

@@ -833,7 +833,7 @@
   "guardianSetup.nameRequired": "Please enter your name.",
   "guardianSetup.saveError": "Could not save. Check your connection and try again.",
   "guardianSetup.continue": "Continue",
-  "guardianSetup.notificationsTitle": "Notifications",
+  "guardianSetup.notificationsTitle": "Get her requests and alarms",
   "guardianSetup.notificationsReason": "Requests to watch over her and alarms reach you as notifications. Allow them so you do not miss one.",
   "profile.switchToGuardian": "Switch to Guardian",
   "guardian.help": "Replay the guardian intro"
