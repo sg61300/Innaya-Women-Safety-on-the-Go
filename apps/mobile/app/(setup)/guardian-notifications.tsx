@@ -45,7 +45,7 @@ export default function GuardianNotifications() {
       testID="guardian-notifications-screen"
       header={
         <View style={{ paddingTop: 40, paddingBottom: 24 }}>
-          <Text variant="display">{i18n.t("perm.title")}</Text>
+          <Text variant="display">{i18n.t("guardianSetup.notificationsTitle")}</Text>
         </View>
       }
     >

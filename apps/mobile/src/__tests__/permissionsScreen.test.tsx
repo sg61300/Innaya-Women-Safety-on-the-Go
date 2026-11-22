@@ -191,3 +191,10 @@ it("defers the final navigation until the app returns to the foreground", async 
     if (orig) Object.defineProperty(AppState, "currentState", orig);
   }
 });
+
+// The 5-step user permissions keep their progress dots (only a single-step
+// screen hides them, founder 2026-11-21 guardian notifications reading).
+test("the user permissions steps still show the progress dots", async () => {
+  const { getByTestId } = await renderScreen();
+  getByTestId("perm-progress");
+});

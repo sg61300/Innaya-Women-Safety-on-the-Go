@@ -102,6 +102,13 @@ describe("guardian name step", () => {
 });
 
 describe("guardian notifications step", () => {
+  test("title is Notifications and a single step shows no progress dot", async () => {
+    const { getAllByText, queryByText, queryByTestId } = await mount(<GuardianNotifications />);
+    // Screen title + the card title (perm.notifications.title) both read "Notifications".
+    expect(getAllByText("Notifications")).toHaveLength(2);
+    expect(queryByText("A few permissions")).toBeNull();
+    expect(queryByTestId("perm-progress")).toBeNull();
+  });
   test("Allow asks only for notifications, then returns to / (terms or trustees next)", async () => {
     mockRequestStep.mockResolvedValue("granted");
     const { getByTestId } = await mount(<GuardianNotifications />);
