@@ -304,14 +304,16 @@ function GuardianStyle() {
     <style
       dangerouslySetInnerHTML={{
         __html: `
-.g-shell{
+.g-shell,.g-top{
   --ink:#1F1B2E;--muted:#6B667A;--ground:#FBF7F2;--card:#FFFFFF;--line:#ECE4D8;
   --plum:#241019;--plum-2:#180D14;--rose:#C98E7A;--rose-line:rgba(201,160,99,0.28);
   --champagne:#C9A063;--champ-lite:#E6C79A;--ivory:#F3ECE4;
   --brand-a:#F250A6;--brand-b:#A85BD8;--brand-c:#E7B65C;--radius:16px;
-  --brand-ink:#8E44C4;
+  --brand-ink:#8E44C4;--ok:#065F46;--bad:#B91C1C;
   --sans:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Playfair Display","Cormorant Garamond","Georgia",serif;
+}
+.g-shell{
   margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 .g-shell *{box-sizing:border-box;}
 .g-shell a{color:inherit;}
@@ -421,6 +423,28 @@ function GuardianStyle() {
 .g-intro--link{margin:-4px 0;}
 .g-intro__again{min-height:44px;padding:8px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
+/* vote + end-alarm cards above the hero, founder 2026-11-22 "Restyle to dark": page tokens, both schemes */
+.g-top{display:flow-root;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.g-top *{box-sizing:border-box;}
+.g-vote,.g-end{margin:16px;padding:16px;border-radius:18px;background:var(--card);color:var(--ink);}
+.g-vote{border:2px solid var(--bad);}
+.g-vote--closed{border-color:var(--muted);}
+.g-vote__title{margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink);}
+.g-vote__body{margin:0 0 12px;font-size:14px;color:var(--ink);}
+.g-vote__media{display:block;width:100%;border-radius:8px;margin-bottom:12px;}
+.g-vote__status{margin:0;font-size:15px;font-weight:600;color:var(--ink);}
+.g-vote__status--ok{margin:15px 0;color:var(--ok);}
+.g-vote__status--bad{margin:15px 0;color:var(--bad);}
+.g-vote__buttons,.g-end__row{display:flex;gap:12px;flex-wrap:wrap;}
+.g-end{border:2px solid var(--ink);}
+.g-end__cell{flex:1;min-width:140px;}
+.g-end__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:14px;font:700 16px var(--sans);line-height:1.25;text-align:center;border-radius:8px;text-decoration:none;border:0;cursor:pointer;}
+.g-end__btn--primary{color:var(--card);background:var(--ink);}
+.g-end__btn--secondary{color:var(--ink);background:transparent;border:2px solid var(--ink);}
+.g-end__btn--closed{color:var(--muted);background:var(--ground);border:1px solid var(--line);cursor:default;}
+.g-end__question{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--ink);}
+.g-end__line{margin:8px 0 0;font-size:14px;color:var(--muted);}
+
 /* link-expired card */
 .g-empty{text-align:center;padding:30px 22px;}
 .g-empty__title{margin:0 0 8px;font-family:var(--serif);font-size:26px;font-weight:700;}
@@ -448,7 +472,7 @@ function GuardianStyle() {
 
 /* dark scheme: products-site dark tokens */
 @media (prefers-color-scheme:dark){
-  .g-shell{--ground:#0B0A0C;--card:#170F14;--line:#392A33;--ink:#F3ECE4;--muted:#B7ABB6;--brand-ink:#A85BD8;}
+  .g-shell,.g-top{--ground:#0B0A0C;--card:#170F14;--line:#392A33;--ink:#F3ECE4;--muted:#B7ABB6;--brand-ink:#A85BD8;--ok:#3FA37C;--bad:#E76F51;}
   /* founder 2026-11-22 "Fix in this branch now": the overview box had a fixed light gradient under light dark-scheme text */
   .g-summary{background:var(--card);}
   .g-summary__stats div{background:var(--ground);}

@@ -37,7 +37,7 @@ export default async function GuardianPage({ params, searchParams }: { params: P
     const old = verifyGuardianTokenAnyAge(token);
     const endCheck = old?.contactId ? await guardianEndCheck(admin(), old.journeyId, old.contactId).catch(() => null) : null;
     const endShown = endCheck?.ok || endCheck?.reason === "window_closed";
-    return endShown ? <><GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} /><LinkExpired /></> : <LinkExpired />;
+    return endShown ? <><div className="g-top"><GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} /></div><LinkExpired /></> : <LinkExpired />;
   }
   const { journeyId, contactId } = guardian;
 
@@ -190,8 +190,14 @@ export default async function GuardianPage({ params, searchParams }: { params: P
           Silent alert — no siren on her phone. Her location, frames and audio are live for you.
         </div>
       )}
-      {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}
-      {cancel && <CancelRequestCard {...cancel} />}
+      {/* Founder 2026-11-22 "Restyle to dark": the end-alarm and vote cards sit on the page ground
+          and use its tokens (.g-top in GuardianStyle), in the dark and the light scheme. */}
+      {(endShown || cancel) && (
+        <div className="g-top">
+          {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}
+          {cancel && <CancelRequestCard {...cancel} />}
+        </div>
+      )}
       {contactId && vapidPublicKey && <TurnOnAlerts token={token} publicKey={vapidPublicKey} />}
       <GuardianStatus data={data} intro={<GuardianIntro urgent={introUrgent} />} introAt={introUrgent ? "end" : "top"} />
     </>
