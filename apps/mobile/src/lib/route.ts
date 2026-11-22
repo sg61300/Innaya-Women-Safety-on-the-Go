@@ -3,6 +3,7 @@
 // with the language gate added in Task 16b (ADR-018).
 export type RouteProfile = {
   name?: string | null;
+  age?: number | null;
   terms_version?: string | null;
   consent_c7_answered_at?: string | null;
   role_last_used?: string | null;
@@ -40,6 +41,14 @@ export function decideRoute(
   // at safety-words. Safety words are mandatory for the user path, so a
   // non-guardian is gated on the device-local flag before reaching home.
   if (guardian) return "/(guardian)/trustees";
+  // Founder 2026-11-21 "Run full user setup": the user path needs the full
+  // user setup (permissions, then the profile with her guardians). profiles.age
+  // is written only by the setup profile save (saveProfile; required by
+  // profileSchema since the first version), so a null age means that setup was
+  // never done, e.g. a guardian-only account (guardian setup writes only the
+  // name) that tapped "Switch to My Safety". Users who finished setup have an
+  // age and are not affected.
+  if (profile.age == null) return "/(setup)/permissions";
   if (!profile.consent_c7_answered_at) return "/(setup)/training-consent";
   // ADR-043 rule 10: the emergency password is retired, so device safety words
   // are the only remaining user-path gate before home.

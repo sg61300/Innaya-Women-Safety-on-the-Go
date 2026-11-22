@@ -47,6 +47,48 @@ export default function Profile() {
   const loaded = useRef(false);
   const dirty = useRef(false);
 
+  // Founder 2026-11-21 "Run full user setup": an account that already exists (a
+  // guardian-only account switching to My Safety) may already have a name and
+  // its own contacts. saveProfile deletes every contact of hers that is not in
+  // the list it is given, so the saved contacts are loaded into the form first
+  // and Save is refused until that load has succeeded. Loaded contacts are only
+  // ever added (by phone) to what is on screen; the name fills only an empty field.
+  const existingOk = useRef(false);
+  const formRef = useRef(form);
+  formRef.current = form;
+  async function loadExisting(): Promise<{ ok: boolean; added: number }> {
+    try {
+      const { data } = await supabase.auth.getUser();
+      const uid = data.user?.id;
+      if (!uid) return { ok: false, added: 0 };
+      const [prof, cons] = await Promise.all([
+        supabase.from("profiles").select("name").eq("id", uid).maybeSingle(),
+        supabase.from("contacts").select("name, phone, email, tier, position").eq("owner_id", uid),
+      ]);
+      if ((cons as { error?: unknown })?.error) return { ok: false, added: 0 };
+      const name = ((prof as { data?: { name?: string | null } | null })?.data?.name ?? "").trim();
+      const rows = ((cons as { data?: unknown })?.data ?? []) as { name?: string | null; phone?: string | null; email?: string | null; tier?: string | null; position?: number | null }[];
+      const saved: EditableContact[] = (Array.isArray(rows) ? rows : [])
+        .filter((r) => !!r?.phone)
+        .sort((a, b) => (a.tier === b.tier ? (a.position ?? 0) - (b.position ?? 0) : a.tier === "primary" ? -1 : 1))
+        .map((r) => ({ name: r.name ?? "", phone: r.phone as string, email: r.email ?? "", tier: r.tier === "buffer" ? "buffer" : "primary" }));
+      const onScreen = new Set(formRef.current.contacts.map((c) => c.phone));
+      const added = saved.filter((c) => !onScreen.has(c.phone)).length;
+      setForm((f) => {
+        const have = new Set(f.contacts.map((c) => c.phone));
+        const extra = saved.filter((c) => !have.has(c.phone));
+        if (!extra.length && (f.name.trim() || !name)) return f;
+        return { ...f, name: f.name.trim() ? f.name : name, contacts: [...f.contacts, ...extra] };
+      });
+      existingOk.current = true;
+      if (saved.length) console.log("[profile] loaded saved contacts", saved.length);
+      return { ok: true, added };
+    } catch (e) {
+      console.warn("[profile] loading saved contacts failed", (e as Error)?.message);
+      return { ok: false, added: 0 };
+    }
+  }
+
   // Restore any autosaved draft once, then persist on every change.
   useEffect(() => {
     AsyncStorage.getItem(DRAFT_KEY)
@@ -59,6 +101,8 @@ export default function Profile() {
       .catch(() => {})
       .finally(() => {
         loaded.current = true;
+        // After the draft, so the saved contacts are added to it, not replaced by it.
+        void loadExisting();
       });
   }, []);
   useEffect(() => {
@@ -172,6 +216,13 @@ export default function Profile() {
     setErrors({});
     setBusy(true);
     try {
+      // Never save before her saved contacts are on screen (saveProfile would
+      // delete them). Retry the load once; if it adds contacts, stop so she sees them.
+      if (!existingOk.current) {
+        const r = await loadExisting();
+        if (!r.ok) throw new Error("existing-contacts-not-loaded");
+        if (r.added > 0) return;
+      }
       const { data } = await supabase.auth.getUser();
       const userId = data.user?.id;
       if (!userId) throw new Error("no-session");

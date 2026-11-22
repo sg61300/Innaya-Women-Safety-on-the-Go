@@ -121,7 +121,8 @@ describe("profile screen", () => {
   it("her own email as a guardian's email is refused, in any letter case", async () => {
     mockSaveProfile.mockClear(); mockReplace.mockClear();
     const own = ["her", "own.test"].join("@"); // built at run time: no address is written in git
-    mockGetUser.mockResolvedValueOnce({ data: { user: { id: "u1", email: own } } });
+    // Twice: the screen also reads the account once on open to load her saved contacts.
+    mockGetUser.mockResolvedValueOnce({ data: { user: { id: "u1", email: own } } }).mockResolvedValueOnce({ data: { user: { id: "u1", email: own } } });
     const { getByTestId, getByText } = await renderIn();
     await act(async () => {});
     await type(getByTestId, "profile-name", "Priya Test");
