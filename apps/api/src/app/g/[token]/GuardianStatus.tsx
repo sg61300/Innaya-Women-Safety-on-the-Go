@@ -309,6 +309,7 @@ function GuardianStyle() {
   --plum:#241019;--plum-2:#180D14;--rose:#C98E7A;--rose-line:rgba(201,160,99,0.28);
   --champagne:#C9A063;--champ-lite:#E6C79A;--ivory:#F3ECE4;
   --brand-a:#F250A6;--brand-b:#A85BD8;--brand-c:#E7B65C;--radius:16px;
+  --brand-ink:#8E44C4;
   --sans:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Playfair Display","Cormorant Garamond","Georgia",serif;
   margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
@@ -349,7 +350,7 @@ function GuardianStyle() {
 .g-wrap{max-width:960px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px;}
 .g-card,.g-summary{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(31,27,46,0.06);min-width:0;}
 .g-summary{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#fff 0%,#fffaf5 56%,#f7ecf1 100%);}
-.g-summary__lead{display:flex;flex-direction:column;gap:3px;min-width:0}.g-summary__lead strong{font-family:var(--serif);font-size:25px;line-height:1.1}.g-summary__lead span:last-child{color:var(--muted);font-size:13px}.g-summary__eyebrow{color:var(--brand-b);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-summary__stats{display:flex;gap:10px;flex:0 0 auto}.g-summary__stats div{min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.7)}.g-summary__stats span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.g-summary__stats strong{display:block;margin-top:3px;font-size:16px}.g-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.g-section-head .g-h2{margin:0}.g-inline-link{font-size:12px;font-weight:700;color:var(--brand-b);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.g-summary__lead{display:flex;flex-direction:column;gap:3px;min-width:0}.g-summary__lead strong{font-family:var(--serif);font-size:25px;line-height:1.1}.g-summary__lead span:last-child{color:var(--muted);font-size:13px}.g-summary__eyebrow{color:var(--brand-ink);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-summary__stats{display:flex;gap:10px;flex:0 0 auto}.g-summary__stats div{min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.7)}.g-summary__stats span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.g-summary__stats strong{display:block;margin-top:3px;font-size:16px}.g-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.g-section-head .g-h2{margin:0}.g-inline-link{font-size:12px;font-weight:700;color:var(--brand-b);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .g-h2{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 
 /* map */
@@ -447,7 +448,10 @@ function GuardianStyle() {
 
 /* dark scheme: products-site dark tokens */
 @media (prefers-color-scheme:dark){
-  .g-shell{--ground:#0B0A0C;--card:#170F14;--line:#392A33;--ink:#F3ECE4;--muted:#B7ABB6;}
+  .g-shell{--ground:#0B0A0C;--card:#170F14;--line:#392A33;--ink:#F3ECE4;--muted:#B7ABB6;--brand-ink:#A85BD8;}
+  /* founder 2026-11-22 "Fix in this branch now": the overview box had a fixed light gradient under light dark-scheme text */
+  .g-summary{background:var(--card);}
+  .g-summary__stats div{background:var(--ground);}
   .g-map__canvas{background:linear-gradient(115deg,#1a1016 25%,#241019 37%,#1a1016 50%);background-size:280% 100%;}
   .g-map__chip{background:rgba(23,15,20,0.9);color:var(--ivory);border-color:var(--line);}
   .g-live__tile{background:#241019;}
