@@ -316,7 +316,8 @@ function GuardianStyle() {
 .g-shell{
   margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 .g-shell *{box-sizing:border-box;}
-.g-shell a{color:inherit;}
+/* founder 2026-11-25 "Fix in this branch now": zero-specificity, so a button's own colour (.g-btn--danger/--primary) wins; it outranked them before */
+:where(.g-shell) a{color:inherit;}
 
 /* hero */
 .g-hero{background:radial-gradient(120% 220px at 50% -30px,rgba(120,40,80,0.5),transparent 62%),linear-gradient(180deg,var(--plum) 0%,var(--plum-2) 100%);
@@ -388,7 +389,7 @@ function GuardianStyle() {
 
 /* buttons */
 .g-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;padding:0 22px;white-space:nowrap;}
-.g-btn--primary{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;box-shadow:0 6px 18px rgba(168,91,216,0.3);}
+.g-btn--primary{background:linear-gradient(135deg,#B83280,#8E44C4);color:#fff;box-shadow:0 6px 18px rgba(168,91,216,0.3);}
 .g-btn--danger{background:#C1121F;color:#fff;box-shadow:0 6px 18px rgba(193,18,31,0.26);}
 .g-btn--ghost{background:var(--card);border-color:#D8CFBF;color:var(--ink);}
 .g-actions{display:none;gap:12px;}
