@@ -45,13 +45,13 @@ async function subscribe(token: string, publicKey: string): Promise<void> {
 
 export function AlertsPrompt({ ui, busy, failed, onClick }: { ui: AlertsUi; busy: boolean; failed: boolean; onClick: () => void }) {
   if (ui === "hidden") return null;
-  if (ui === "iphone-line") return <p style={{ margin: 16, font: "14px system-ui", color: "#374151" }}>{IPHONE_LINE}</p>;
+  if (ui === "iphone-line") return <p style={{ margin: 16, font: "14px system-ui", color: "var(--ink, #374151)" }}>{IPHONE_LINE}</p>;
   return (
     <div style={{ margin: 16 }}>
       <button type="button" disabled={busy} onClick={onClick} style={{ width: "100%", padding: 14, font: "700 16px system-ui", color: "#fff", background: "#1f2937", border: 0, borderRadius: 8 }}>
         Turn on alerts
       </button>
-      {failed && <p style={{ margin: "8px 0 0", font: "14px system-ui", color: "#b91c1c" }}>Could not turn on alerts. Try again.</p>}
+      {failed && <p style={{ margin: "8px 0 0", font: "14px system-ui", color: "var(--bad, #b91c1c)" }}>Could not turn on alerts. Try again.</p>}
     </div>
   );
 }

@@ -85,6 +85,9 @@ export function GuardianStatus({ data, intro, introAt = "top" }: { data: Guardia
   const d = data;
   const colour = d.archived ? ARCHIVED_COLOUR : STATE_COLOUR[d.state] ?? ARCHIVED_COLOUR;
   const darkText = !d.archived && d.state === "AMBER";
+  // Founder 2026-11-25 "Fix all in this branch": white on the Safe green and the Emergency orange
+  // measured ~3.1:1, so those two strips take dark text; the state colours themselves are unchanged.
+  const inkText = !d.archived && (d.state === "SAFE" || d.state === "EMERGENCY");
   const initial = (d.name.match(/[A-Za-zÀ-ɏ]/)?.[0] ?? "V").toUpperCase();
   const { label, note } = stripCopy(d);
   const refreshSecs = d.live ? 3 : 10;
@@ -132,7 +135,7 @@ export function GuardianStatus({ data, intro, introAt = "top" }: { data: Guardia
       </header>
 
       <section
-        className={`g-strip${darkText ? " g-strip--dark" : ""}${d.live ? " is-live" : ""}`}
+        className={`g-strip${darkText ? " g-strip--dark" : ""}${inkText ? " g-strip--ink" : ""}${d.live ? " is-live" : ""}`}
         style={{ background: colour }}
         role="status"
         data-testid={d.archived ? "archived-banner" : "state-banner"}
@@ -341,6 +344,8 @@ function GuardianStyle() {
 .g-strip--dark{color:#3A2A05;}
 .g-strip__ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,0.2);}
 .g-strip--dark .g-strip__ic{background:rgba(58,42,5,0.14);}
+.g-strip--ink{color:#180D14;}
+.g-strip--ink .g-strip__ic{background:rgba(24,13,20,0.12);}
 .g-strip__text{display:flex;flex-direction:column;min-width:0;}
 .g-strip__label{font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1.1;}
 .g-strip__note{font-size:13.5px;opacity:.95;}
@@ -354,6 +359,8 @@ function GuardianStyle() {
 .g-card,.g-summary{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(31,27,46,0.06);min-width:0;}
 .g-summary{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#fff 0%,#fffaf5 56%,#f7ecf1 100%);}
 .g-summary__lead{display:flex;flex-direction:column;gap:3px;min-width:0}.g-summary__lead strong{font-family:var(--serif);font-size:25px;line-height:1.1}.g-summary__lead span:last-child{color:var(--muted);font-size:13px}.g-summary__eyebrow{color:var(--brand-ink);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-summary__stats{display:flex;gap:10px;flex:0 0 auto}.g-summary__stats div{min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.7)}.g-summary__stats span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.g-summary__stats strong{display:block;margin-top:3px;font-size:16px}.g-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.g-section-head .g-h2{margin:0}.g-inline-link{font-size:12px;font-weight:700;color:var(--brand-b);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+/* founder 2026-11-25: --brand-b text was ~4.1:1 on white; --brand-ink (#8E44C4 light, #A85BD8 dark) passes in both */
+.g-inline-link,.g-disclaimer__eyebrow{color:var(--brand-ink);}
 .g-h2{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 
 /* map */
@@ -478,6 +485,7 @@ function GuardianStyle() {
   .g-summary{background:var(--card);}
   .g-summary__stats div{background:var(--ground);}
   .g-map__canvas{background:linear-gradient(115deg,#1a1016 25%,#241019 37%,#1a1016 50%);background-size:280% 100%;}
+  .g-map__frame{background:var(--card);}
   .g-map__chip{background:rgba(23,15,20,0.9);color:var(--ivory);border-color:var(--line);}
   .g-live__tile{background:#241019;}
   .g-btn--ghost{background:var(--card);border-color:var(--line);color:var(--ivory);}

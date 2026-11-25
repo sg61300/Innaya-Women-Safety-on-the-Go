@@ -83,7 +83,7 @@ export function SubmitButton({
         type="submit"
         disabled={busy}
         aria-busy={sending}
-        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: "#fff", background: busy ? "#9ca3af" : background, border: 0, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? "#1f2937" : "#fff", background: busy ? "#9ca3af" : background, border: 0, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
       >
         {sending ? "Sending…" : label}
       </button>

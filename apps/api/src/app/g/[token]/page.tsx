@@ -198,7 +198,8 @@ export default async function GuardianPage({ params, searchParams }: { params: P
           {cancel && <CancelRequestCard {...cancel} />}
         </div>
       )}
-      {contactId && vapidPublicKey && <TurnOnAlerts token={token} publicKey={vapidPublicKey} />}
+      {/* Founder 2026-11-25 "Fix all in this branch": on the page ground (.g-top), not the bare white body. */}
+      {contactId && vapidPublicKey && <div className="g-top"><TurnOnAlerts token={token} publicKey={vapidPublicKey} /></div>}
       <GuardianStatus data={data} intro={<GuardianIntro urgent={introUrgent} />} introAt={introUrgent ? "end" : "top"} />
     </>
   );
