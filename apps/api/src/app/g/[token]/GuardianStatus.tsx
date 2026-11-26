@@ -2,7 +2,7 @@
 // a small inline script drives the live "updated Ns ago" ticker, and the
 // 3 s / 10 s poll stays on <meta http-equiv="refresh">. Reused by the real
 // page (DB-backed) and the dev-only fixture route.
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type GuardianData = {
   name: string;
@@ -22,13 +22,27 @@ export type GuardianData = {
   mapLink: string | null;
 };
 
+// Founder 2026-11-25 "align design with how background is": the app's own state colours
+// (midnight palette, apps/mobile/src/theme/palettes.json stateSafe/Watch/Danger/Critical) and
+// its dark state-chip style (apps/mobile/src/theme/derive.ts chip: a light state text on a
+// faint state tint of the dark ground), instead of a solid coloured band.
 const STATE_COLOUR: Record<string, string> = {
-  SAFE: "#3FA37C",
-  AMBER: "#F2C94C",
-  EMERGENCY: "#E76F51",
-  CRITICAL: "#C1121F",
+  SAFE: "#34D399",
+  AMBER: "#FBBF24",
+  EMERGENCY: "#FB7185",
+  CRITICAL: "#F43F5E",
 };
-const ARCHIVED_COLOUR = "#6B667A";
+const STATE_TEXT: Record<string, string> = { SAFE: "#6EE7B7", AMBER: "#FCD34D", EMERGENCY: "#FDA4AF", CRITICAL: "#FB7185" };
+const STATE_TINT: Record<string, string> = {
+  SAFE: "rgba(52,211,153,0.12)",
+  AMBER: "rgba(251,191,36,0.14)",
+  EMERGENCY: "rgba(251,113,133,0.10)",
+  CRITICAL: "rgba(244,63,94,0.12)",
+};
+// app neutral chip: textMuted on a 6% white tint; dot = textFaint
+const ARCHIVED_COLOUR = "#8B7EA8";
+const NEUTRAL_TEXT = "#B7A9D6";
+const NEUTRAL_TINT = "rgba(255,255,255,0.06)";
 const IST = "Asia/Kolkata";
 
 function ago(ts: string | number | Date | null | undefined): string {
@@ -83,11 +97,12 @@ function stripCopy(d: GuardianData) {
 // "end" places it last, below everything (live alarm / vote / end-alarm card).
 export function GuardianStatus({ data, intro, introAt = "top" }: { data: GuardianData; intro?: ReactNode; introAt?: "top" | "end" }) {
   const d = data;
-  const colour = d.archived ? ARCHIVED_COLOUR : STATE_COLOUR[d.state] ?? ARCHIVED_COLOUR;
-  const darkText = !d.archived && d.state === "AMBER";
-  // Founder 2026-11-25 "Fix all in this branch": white on the Safe green and the Emergency orange
-  // measured ~3.1:1, so those two strips take dark text; the state colours themselves are unchanged.
-  const inkText = !d.archived && (d.state === "SAFE" || d.state === "EMERGENCY");
+  const known = !d.archived && !!STATE_COLOUR[d.state];
+  const stripStyle = {
+    background: known ? STATE_TINT[d.state] : NEUTRAL_TINT,
+    "--g-state": known ? STATE_COLOUR[d.state] : ARCHIVED_COLOUR,
+    "--g-state-ink": known ? STATE_TEXT[d.state] : NEUTRAL_TEXT,
+  } as CSSProperties;
   const initial = (d.name.match(/[A-Za-zÀ-ɏ]/)?.[0] ?? "V").toUpperCase();
   const { label, note } = stripCopy(d);
   const refreshSecs = d.live ? 3 : 10;
@@ -135,8 +150,8 @@ export function GuardianStatus({ data, intro, introAt = "top" }: { data: Guardia
       </header>
 
       <section
-        className={`g-strip${darkText ? " g-strip--dark" : ""}${inkText ? " g-strip--ink" : ""}${d.live ? " is-live" : ""}`}
-        style={{ background: colour }}
+        className={`g-strip${d.live ? " is-live" : ""}`}
+        style={stripStyle}
         role="status"
         data-testid={d.archived ? "archived-banner" : "state-banner"}
         data-state={d.archived ? "ARCHIVED" : d.state}
@@ -344,17 +359,13 @@ function GuardianStyle() {
 .g-hero__arrow{color:var(--champ-lite);font-weight:700;}
 
 /* state strip */
-.g-strip{display:flex;align-items:center;gap:13px;padding:14px 18px;color:#fff;}
-.g-strip--dark{color:#3A2A05;}
-.g-strip__ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,0.2);}
-.g-strip--dark .g-strip__ic{background:rgba(58,42,5,0.14);}
-.g-strip--ink{color:#180D14;}
-.g-strip--ink .g-strip__ic{background:rgba(24,13,20,0.12);}
+.g-strip{display:flex;align-items:center;gap:13px;padding:14px 18px;color:var(--ink);border-top:1px solid var(--g-state);border-bottom:1px solid var(--g-state);}
+.g-strip__ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,0.06);color:var(--g-state-ink);}
 .g-strip__text{display:flex;flex-direction:column;min-width:0;}
-.g-strip__label{font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1.1;}
+.g-strip__label{font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1.1;color:var(--g-state-ink);}
 .g-strip__note{font-size:13.5px;opacity:.95;}
 .g-strip__ticker{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.22);white-space:nowrap;}
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.08);white-space:nowrap;}
 .g-strip.is-live{animation:g-pulse 2.4s ease-in-out infinite;}
 @keyframes g-pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0);filter:brightness(1);}50%{box-shadow:0 0 0 6px rgba(255,255,255,0.12);filter:brightness(1.08);}}
 
