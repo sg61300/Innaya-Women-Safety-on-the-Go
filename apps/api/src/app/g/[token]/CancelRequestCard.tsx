@@ -6,7 +6,7 @@ import { SubmitButton } from "./SubmitButton";
 // is no "turn the siren on" control — a guardian cannot start the siren (founder
 // ruling), only say Safe / Not safe.
 // Founder 2026-11-22 "Restyle to dark": the card uses the guardian page tokens (.g-vote in
-// GuardianStyle, GuardianStatus.tsx), so it follows the page's dark and light schemes. Styling
+// GuardianStyle, GuardianStatus.tsx), always the app's dark style (founder 2026-11-25). Styling
 // only: text, order, buttons, form posts and the Safe deadline are unchanged.
 export function CancelRequestCard({
   requestId,

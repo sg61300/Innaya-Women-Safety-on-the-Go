@@ -186,12 +186,13 @@ export default async function GuardianPage({ params, searchParams }: { params: P
     <>
       {liveAlarm && <meta httpEquiv="refresh" content="15" />}
       {silent && (
-        <div style={{ background: "#1f2937", color: "#e5e7eb", padding: "8px 16px", font: "600 14px system-ui", textAlign: "center" }}>
+        // Founder 2026-11-25 "Always app style": app midnight bgCard2 + text (palettes.json).
+        <div style={{ background: "#2A2238", color: "#F1ECE2", padding: "8px 16px", font: "600 14px system-ui", textAlign: "center" }}>
           Silent alert — no siren on her phone. Her location, frames and audio are live for you.
         </div>
       )}
       {/* Founder 2026-11-22 "Restyle to dark": the end-alarm and vote cards sit on the page ground
-          and use its tokens (.g-top in GuardianStyle), in the dark and the light scheme. */}
+          and use its tokens (.g-top in GuardianStyle); always the app's dark style (2026-11-25). */}
       {(endShown || cancel) && (
         <div className="g-top">
           {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}

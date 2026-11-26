@@ -4,7 +4,7 @@
 // purpose, as the cancel card; wording is the orchestrator's reading, listed for the founder.
 // Fix lane D7: closed = 4+ guardians and outside this guardian's group window: greyed, no link, no form.
 // Founder 2026-11-22 "Restyle to dark": the card uses the guardian page tokens (.g-end in
-// GuardianStyle, GuardianStatus.tsx), so it follows the page's dark and light schemes. Styling
+// GuardianStyle, GuardianStatus.tsx), always the app's dark style (founder 2026-11-25). Styling
 // only: text, order, link, form post and the closed state are unchanged.
 export function GuardianEndCard({ token, confirming, closed = false }: { token: string; confirming: boolean; closed?: boolean }) {
   const back = `/g/${token}`;
