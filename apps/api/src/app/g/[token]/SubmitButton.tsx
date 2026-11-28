@@ -70,14 +70,15 @@ export function SubmitButton({
   const busy = over || sending;
   // Founder 2026-11-28 "Dark card style, change test": the greyed Safe (Sending… / past the
   // deadline) uses the app's bgCard2 #2A2238 with textMuted #B7A9D6 (palettes.json midnight),
-  // 6.98:1. Not safe is left exactly as it was (spec: "Not safe unchanged").
-  const greyBg = value === "true" ? "#2A2238" : "#9ca3af";
-  const greyInk = value === "true" ? "#B7A9D6" : "#1f2937";
+  // 6.98:1. Founder 2026-11-28 "Same dark style as Safe": a greyed Not safe (Sending…) uses the
+  // very same look; the live buttons keep their own colours.
+  const greyBg = "#2A2238";
+  const greyInk = "#B7A9D6";
   // Founder 2026-11-28 "Add an outline": the dark greyed face is 1.10:1 against the vote card
   // #221A32, so it gets a 1.5 px outline in the app's textFaint #8B7EA8 (palettes.json midnight),
   // 4.48:1 against the card. Drawn as an inset box-shadow: size, radius, label and tap target
   // stay exactly the same (no layout shift).
-  const greyEdge = value === "true" ? "inset 0 0 0 1.5px #8B7EA8" : undefined;
+  const greyEdge = "inset 0 0 0 1.5px #8B7EA8";
   return (
     <form
       method="post"
