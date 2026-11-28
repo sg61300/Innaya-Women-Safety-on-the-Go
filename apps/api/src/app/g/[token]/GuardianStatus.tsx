@@ -168,7 +168,7 @@ export function GuardianStatus({ data, intro, introAt = "top" }: { data: Guardia
         {introAt === "top" && intro}
         <section className="g-summary" aria-label="Journey summary">
           <div className="g-summary__lead"><span className="g-summary__eyebrow">Journey overview</span><strong>{d.state === "IDLE" ? "No active journey" : `${label} journey`}</strong><span>{d.lastContactTs ? `Last contact ${ago(d.lastContactTs)}` : "Waiting for the first signal"}</span></div>
-          <div className="g-summary__stats"><div><span>Battery</span><strong>{d.battery == null ? "—" : `${Math.round(d.battery * 100)}%`}</strong></div><div><span>Updates</span><strong>{d.live ? "Live" : "Paused"}</strong></div></div>
+          <div className="g-summary__stats"><div><span>Battery</span><strong>{d.battery == null ? "N/A" : `${Math.round(d.battery * 100)}%`}</strong></div><div><span>Updates</span><strong>{d.live ? "Live" : "Paused"}</strong></div></div>
         </section>
         <section className="g-card g-map">
           <div className="g-section-head"><h2 className="g-h2">Last known location</h2>{d.mapLink && <a className="g-inline-link" href={d.mapLink} target="_blank" rel="noreferrer">Open full map</a>}</div>
