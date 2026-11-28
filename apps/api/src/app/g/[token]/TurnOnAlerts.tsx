@@ -48,7 +48,10 @@ export function AlertsPrompt({ ui, busy, failed, onClick }: { ui: AlertsUi; busy
   if (ui === "iphone-line") return <p style={{ margin: 16, font: "14px system-ui", color: "var(--ink, #374151)" }}>{IPHONE_LINE}</p>;
   return (
     <div style={{ margin: 16 }}>
-      <button type="button" disabled={busy} onClick={onClick} style={{ width: "100%", padding: 14, font: "700 16px system-ui", color: "#fff", background: "#1f2937", border: 0, borderRadius: 8 }}>
+      {/* Founder 2026-11-25 "Fix in this branch" + "Always app style": the app's secondary (ghost) button,
+          Button3D.tsx: clear face, 1.5 px rose-gold edge (p.rose #C6997A), brand label (p.brand #B7A3EA),
+          pill 52 px. The edge was ~1.4:1 on the dark page. */}
+      <button type="button" disabled={busy} onClick={onClick} style={{ width: "100%", minHeight: 52, padding: "0 24px", font: "700 16px system-ui", color: "#B7A3EA", background: "transparent", border: "1.5px solid #C6997A", borderRadius: 26 }}>
         Turn on alerts
       </button>
       {failed && <p style={{ margin: "8px 0 0", font: "14px system-ui", color: "var(--bad, #b91c1c)" }}>Could not turn on alerts. Try again.</p>}

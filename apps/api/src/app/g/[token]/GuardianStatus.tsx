@@ -420,7 +420,8 @@ function GuardianStyle() {
 /* mobile sticky bar */
 .g-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;gap:8px;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(23,19,31,0.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);}
-.g-sticky__link{text-align:center;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;}
+/* founder 2026-11-25 "Fix in this branch": tap target >= 48 px (was 20) */
+.g-sticky__link{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;}
 .g-sticky__row{display:flex;gap:10px;}
 .g-sticky__row .g-btn{flex:1;}
 
@@ -440,11 +441,11 @@ function GuardianStyle() {
 .g-intro__lines li{font-size:14.5px;line-height:1.5;margin:0 0 8px;}
 .g-intro__lines li::marker{color:var(--champagne);}
 .g-intro__done{width:100%;}
-.g-intro__summary{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px;display:flex;align-items:center;}
+.g-intro__summary{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:48px;display:flex;align-items:center;}
 .g-intro__body{margin-top:10px;}
 .g-intro__body .g-intro__lines{margin-bottom:0;}
 .g-intro--link{margin:-4px 0;}
-.g-intro__again{min-height:44px;padding:8px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.g-intro__again{min-height:48px;padding:8px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 
 /* vote + end-alarm cards above the hero, founder 2026-11-22 "Restyle to dark": page tokens (always dark, 2026-11-25) */
 .g-top{display:flow-root;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
