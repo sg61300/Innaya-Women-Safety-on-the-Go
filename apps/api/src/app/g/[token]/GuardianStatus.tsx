@@ -323,6 +323,10 @@ function GuardianStyle() {
     <style
       dangerouslySetInnerHTML={{
         __html: `
+/* founder 2026-11-28 "Fix on guardian page only": the app ground behind the page, so overscroll
+   shows dark, not white. Only pages that render this style (the /g guardian view) get it; the
+   shared root layout and the products site are untouched. */
+html,body{background:#17131F;}
 .g-shell,.g-top{
   color-scheme:dark;
   /* app midnight palette: text, textMuted, bgBase, bgCard, borderBright, bgCard2 */
