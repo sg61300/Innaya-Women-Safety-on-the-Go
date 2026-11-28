@@ -79,6 +79,10 @@ export function SubmitButton({
   // 4.48:1 against the card. Drawn as an inset box-shadow: size, radius, label and tap target
   // stay exactly the same (no layout shift).
   const greyEdge = "inset 0 0 0 1.5px #8B7EA8";
+  // Founder 2026-11-28 "i want same button size": the form is a column flex item that the
+  // vote row stretches to the row height, and the button fills it (flex: 1), so Safe and
+  // Not safe keep the same width and height in every state (live, greyed, Sending…) even
+  // when one label is a single line and the other wraps to two.
   return (
     <form
       method="post"
@@ -86,7 +90,7 @@ export function SubmitButton({
       onSubmit={() => {
         if (!over) setSending(true); // native POST still fires; no preventDefault
       }}
-      style={{ flex: 1, minWidth: 140 }}
+      style={{ flex: 1, minWidth: 140, display: "flex", flexDirection: "column" }}
     >
       <link rel="preload" as="image" href={WALK} fetchPriority="low" />
       <input type="hidden" name="safe" value={value} />
@@ -94,7 +98,7 @@ export function SubmitButton({
         type="submit"
         disabled={busy}
         aria-busy={sending}
-        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? greyInk : "#fff", background: busy ? greyBg : background, border: 0, boxShadow: busy ? greyEdge : undefined, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+        style={{ flex: 1, width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? greyInk : "#fff", background: busy ? greyBg : background, border: 0, boxShadow: busy ? greyEdge : undefined, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
       >
         {sending ? "Sending…" : label}
       </button>
