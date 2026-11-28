@@ -4,6 +4,28 @@
 // page (DB-backed) and the dev-only fixture route.
 import type { CSSProperties, ReactNode } from "react";
 
+// The "Report misuse" recipient is the project's own sender identity
+// (GUARDIAN_SENDER, the same address every INNAYA email is sent from and
+// replies to; see lib/alerts.ts). Read server-side at render; no address is
+// ever hardcoded. If the var is unset or empty, the line shows as plain text
+// with no mailto link (never a placeholder address).
+function reportMisuseHref(): string | null {
+  const sender = (process.env.GUARDIAN_SENDER ?? "").trim().toLowerCase();
+  return sender ? `mailto:${sender}` : null;
+}
+
+// Shared misuse line for both the live view and the expired view, so the
+// recipient resolves the same way in one place.
+function ReportMisuse() {
+  const href = reportMisuseHref();
+  return (
+    <p className="g-misuse">
+      Shared with you to help her. Please do not forward this link.{" "}
+      {href ? <a href={href}>Report misuse</a> : "Report misuse"}
+    </p>
+  );
+}
+
 export type GuardianData = {
   name: string;
   phone: string | null;
@@ -244,7 +266,7 @@ export function GuardianStatus({ data, intro, introAt = "top" }: { data: Guardia
           {d.mapLink && <a className="g-btn g-btn--ghost" href={d.mapLink} target="_blank" rel="noreferrer">Open in Maps</a>}
         </section>
 
-        <p className="g-misuse">Shared with you to help her. Please do not forward this link. <a href="mailto:abuse@example.com">Report misuse</a></p>
+        <ReportMisuse />
         <a className="g-disclaimer-trigger" href="#g-disclaimer-dialog">Privacy &amp; legal notice</a>
         {introAt === "end" && intro}
       </div>
@@ -307,7 +329,7 @@ export function LinkExpired() {
           <h1 className="g-empty__title">Link expired</h1>
           <p className="g-empty__body">This safety link is no longer active. Ask her to share a new one from the INNAYA app.</p>
         </section>
-        <p className="g-misuse">Shared with you to help her. Please do not forward this link. <a href="mailto:abuse@example.com">Report misuse</a></p>
+        <ReportMisuse />
       </div>
     </main>
   );
