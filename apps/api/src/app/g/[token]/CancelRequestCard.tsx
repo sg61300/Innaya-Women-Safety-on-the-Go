@@ -58,9 +58,11 @@ export function CancelRequestCard({
           Open the cancel-request message to vote
         </p>
       ) : (
+        // Founder 2026-11-28 "Keep words together": a non-breaking space (U+00A0) keeps "the alarm" and
+        // "it on" on one line, so a label never leaves a single word alone on line 2.
         <div className="g-vote__buttons">
-          <SubmitButton action={action} value="true" label="Safe: cancel the alarm" background="#065f46" closed={safeClosed} until={safeUntil} />
-          <SubmitButton action={action} value="false" label="Not safe: keep it on" background="#b91c1c" />
+          <SubmitButton action={action} value="true" label={"Safe: cancel the\u00a0alarm"} background="#065f46" closed={safeClosed} until={safeUntil} />
+          <SubmitButton action={action} value="false" label={"Not safe: keep it\u00a0on"} background="#b91c1c" />
         </div>
       )}
     </section>
