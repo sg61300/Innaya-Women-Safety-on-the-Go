@@ -68,6 +68,11 @@ export function SubmitButton({
     return () => clearTimeout(t);
   }, [over, until]);
   const busy = over || sending;
+  // Founder 2026-11-28 "Dark card style, change test": the greyed Safe (Sending… / past the
+  // deadline) uses the app's bgCard2 #2A2238 with textMuted #B7A9D6 (palettes.json midnight),
+  // 6.98:1. Not safe is left exactly as it was (spec: "Not safe unchanged").
+  const greyBg = value === "true" ? "#2A2238" : "#9ca3af";
+  const greyInk = value === "true" ? "#B7A9D6" : "#1f2937";
   return (
     <form
       method="post"
@@ -83,7 +88,7 @@ export function SubmitButton({
         type="submit"
         disabled={busy}
         aria-busy={sending}
-        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? "#1f2937" : "#fff", background: busy ? "#9ca3af" : background, border: 0, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? greyInk : "#fff", background: busy ? greyBg : background, border: 0, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
       >
         {sending ? "Sending…" : label}
       </button>

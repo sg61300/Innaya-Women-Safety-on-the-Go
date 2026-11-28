@@ -25,7 +25,7 @@ test("T-SAFE-1a: the sending state is disabled, grey, labelled Sending…, with 
   const html = renderToStaticMarkup(<SubmitButton {...base} />);
   expect(html).toContain("Sending…");
   expect(html).toContain("disabled");
-  expect(html).toContain("#9ca3af"); // greyed button underneath
+  expect(html).toContain("#2A2238"); // greyed button underneath (app dark card, founder 2026-11-28)
   expect(html).toContain('role="status"'); // the loader is present
   // the loader sits in a full-screen centre overlay (campaign dark-plum layer), not in the button
   expect(html).toContain("#17111F"); // campaign dark-plum full-screen layer
@@ -63,7 +63,7 @@ test("T-SAFE-2: past the deadline it is disabled and grey with no loader", () =>
   const SubmitButton = load();
   const html = renderToStaticMarkup(<SubmitButton {...base} closed={true} until={Date.now() - 1} />);
   expect(html).toContain("disabled");
-  expect(html).toContain("#9ca3af");
+  expect(html).toContain("#2A2238");
   expect(html).not.toContain('role="status"'); // no loader on the dead button
   expect(html).not.toContain("innaya-walk");
   expect(html).not.toContain("Sending…");
