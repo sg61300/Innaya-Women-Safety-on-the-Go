@@ -31,6 +31,6 @@ env:
 - extendedWaitUntil: { visible: { id: "guardian-ring" }, timeout: 15000 }
 - assertVisible: "STANDBY"
 - assertVisible: { text: "1/11" }
-- repeat: { times: 11, commands: [ { tapOn: "Next →" } ] }
+- repeat: { times: 10, commands: [ { tapOn: "Next →" } ] }
 - tapOn: "Done ✓"
 - assertVisible: { id: "sos" }
