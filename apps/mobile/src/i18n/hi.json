@@ -112,6 +112,36 @@
       "done": "Done ✓",
       "back": "←",
       "hint": "← swipe or tap Next to advance →"
+    },
+    "gTrustees": {
+      "tag": "Your people",
+      "title": "People you protect",
+      "body": "Everyone you protect. Tap her card during her journey to see her live."
+    },
+    "gRequest": {
+      "tag": "Requests",
+      "title": "Can you watch over her?",
+      "body": "When she starts a journey, you may be asked to watch over her. Answer Yes or Can't right now. No answer in 3 minutes counts as no, and the next guardian is asked."
+    },
+    "gLive": {
+      "tag": "Live view",
+      "title": "Her live view",
+      "body": "Here you see her location, status and battery. You can check on her, call her or raise SOS. End an alarm only after you have spoken to her yourself."
+    },
+    "gSos": {
+      "tag": "Emergency",
+      "title": "SOS for her",
+      "body": "Hold the red button for 1 second to raise SOS for someone you protect. After you confirm, everyone is alerted and you can call 112."
+    },
+    "gLoud": {
+      "tag": "Alerts",
+      "title": "Always alert me loudly",
+      "body": "Turn this on so alarms ring at full volume even when your phone is silent."
+    },
+    "gHelp": {
+      "tag": "Help",
+      "title": "See this again",
+      "body": "Tap ? to replay this intro any time."
     }
   },
   "footer.home": "Home",
@@ -535,8 +565,6 @@
   "timeline.monitorCap": "यात्रा अपने आप समाप्त (समय सीमा, कोई अलार्म नहीं)",
   "guardian.trustees.title": "जिनकी आप रक्षा करते हैं",
   "guardian.trustees.empty": "अभी तक किसी ने आपको संरक्षक नहीं बनाया है।",
-  "guardian.trustees.explainerTitle": "आप एक संरक्षक हैं",
-  "guardian.trustees.explainerBody": "जब आपकी रक्षा में कोई यात्रा शुरू करेगा, वह यहाँ दिखेगी। आप उसका हाल ले सकते हैं, कॉल कर सकते हैं, या कुछ गलत लगे तो अलर्ट भेज सकते हैं।",
   "guardian.trustees.notTravelling": "यात्रा नहीं कर रही",
   "guardian.detail.route": "रास्ता",
   "guardian.detail.checkOnHer": "उसका हाल लें",
@@ -793,5 +821,20 @@
   "cancelFlow.simDone": "पूर्ण",
   "cancelFlow.recording": "रिकॉर्डिंग… {{n}}से",
   "cancelFlow.uploadFailed": "अपलोड विफल। कुछ नहीं भेजा गया। फिर से प्रयास करें।",
-  "cancelFlow.notActive": "अलार्म अब सक्रिय नहीं है।"
+  "cancelFlow.notActive": "अलार्म अब सक्रिय नहीं है।",
+  "setupRole.title": "How will you use INNAYA?",
+  "setupRole.sub": "You can switch later in Profile.",
+  "setupRole.userTitle": "Keep me safe",
+  "setupRole.userBody": "Plan safe journeys and choose guardians who watch over you.",
+  "setupRole.guardianTitle": "I am a guardian",
+  "setupRole.guardianBody": "Someone added you as her guardian. Watch over her when she travels.",
+  "guardianSetup.nameTitle": "What should we call you?",
+  "guardianSetup.nameSub": "Your name shows on your guardian profile.",
+  "guardianSetup.nameRequired": "Please enter your name.",
+  "guardianSetup.saveError": "Could not save. Check your connection and try again.",
+  "guardianSetup.continue": "Continue",
+  "guardianSetup.notificationsTitle": "Get her requests and alarms",
+  "guardianSetup.notificationsReason": "Requests to watch over her and alarms reach you as notifications. Allow them so you do not miss one.",
+  "profile.switchToGuardian": "Switch to Guardian",
+  "guardian.help": "Replay the guardian intro"
 }

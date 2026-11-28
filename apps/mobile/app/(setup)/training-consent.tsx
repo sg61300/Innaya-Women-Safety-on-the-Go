@@ -34,7 +34,11 @@ export default function TrainingConsent() {
       if (error) throw error;
       await events.log("consent_c7", { version: TERMS_VERSION, on });
       set({ profile: { ...(profile ?? {}), consent_c7_training: on, consent_c7_answered_at: at } });
-      router.replace("/(user)/home");
+      // Back through "/" (was straight to home) so decideRoute applies the
+      // safety-words gate: a guardian switching to My Safety reaches this step
+      // without device words and must never skip them. A user who set her words
+      // earlier in setup lands on home as before.
+      router.replace("/");
     } catch (e) {
       setSaveErr(i18n.t("training.saveError"));
       console.warn("[training-consent] save failed", (e as Error).message);

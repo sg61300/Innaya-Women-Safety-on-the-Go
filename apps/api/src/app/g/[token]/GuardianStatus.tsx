@@ -2,6 +2,7 @@
 // a small inline script drives the live "updated Ns ago" ticker, and the
 // 3 s / 10 s poll stays on <meta http-equiv="refresh">. Reused by the real
 // page (DB-backed) and the dev-only fixture route.
+import type { CSSProperties, ReactNode } from "react";
 
 export type GuardianData = {
   name: string;
@@ -21,13 +22,27 @@ export type GuardianData = {
   mapLink: string | null;
 };
 
+// Founder 2026-11-25 "align design with how background is": the app's own state colours
+// (midnight palette, apps/mobile/src/theme/palettes.json stateSafe/Watch/Danger/Critical) and
+// its dark state-chip style (apps/mobile/src/theme/derive.ts chip: a light state text on a
+// faint state tint of the dark ground), instead of a solid coloured band.
 const STATE_COLOUR: Record<string, string> = {
-  SAFE: "#3FA37C",
-  AMBER: "#F2C94C",
-  EMERGENCY: "#E76F51",
-  CRITICAL: "#C1121F",
+  SAFE: "#34D399",
+  AMBER: "#FBBF24",
+  EMERGENCY: "#FB7185",
+  CRITICAL: "#F43F5E",
 };
-const ARCHIVED_COLOUR = "#6B667A";
+const STATE_TEXT: Record<string, string> = { SAFE: "#6EE7B7", AMBER: "#FCD34D", EMERGENCY: "#FDA4AF", CRITICAL: "#FB7185" };
+const STATE_TINT: Record<string, string> = {
+  SAFE: "rgba(52,211,153,0.12)",
+  AMBER: "rgba(251,191,36,0.14)",
+  EMERGENCY: "rgba(251,113,133,0.10)",
+  CRITICAL: "rgba(244,63,94,0.12)",
+};
+// app neutral chip: textMuted on a 6% white tint; dot = textFaint
+const ARCHIVED_COLOUR = "#8B7EA8";
+const NEUTRAL_TEXT = "#B7A9D6";
+const NEUTRAL_TINT = "rgba(255,255,255,0.06)";
 const IST = "Asia/Kolkata";
 
 function ago(ts: string | number | Date | null | undefined): string {
@@ -77,10 +92,17 @@ function stripCopy(d: GuardianData) {
   }
 }
 
-export function GuardianStatus({ data }: { data: GuardianData }) {
+// intro: the first-visit explanation (GuardianIntro). introAt "top" places it
+// first in the content, right below her name and the status strip (calm);
+// "end" places it last, below everything (live alarm / vote / end-alarm card).
+export function GuardianStatus({ data, intro, introAt = "top" }: { data: GuardianData; intro?: ReactNode; introAt?: "top" | "end" }) {
   const d = data;
-  const colour = d.archived ? ARCHIVED_COLOUR : STATE_COLOUR[d.state] ?? ARCHIVED_COLOUR;
-  const darkText = !d.archived && d.state === "AMBER";
+  const known = !d.archived && !!STATE_COLOUR[d.state];
+  const stripStyle = {
+    background: known ? STATE_TINT[d.state] : NEUTRAL_TINT,
+    "--g-state": known ? STATE_COLOUR[d.state] : ARCHIVED_COLOUR,
+    "--g-state-ink": known ? STATE_TEXT[d.state] : NEUTRAL_TEXT,
+  } as CSSProperties;
   const initial = (d.name.match(/[A-Za-zÀ-ɏ]/)?.[0] ?? "V").toUpperCase();
   const { label, note } = stripCopy(d);
   const refreshSecs = d.live ? 3 : 10;
@@ -128,8 +150,8 @@ export function GuardianStatus({ data }: { data: GuardianData }) {
       </header>
 
       <section
-        className={`g-strip${darkText ? " g-strip--dark" : ""}${d.live ? " is-live" : ""}`}
-        style={{ background: colour }}
+        className={`g-strip${d.live ? " is-live" : ""}`}
+        style={stripStyle}
         role="status"
         data-testid={d.archived ? "archived-banner" : "state-banner"}
         data-state={d.archived ? "ARCHIVED" : d.state}
@@ -143,9 +165,10 @@ export function GuardianStatus({ data }: { data: GuardianData }) {
       </section>
 
       <div className="g-wrap">
+        {introAt === "top" && intro}
         <section className="g-summary" aria-label="Journey summary">
           <div className="g-summary__lead"><span className="g-summary__eyebrow">Journey overview</span><strong>{d.state === "IDLE" ? "No active journey" : `${label} journey`}</strong><span>{d.lastContactTs ? `Last contact ${ago(d.lastContactTs)}` : "Waiting for the first signal"}</span></div>
-          <div className="g-summary__stats"><div><span>Battery</span><strong>{d.battery == null ? "—" : `${Math.round(d.battery * 100)}%`}</strong></div><div><span>Updates</span><strong>{d.live ? "Live" : "Paused"}</strong></div></div>
+          <div className="g-summary__stats"><div><span>Battery</span><strong>{d.battery == null ? "N/A" : `${Math.round(d.battery * 100)}%`}</strong></div><div><span>Updates</span><strong>{d.live ? "Live" : "Paused"}</strong></div></div>
         </section>
         <section className="g-card g-map">
           <div className="g-section-head"><h2 className="g-h2">Last known location</h2>{d.mapLink && <a className="g-inline-link" href={d.mapLink} target="_blank" rel="noreferrer">Open full map</a>}</div>
@@ -223,6 +246,7 @@ export function GuardianStatus({ data }: { data: GuardianData }) {
 
         <p className="g-misuse">Shared with you to help her. Please do not forward this link. <a href="mailto:abuse@example.com">Report misuse</a></p>
         <a className="g-disclaimer-trigger" href="#g-disclaimer-dialog">Privacy &amp; legal notice</a>
+        {introAt === "end" && intro}
       </div>
 
       <div id="g-disclaimer-dialog" className="g-disclaimer" role="dialog" aria-modal="true" aria-labelledby="g-disclaimer-title">
@@ -289,25 +313,37 @@ export function LinkExpired() {
   );
 }
 
-// Guardian theme. Light and outdoor-readable by default; the whole scheme flips
-// to the products-site dark tokens under prefers-color-scheme: dark. The hero
-// band and state colours stay constant across both. Scoped to .g-shell so it
-// never touches the dark products site.
+// Guardian theme. Founder 2026-11-25 "Always app style": the page always uses the
+// app's deep-plum dark design, whatever the phone's colour mode (no light scheme).
+// Tokens are the app's default palette, "midnight" (apps/mobile/src/theme/palettes.json,
+// selected for "system" in ThemeProvider.tsx), plus the existing plum hero header.
+// Scoped to .g-shell/.g-top so it never touches the products site.
 function GuardianStyle() {
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: `
-.g-shell{
-  --ink:#1F1B2E;--muted:#6B667A;--ground:#FBF7F2;--card:#FFFFFF;--line:#ECE4D8;
+/* founder 2026-11-28 "Fix on guardian page only": the app ground behind the page, so overscroll
+   shows dark, not white. Only pages that render this style (the /g guardian view) get it; the
+   shared root layout and the products site are untouched. */
+html,body{background:#17131F;}
+.g-shell,.g-top{
+  color-scheme:dark;
+  /* app midnight palette: text, textMuted, bgBase, bgCard, borderBright, bgCard2 */
+  --ink:#F1ECE2;--muted:#B7A9D6;--ground:#17131F;--card:#221A32;--line:rgba(255,255,255,0.14);--card-2:#2A2238;
   --plum:#241019;--plum-2:#180D14;--rose:#C98E7A;--rose-line:rgba(201,160,99,0.28);
   --champagne:#C9A063;--champ-lite:#E6C79A;--ivory:#F3ECE4;
   --brand-a:#F250A6;--brand-b:#A85BD8;--brand-c:#E7B65C;--radius:16px;
+  /* app brand, stateSafe, stateDanger */
+  --brand-ink:#B7A3EA;--ok:#34D399;--bad:#FB7185;
   --sans:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Playfair Display","Cormorant Garamond","Georgia",serif;
+}
+.g-shell{
   margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 .g-shell *{box-sizing:border-box;}
-.g-shell a{color:inherit;}
+/* founder 2026-11-25 "Fix in this branch now": zero-specificity, so a button's own colour (.g-btn--danger/--primary) wins; it outranked them before */
+:where(.g-shell) a{color:inherit;}
 
 /* hero */
 .g-hero{background:radial-gradient(120% 220px at 50% -30px,rgba(120,40,80,0.5),transparent 62%),linear-gradient(180deg,var(--plum) 0%,var(--plum-2) 100%);
@@ -327,38 +363,38 @@ function GuardianStyle() {
 .g-hero__arrow{color:var(--champ-lite);font-weight:700;}
 
 /* state strip */
-.g-strip{display:flex;align-items:center;gap:13px;padding:14px 18px;color:#fff;}
-.g-strip--dark{color:#3A2A05;}
-.g-strip__ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,0.2);}
-.g-strip--dark .g-strip__ic{background:rgba(58,42,5,0.14);}
+.g-strip{display:flex;align-items:center;gap:13px;padding:14px 18px;color:var(--ink);border-top:1px solid var(--g-state);border-bottom:1px solid var(--g-state);}
+.g-strip__ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,0.06);color:var(--g-state-ink);}
 .g-strip__text{display:flex;flex-direction:column;min-width:0;}
-.g-strip__label{font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1.1;}
+.g-strip__label{font-weight:800;font-size:18px;letter-spacing:.01em;line-height:1.1;color:var(--g-state-ink);}
 .g-strip__note{font-size:13.5px;opacity:.95;}
 .g-strip__ticker{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.22);white-space:nowrap;}
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.08);white-space:nowrap;}
 .g-strip.is-live{animation:g-pulse 2.4s ease-in-out infinite;}
 @keyframes g-pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0);filter:brightness(1);}50%{box-shadow:0 0 0 6px rgba(255,255,255,0.12);filter:brightness(1.08);}}
 
 /* layout */
 .g-wrap{max-width:960px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px;}
 .g-card,.g-summary{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(31,27,46,0.06);min-width:0;}
-.g-summary{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#fff 0%,#fffaf5 56%,#f7ecf1 100%);}
-.g-summary__lead{display:flex;flex-direction:column;gap:3px;min-width:0}.g-summary__lead strong{font-family:var(--serif);font-size:25px;line-height:1.1}.g-summary__lead span:last-child{color:var(--muted);font-size:13px}.g-summary__eyebrow{color:var(--brand-b);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-summary__stats{display:flex;gap:10px;flex:0 0 auto}.g-summary__stats div{min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.7)}.g-summary__stats span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.g-summary__stats strong{display:block;margin-top:3px;font-size:16px}.g-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.g-section-head .g-h2{margin:0}.g-inline-link{font-size:12px;font-weight:700;color:var(--brand-b);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.g-summary{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);}
+.g-summary__lead{display:flex;flex-direction:column;gap:3px;min-width:0}.g-summary__lead strong{font-family:var(--serif);font-size:25px;line-height:1.1}.g-summary__lead span:last-child{color:var(--muted);font-size:13px}.g-summary__eyebrow{color:var(--brand-ink);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-summary__stats{display:flex;gap:10px;flex:0 0 auto}.g-summary__stats div{min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--ground)}.g-summary__stats span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.g-summary__stats strong{display:block;margin-top:3px;font-size:16px}.g-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}.g-section-head .g-h2{margin:0}.g-inline-link{font-size:12px;font-weight:700;color:var(--brand-b);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+/* founder 2026-11-25: --brand-b text was ~4.1:1 on white; --brand-ink (app brand) is used for link text */
+.g-inline-link,.g-disclaimer__eyebrow{color:var(--brand-ink);}
 .g-h2{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 
 /* map */
 .g-map__canvas{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:260px;
-  background:linear-gradient(115deg,#efe7dc 25%,#f6f0e7 37%,#efe7dc 50%);background-size:280% 100%;animation:g-shimmer 2.2s linear infinite;}
-.g-map__frame{position:relative;z-index:1;width:100%;height:320px;border:0;display:block;background:#e9e4df;}
+  background:linear-gradient(115deg,var(--card) 25%,var(--card-2) 37%,var(--card) 50%);background-size:280% 100%;animation:g-shimmer 2.2s linear infinite;}
+.g-map__frame{position:relative;z-index:1;width:100%;height:320px;border:0;display:block;background:var(--card);}
 .g-map__empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:0 24px;z-index:1;}
 .g-map__chip{position:absolute;left:12px;bottom:12px;z-index:2;font-size:12px;font-weight:600;color:var(--ink);
-  background:rgba(255,255,255,0.92);border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.14);}
+  background:rgba(34,26,50,0.92);border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
 .g-map__caption{margin:10px 2px 0;color:var(--muted);font-size:12px;}
 @keyframes g-shimmer{to{background-position:-280% 0;}}
 
 /* live feed */
 .g-live__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.g-live__tile{position:relative;margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#eee;}
+.g-live__tile{position:relative;margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card-2);}
 .g-live__tile img{width:100%;height:100%;object-fit:cover;display:block;}
 .g-live__chip{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(20,12,18,0.66);border-radius:999px;padding:3px 9px;}
 .g-empty-note{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;padding:6px 2px;}
@@ -379,16 +415,17 @@ function GuardianStyle() {
 
 /* buttons */
 .g-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;padding:0 22px;white-space:nowrap;}
-.g-btn--primary{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;box-shadow:0 6px 18px rgba(168,91,216,0.3);}
+.g-btn--primary{background:linear-gradient(135deg,#B83280,#8E44C4);color:#fff;box-shadow:0 6px 18px rgba(168,91,216,0.3);}
 .g-btn--danger{background:#C1121F;color:#fff;box-shadow:0 6px 18px rgba(193,18,31,0.26);}
-.g-btn--ghost{background:var(--card);border-color:#D8CFBF;color:var(--ink);}
+.g-btn--ghost{background:var(--card);border-color:var(--line);color:var(--ink);}
 .g-actions{display:none;gap:12px;}
 .g-timeline{grid-column:1 / -1;}
 
 /* mobile sticky bar */
 .g-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;gap:8px;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,242,0.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);}
-.g-sticky__link{text-align:center;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;}
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(23,19,31,0.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);}
+/* founder 2026-11-25 "Fix in this branch": tap target >= 48 px (was 20) */
+.g-sticky__link{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;}
 .g-sticky__row{display:flex;gap:10px;}
 .g-sticky__row .g-btn{flex:1;}
 
@@ -400,6 +437,41 @@ function GuardianStyle() {
 .g-disclaimer:target{display:grid;}
 .g-disclaimer__panel{width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(20,10,18,.28);}
 .g-disclaimer__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.g-disclaimer__eyebrow{display:block;color:var(--brand-b);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.g-disclaimer h2{margin:4px 0 0;font-family:var(--serif);font-size:27px;line-height:1.1}.g-disclaimer p{font-size:14px;line-height:1.55;color:var(--muted)}.g-disclaimer ul{margin:14px 0;padding-left:20px;color:var(--ink)}.g-disclaimer li{padding:4px 0;font-size:13.5px;line-height:1.45}.g-disclaimer__fine{font-size:12px!important}.g-disclaimer__close{color:var(--muted);font-size:28px;line-height:1;text-decoration:none;padding:0 2px}.g-disclaimer__done{width:100%;margin-top:6px;}
+
+/* first-visit explanation (GuardianIntro), founder 2026-11-21 "Match the dark page" */
+.g-intro{grid-column:1 / -1;}
+.g-intro .g-h2{margin-bottom:10px;}
+.g-intro__lines{margin:0 0 14px;padding-left:20px;color:var(--ink);}
+.g-intro__lines li{font-size:14.5px;line-height:1.5;margin:0 0 8px;}
+.g-intro__lines li::marker{color:var(--champagne);}
+.g-intro__done{width:100%;}
+.g-intro__summary{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:48px;display:flex;align-items:center;}
+.g-intro__body{margin-top:10px;}
+.g-intro__body .g-intro__lines{margin-bottom:0;}
+.g-intro--link{margin:-4px 0;}
+.g-intro__again{min-height:48px;padding:8px 2px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+
+/* vote + end-alarm cards above the hero, founder 2026-11-22 "Restyle to dark": page tokens (always dark, 2026-11-25) */
+.g-top{display:flow-root;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.g-top *{box-sizing:border-box;}
+.g-vote,.g-end{margin:16px;padding:16px;border-radius:18px;background:var(--card);color:var(--ink);}
+.g-vote{border:2px solid var(--bad);}
+.g-vote--closed{border-color:var(--muted);}
+.g-vote__title{margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink);}
+.g-vote__body{margin:0 0 12px;font-size:14px;color:var(--ink);}
+.g-vote__media{display:block;width:100%;border-radius:8px;margin-bottom:12px;}
+.g-vote__status{margin:0;font-size:15px;font-weight:600;color:var(--ink);}
+.g-vote__status--ok{margin:15px 0;color:var(--ok);}
+.g-vote__status--bad{margin:15px 0;color:var(--bad);}
+.g-vote__buttons,.g-end__row{display:flex;gap:12px;flex-wrap:wrap;}
+.g-end{border:2px solid var(--ink);}
+.g-end__cell{flex:1;min-width:140px;}
+.g-end__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:14px;font:700 16px var(--sans);line-height:1.25;text-align:center;border-radius:8px;text-decoration:none;border:0;cursor:pointer;}
+.g-end__btn--primary{color:var(--card);background:var(--ink);}
+.g-end__btn--secondary{color:var(--ink);background:transparent;border:2px solid var(--ink);}
+.g-end__btn--closed{color:var(--muted);background:var(--ground);border:1px solid var(--line);cursor:default;}
+.g-end__question{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--ink);}
+.g-end__line{margin:8px 0 0;font-size:14px;color:var(--muted);}
 
 /* link-expired card */
 .g-empty{text-align:center;padding:30px 22px;}
@@ -424,16 +496,6 @@ function GuardianStyle() {
 @media (max-width:350px){
   .g-hero__tag{display:none}.g-hero__name{font-size:29px}.g-strip__ticker{white-space:normal;text-align:center;max-width:62px}.g-summary__lead strong{font-size:22px}.g-live__grid{grid-template-columns:1fr}.g-sticky{padding-left:10px;padding-right:10px}.g-btn{padding:0 12px;font-size:14px}
   .g-disclaimer__panel{padding:18px}.g-disclaimer h2{font-size:24px}
-}
-
-/* dark scheme: products-site dark tokens */
-@media (prefers-color-scheme:dark){
-  .g-shell{--ground:#0B0A0C;--card:#170F14;--line:#392A33;--ink:#F3ECE4;--muted:#B7ABB6;}
-  .g-map__canvas{background:linear-gradient(115deg,#1a1016 25%,#241019 37%,#1a1016 50%);background-size:280% 100%;}
-  .g-map__chip{background:rgba(23,15,20,0.9);color:var(--ivory);border-color:var(--line);}
-  .g-live__tile{background:#241019;}
-  .g-btn--ghost{background:var(--card);border-color:var(--line);color:var(--ivory);}
-  .g-sticky{background:rgba(11,10,12,0.94);border-top-color:var(--line);}
 }
 
 @media (prefers-reduced-motion:reduce){

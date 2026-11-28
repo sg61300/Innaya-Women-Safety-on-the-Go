@@ -1,6 +1,7 @@
 import React from "react";
 import { render, fireEvent, act } from "@testing-library/react-native";
 import { Keyboard } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ThemeProvider } from "../theme";
 import type { Choice } from "../theme/ThemeProvider";
 
@@ -183,6 +184,20 @@ describe("otp", () => {
     await type(getByTestId, "otp-input", "123456");
     expect(mockVerifyOtp).toHaveBeenCalledWith({ email: "a@b.com", token: "123456", type: "signup" });
     expect(mockReplace).toHaveBeenCalledWith("/(setup)/permissions");
+  });
+
+  // Founder 2026-11-21 "Shorter guardian setup": a guardian (chooser answer saved
+  // on the device) goes back through "/" so index writes her role and routes the
+  // guardian steps; a user still goes to permissions.
+  it("routes a guardian (chooser answer guardian) to / after signup", async () => {
+    await AsyncStorage.setItem("vaira.setupRole", "guardian");
+    mockParams = { email: "a@b.com", type: "signup" };
+    mockVerifyOtp.mockResolvedValue({ error: null });
+    const { getByTestId } = await renderIn(<Otp />);
+    await type(getByTestId, "otp-input", "123456");
+    expect(mockReplace).toHaveBeenCalledWith("/");
+    expect(mockReplace).not.toHaveBeenCalledWith("/(setup)/permissions");
+    await AsyncStorage.removeItem("vaira.setupRole");
   });
 
   // D8: the OTP soft keyboard must be dismissed before the post-verify navigation

@@ -63,7 +63,7 @@ test("asked contact with an open request sees the vote card with buttons", async
   tables.cancel_requests = openReq;
   const html = await render(signGuardianToken("j1", "c1"));
   expect(html).toContain(CARD);
-  expect(html).toContain("Safe — cancel the alarm");
+  expect(html).toContain("Safe: cancel the\u00a0alarm");
   expect(html).not.toContain(READONLY);
   // a vote token was minted server-side into the form action
   expect(html).toMatch(/\/api\/cancel-request\/r1\/vote\?t=/);
@@ -76,7 +76,7 @@ test("legacy journey-only link shows the card read-only", async () => {
   const html = await render(signGuardianToken("j1"));
   expect(html).toContain(CARD);
   expect(html).toContain(READONLY);
-  expect(html).not.toContain("Safe — cancel the alarm");
+  expect(html).not.toContain("Safe: cancel the\u00a0alarm");
 });
 
 test("no card when no request is open", async () => {
@@ -114,11 +114,11 @@ test("no self-refresh meta outside an alarm state", async () => {
 test("G7: the Safe button is live inside the window and disabled after it", () => {
   const { CancelRequestCard } = require("@/app/g/[token]/CancelRequestCard");
   const props = { requestId: "r1", method: "word", mediaUrl: null, voteToken: "t", resolved: false, verdict: null };
-  const safeButton = (html: string) => html.slice(0, html.indexOf("Safe — cancel the alarm")).split("<button").pop() as string;
+  const safeButton = (html: string) => html.slice(0, html.indexOf("Safe: cancel the\u00a0alarm")).split("<button").pop() as string;
   expect(safeButton(renderToStaticMarkup(React.createElement(CancelRequestCard, props)))).not.toContain("disabled");
   const closed = renderToStaticMarkup(React.createElement(CancelRequestCard, { ...props, safeClosed: true }));
   expect(safeButton(closed)).toContain("disabled");
-  expect(closed).toContain("Not safe — keep it on");
+  expect(closed).toContain("Not safe: keep it\u00a0on");
 });
 
 // Fix lane R, H4: an expired vote link never leaves the guardian with nothing.
@@ -138,7 +138,7 @@ describe("expired vote link", () => {
   test("that guardian is asked now: the current card with live buttons", async () => {
     tables.cancel_requests = { ...openReq, created_at: new Date().toISOString() };
     const html = await render(signGuardianToken("j1", "c1"), "r0", agedVt("r0", "c1"));
-    expect(html).toContain("Safe — cancel the alarm");
+    expect(html).toContain("Safe: cancel the\u00a0alarm");
     expect(html).toMatch(/\/api\/cancel-request\/r1\/vote\?t=/);
     expect(html).not.toContain(CLOSED);
   });
@@ -147,7 +147,7 @@ describe("expired vote link", () => {
     tables.cancel_requests = { ...openReq, created_at: new Date().toISOString(), asked_contact_ids: ["c9"] };
     const html = await render(signGuardianToken("j1", "c1"), "r0", agedVt("r0", "c1"));
     expect(html).toContain(CLOSED);
-    expect(html).not.toContain("Safe — cancel the alarm");
+    expect(html).not.toContain("Safe: cancel the\u00a0alarm");
   });
 
   test("nothing open at all: a closed state, no buttons", async () => {

@@ -203,7 +203,7 @@ export default function JourneyActiveScreen() {
         <View style={{ position: "absolute", top: 12, left: 12, right: 120, gap: 8 }}>
           <Card testID="active-header" style={{ gap: 4 }}>
             <Text variant="bodyStrong" color="primary" numberOfLines={1}>
-              {i18n.t("active.fromTo", { from: journey?.from_label ?? "—", to: journey?.to_label ?? "—" })}
+              {i18n.t("active.fromTo", { from: journey?.from_label ?? "N/A", to: journey?.to_label ?? "N/A" })}
             </Text>
             <Text variant="caption" color="muted">
               {i18n.t("active.elapsedEta", { elapsed: fmtDur(elapsed), eta: fmtDur(Number(journey?.eta_seconds ?? 0)) })}

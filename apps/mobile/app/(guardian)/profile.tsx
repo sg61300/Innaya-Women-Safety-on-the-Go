@@ -14,6 +14,7 @@ import { useSession } from "../../src/store/session";
 import { supabase } from "../../src/lib/supabase";
 import { ALARM_CHANNEL_ID } from "../../src/lib/permissions";
 import i18n from "../../src/i18n";
+import { TourTarget } from "../../src/components/tour/TourProvider";
 
 const LOUD_KEY = "vaira.guardian.loudOverride";
 
@@ -156,8 +157,10 @@ export default function GuardianProfileScreen() {
     const { data } = await supabase.auth.getUser();
     const uid = data?.user?.id;
     if (uid) await supabase.from("profiles").update({ role_last_used: "user" }).eq("id", uid);
-    set({ role: "user" });
-    router.replace("/(user)/home");
+    set({ role: "user", profile: { ...(useSession.getState().profile ?? {}), role_last_used: "user" } });
+    // Through "/" (was straight to home) so decideRoute runs the user gates:
+    // a user must never skip the safety words (founder 2026-11-21 spec).
+    router.replace("/");
   };
 
   return (
@@ -172,6 +175,7 @@ export default function GuardianProfileScreen() {
           <Text variant="bodyStrong" color="primary" testID="guardian-profile-phone">{phone || i18n.t("guardian.profile.notAdded")}</Text>
         </Card>
 
+        <TourTarget id="guardianLoud">
         <Card style={{ gap: 8 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
             <View style={{ flex: 1 }}>
@@ -186,6 +190,7 @@ export default function GuardianProfileScreen() {
             <Text testID="guardian-loud-dnd-denied" variant="caption" color={p.stateDanger}>{i18n.t("guardian.profile.dndDenied")}</Text>
           ) : null}
         </Card>
+        </TourTarget>
 
         <Button3D testID="guardian-switch-role" full icon={UserCog} label={i18n.t("guardian.profile.switchToMySafety")} onPress={switchToMySafety} />
       </View>

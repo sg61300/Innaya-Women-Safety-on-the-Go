@@ -4,4 +4,4 @@ appId: com.vaira.app
 ---
 - longPressOn: { id: "sos" }
 - assertVisible: "Help is being called."
-- assertVisible: "I'm safe — cancel"
+- assertVisible: "I'm safe, cancel"

@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { View, Image, Linking } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import * as SecureStore from "expo-secure-store";
-import { User, Shield, KeyRound, Languages, Palette, Activity, Clock, Lock } from "lucide-react-native";
+import * as Notifications from "expo-notifications";
+import { User, Shield, KeyRound, Languages, Palette, Activity, Clock, Lock, UserCog } from "lucide-react-native";
 import { Screen } from "../../../src/components/Screen";
 import { Button3D } from "../../../src/components/Button3D";
 import { ProfileCard } from "../../../src/components/ProfileChrome";
@@ -12,6 +13,7 @@ import i18n from "../../../src/i18n";
 import { Text } from "../../../src/components/Text";
 import { Card } from "../../../src/components/Card";
 import { links } from "../../../src/lib/links";
+import { useSession } from "../../../src/store/session";
 
 const supportArtwork = require("../../../assets/illustrations/support-card.png");
 
@@ -57,6 +59,27 @@ export default function ProfileIndex() {
     router.replace("/(auth)/login");
   }
 
+  // Founder 2026-11-21 "Add switch in Profile": mirrors the guardian side's
+  // "Switch to My Safety". The account's name and terms are checked by
+  // decideRoute at "/"; notifications are a device permission, so a guardian
+  // who has not allowed them is asked first (the missing guardian step).
+  async function switchToGuardian() {
+    try {
+      const { data } = await supabase.auth.getUser();
+      const uid = data?.user?.id;
+      if (uid) {
+        const { error } = await supabase.from("profiles").update({ role_last_used: "guardian" }).eq("id", uid);
+        if (error) throw error;
+      }
+      useSession.getState().set({ role: "guardian", profile: { ...(useSession.getState().profile ?? {}), role_last_used: "guardian" } });
+      const granted = await Notifications.getPermissionsAsync().then((r) => r.granted, () => false);
+      console.log("[profile] switch to guardian", { notifications: granted });
+      router.replace((granted ? "/" : "/(setup)/guardian-notifications") as never);
+    } catch (e) {
+      console.warn("[profile] switch to guardian failed", (e as Error)?.message);
+    }
+  }
+
   const t = (k: string) => i18n.t(k);
 
   return (
@@ -92,6 +115,10 @@ export default function ProfileIndex() {
           </View>
         </View>
       </Card>
+
+      <View style={{ marginTop: 12 }}>
+        <Button3D testID="profile-switch-guardian" full icon={UserCog} label={t("profile.switchToGuardian")} onPress={switchToGuardian} />
+      </View>
 
       <View style={{ marginTop: 12 }}>
         <Button3D testID="profile-logout" variant="danger" full label={t("profile.logout")} onPress={logout} />

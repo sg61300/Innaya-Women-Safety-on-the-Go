@@ -101,10 +101,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const respond = (state: string | null) => {
       const accept = req.headers.get("accept") ?? "";
       if (accept.includes("text/html")) {
-        const msg = verdict === "cancel" ? "Thank you — the alarm has been cancelled."
-          : verdict === "reraise" ? "Thank you — the alarm has been turned back on."
-          : verdict === "keep" ? "Thank you — the alarm stays on."
-          : "Thank you — your answer was recorded.";
+        const msg = verdict === "cancel" ? "Thank you. The alarm has been cancelled."
+          : verdict === "reraise" ? "Thank you. The alarm has been turned back on."
+          : verdict === "keep" ? "Thank you. The alarm stays on."
+          : "Thank you. Your answer was recorded.";
         return new Response(`<!doctype html><meta charset="utf-8"><title>Recorded</title><body style="font:16px system-ui;padding:2rem"><p>${msg}</p></body>`, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
       }
       return Response.json({ verdict, state });

@@ -39,14 +39,17 @@ export function PermissionCard({
 
       <Text variant="body" color="muted" style={{ marginBottom: 20 }}>{reason}</Text>
 
-      <View style={{ flexDirection: "row", gap: 6, marginBottom: 18 }} accessibilityLabel={i18n.t("perm.progress", { index: index + 1, total })}>
-        {Array.from({ length: total }).map((_, k) => (
-          <View
-            key={k}
-            style={{ width: k === index ? 20 : 8, height: 8, borderRadius: 4, backgroundColor: k === index ? p.brand : p.border }}
-          />
-        ))}
-      </View>
+      {/* A single-step screen (guardian notifications) shows no progress dot. */}
+      {total > 1 ? (
+        <View testID="perm-progress" style={{ flexDirection: "row", gap: 6, marginBottom: 18 }} accessibilityLabel={i18n.t("perm.progress", { index: index + 1, total })}>
+          {Array.from({ length: total }).map((_, k) => (
+            <View
+              key={k}
+              style={{ width: k === index ? 20 : 8, height: 8, borderRadius: 4, backgroundColor: k === index ? p.brand : p.border }}
+            />
+          ))}
+        </View>
+      ) : null}
 
       <View style={{ gap: 10 }}>
         <Button3D testID="perm-allow" label={i18n.t("perm.allow")} onPress={onAllow} loading={busy} full />

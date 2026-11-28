@@ -9,6 +9,7 @@ import { cancelSafeOpen, CANCEL_GROUP_WINDOW_MS, CANCEL_LATE_SAFE_MS } from "@va
 import { CancelRequestCard } from "./CancelRequestCard";
 import { TurnOnAlerts } from "./TurnOnAlerts";
 import { GuardianEndCard } from "./GuardianEndCard";
+import { GuardianIntro } from "./GuardianIntro";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function GuardianPage({ params, searchParams }: { params: P
     const old = verifyGuardianTokenAnyAge(token);
     const endCheck = old?.contactId ? await guardianEndCheck(admin(), old.journeyId, old.contactId).catch(() => null) : null;
     const endShown = endCheck?.ok || endCheck?.reason === "window_closed";
-    return endShown ? <><GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} /><LinkExpired /></> : <LinkExpired />;
+    return endShown ? <><div className="g-top"><GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} /></div><LinkExpired /></> : <LinkExpired />;
   }
   const { journeyId, contactId } = guardian;
 
@@ -175,19 +176,32 @@ export default async function GuardianPage({ params, searchParams }: { params: P
   // ADR-043 I10: self-refresh while an alarm is live so the open cancel-request
   // card appears (and clears when resolved) without a manual reload.
   const liveAlarm = state === "EMERGENCY" || state === "CRITICAL" || state === "CANCEL_HOLD";
+  // First-visit explanation (founder 2026-11-21 "Both", "Below status"). In the
+  // calm state it sits below her name and status; during a live alarm or when a
+  // vote / end-alarm card is shown it is a closed box at the end of the page,
+  // below them and the status, so it never pushes a safety action down.
+  const introUrgent = liveAlarm || !!cancel || endShown;
 
   return (
     <>
       {liveAlarm && <meta httpEquiv="refresh" content="15" />}
       {silent && (
-        <div style={{ background: "#1f2937", color: "#e5e7eb", padding: "8px 16px", font: "600 14px system-ui", textAlign: "center" }}>
-          Silent alert — no siren on her phone. Her location, frames and audio are live for you.
+        // Founder 2026-11-25 "Always app style": app midnight bgCard2 + text (palettes.json).
+        <div style={{ background: "#2A2238", color: "#F1ECE2", padding: "8px 16px", font: "600 14px system-ui", textAlign: "center" }}>
+          Silent alert: no siren on her phone. Her location, frames and audio are live for you.
         </div>
       )}
-      {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}
-      {cancel && <CancelRequestCard {...cancel} />}
-      {contactId && vapidPublicKey && <TurnOnAlerts token={token} publicKey={vapidPublicKey} />}
-      <GuardianStatus data={data} />
+      {/* Founder 2026-11-22 "Restyle to dark": the end-alarm and vote cards sit on the page ground
+          and use its tokens (.g-top in GuardianStyle); always the app's dark style (2026-11-25). */}
+      {(endShown || cancel) && (
+        <div className="g-top">
+          {endShown && <GuardianEndCard token={token} confirming={end === "1"} closed={!endCheck?.ok} />}
+          {cancel && <CancelRequestCard {...cancel} />}
+        </div>
+      )}
+      {/* Founder 2026-11-25 "Fix all in this branch": on the page ground (.g-top), not the bare white body. */}
+      {contactId && vapidPublicKey && <div className="g-top"><TurnOnAlerts token={token} publicKey={vapidPublicKey} /></div>}
+      <GuardianStatus data={data} intro={<GuardianIntro urgent={introUrgent} />} introAt={introUrgent ? "end" : "top"} />
     </>
   );
 }

@@ -68,6 +68,21 @@ export function SubmitButton({
     return () => clearTimeout(t);
   }, [over, until]);
   const busy = over || sending;
+  // Founder 2026-11-28 "Dark card style, change test": the greyed Safe (Sending… / past the
+  // deadline) uses the app's bgCard2 #2A2238 with textMuted #B7A9D6 (palettes.json midnight),
+  // 6.98:1. Founder 2026-11-28 "Same dark style as Safe": a greyed Not safe (Sending…) uses the
+  // very same look; the live buttons keep their own colours.
+  const greyBg = "#2A2238";
+  const greyInk = "#B7A9D6";
+  // Founder 2026-11-28 "Add an outline": the dark greyed face is 1.10:1 against the vote card
+  // #221A32, so it gets a 1.5 px outline in the app's textFaint #8B7EA8 (palettes.json midnight),
+  // 4.48:1 against the card. Drawn as an inset box-shadow: size, radius, label and tap target
+  // stay exactly the same (no layout shift).
+  const greyEdge = "inset 0 0 0 1.5px #8B7EA8";
+  // Founder 2026-11-28 "i want same button size": the form is a column flex item that the
+  // vote row stretches to the row height, and the button fills it (flex: 1), so Safe and
+  // Not safe keep the same width and height in every state (live, greyed, Sending…) even
+  // when one label is a single line and the other wraps to two.
   return (
     <form
       method="post"
@@ -75,7 +90,7 @@ export function SubmitButton({
       onSubmit={() => {
         if (!over) setSending(true); // native POST still fires; no preventDefault
       }}
-      style={{ flex: 1, minWidth: 140 }}
+      style={{ flex: 1, minWidth: 140, display: "flex", flexDirection: "column" }}
     >
       <link rel="preload" as="image" href={WALK} fetchPriority="low" />
       <input type="hidden" name="safe" value={value} />
@@ -83,7 +98,7 @@ export function SubmitButton({
         type="submit"
         disabled={busy}
         aria-busy={sending}
-        style={{ width: "100%", padding: "14px", font: "700 16px system-ui", color: "#fff", background: busy ? "#9ca3af" : background, border: 0, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+        style={{ flex: 1, width: "100%", padding: "14px", font: "700 16px system-ui", color: busy ? greyInk : "#fff", background: busy ? greyBg : background, border: 0, boxShadow: busy ? greyEdge : undefined, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
       >
         {sending ? "Sending…" : label}
       </button>

@@ -1,13 +1,29 @@
 import { useEffect } from "react";
-import { Tabs, useRouter } from "expo-router";
+import { Tabs, useRouter, usePathname } from "expo-router";
 import { View } from "react-native";
 import * as Notifications from "expo-notifications";
 import { AppHeader } from "../../src/components/AppHeader";
 import { FooterNav } from "../../src/components/FooterNav";
 import { RequestSheet } from "../../src/components/RequestSheet";
+import { useTour } from "../../src/components/tour/TourProvider";
+import { useGuardianUi } from "../../src/store/guardianUi";
+import { shouldDismissGuardianTour } from "../../src/lib/guardianTour";
 
 export default function GuardianLayout() {
   const router = useRouter();
+  const pathname = usePathname();
+  const tour = useTour();
+  const requestOpen = useGuardianUi((s) => s.requestOpen);
+
+  // Guardian intro safety (founder 2026-11-21 spec): it never covers a safety
+  // action. If the request sheet opens, or the guardian leaves the intro's
+  // screens (a push opened monitor / confirm-safe, or she held SOS), the intro
+  // hides at once without being marked seen.
+  const tourActive = tour.active && tour.kind === "guardian";
+  const dismissTour = tour.dismiss;
+  useEffect(() => {
+    if (tourActive && shouldDismissGuardianTour({ pathname, requestOpen })) dismissTour();
+  }, [tourActive, pathname, requestOpen, dismissTour]);
 
   // ADR-043: a "cancel_request" push opens the confirm screen, which forwards to
   // the guardian web vote page via its per-guardian link. The legacy ADR-014

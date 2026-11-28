@@ -13,6 +13,7 @@ import {
   testerTermsAccepted,
 } from "../src/lib/testerTerms";
 import { decideRoute, type RouteProfile } from "../src/lib/route";
+import { getSetupRole, roleToWrite } from "../src/lib/setupRole";
 import { secureWords } from "../src/services/secureWords";
 import { registerPush } from "../src/services/push";
 
@@ -32,6 +33,7 @@ export default function Index() {
       const {
         data: { session },
       } = await supabase.auth.getSession();
+      const setupRole = await getSetupRole();
       if (!active) return;
       let profile: RouteProfile = null;
       if (session) {
@@ -41,6 +43,16 @@ export default function Index() {
           .eq("id", session.user.id)
           .single();
         profile = data ?? null;
+        // Founder 2026-11-21: the first-open chooser answer is written to the new
+        // account once it exists. On a failed write the local role still routes
+        // this launch; the next launch retries.
+        const write = roleToWrite(setupRole, profile);
+        if (write && profile) {
+          const { error } = await supabase.from("profiles").update({ role_last_used: write }).eq("id", session.user.id);
+          if (error) console.warn("[index] setup role write failed", error.message);
+          profile = { ...profile, role_last_used: write };
+          console.log("[index] setup role written", write);
+        }
         setSession({
           userId: session.user.id,
           role: (profile?.role_last_used as "user" | "guardian") ?? "user",
@@ -84,7 +96,7 @@ export default function Index() {
       // pass it through — decideRoute stays pure.
       const hasDeviceWords = (await secureWords.get("emergency")).length > 0;
       if (!active) return;
-      router.replace(decideRoute(!!session, storedLang, profile, TERMS_VERSION, hasDeviceWords));
+      router.replace(decideRoute(!!session, storedLang, profile, TERMS_VERSION, hasDeviceWords, setupRole));
     })();
     return () => {
       active = false;

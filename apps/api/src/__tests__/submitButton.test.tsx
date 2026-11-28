@@ -12,7 +12,7 @@ const load = () =>
     action: string; value: "true" | "false"; label: string; background: string; closed?: boolean; until?: number;
   }>;
 
-const base = { action: "/api/cancel-request/r1/vote?t=x", value: "true" as const, label: "Safe — cancel the alarm", background: "#065f46" };
+const base = { action: "/api/cancel-request/r1/vote?t=x", value: "true" as const, label: "Safe: cancel the alarm", background: "#065f46" };
 
 // T-SAFE-1 (part a): once the form is on its way the button is disabled, greyed and shows
 // "Sending…", and a centre-screen overlay shows the walking-logo loader (not inside the button).
@@ -25,7 +25,7 @@ test("T-SAFE-1a: the sending state is disabled, grey, labelled Sending…, with 
   const html = renderToStaticMarkup(<SubmitButton {...base} />);
   expect(html).toContain("Sending…");
   expect(html).toContain("disabled");
-  expect(html).toContain("#9ca3af"); // greyed button underneath
+  expect(html).toContain("#2A2238"); // greyed button underneath (app dark card, founder 2026-11-28)
   expect(html).toContain('role="status"'); // the loader is present
   // the loader sits in a full-screen centre overlay (campaign dark-plum layer), not in the button
   expect(html).toContain("#17111F"); // campaign dark-plum full-screen layer
@@ -35,7 +35,7 @@ test("T-SAFE-1a: the sending state is disabled, grey, labelled Sending…, with 
   expect(html).toContain("innaya-walk");
   expect(html).toContain("prefers-reduced-motion:reduce"); // still frame with reduced motion
   expect(html).not.toContain("animateTransform");
-  expect(html).not.toContain("Safe — cancel the alarm"); // the label is replaced while sending
+  expect(html).not.toContain("Safe: cancel the alarm"); // the label is replaced while sending
 });
 
 // T-SAFE-1 (part b): submitting flips the button to sending and does NOT prevent the native POST
@@ -63,11 +63,11 @@ test("T-SAFE-2: past the deadline it is disabled and grey with no loader", () =>
   const SubmitButton = load();
   const html = renderToStaticMarkup(<SubmitButton {...base} closed={true} until={Date.now() - 1} />);
   expect(html).toContain("disabled");
-  expect(html).toContain("#9ca3af");
+  expect(html).toContain("#2A2238");
   expect(html).not.toContain('role="status"'); // no loader on the dead button
   expect(html).not.toContain("innaya-walk");
   expect(html).not.toContain("Sending…");
-  expect(html).toContain("Safe — cancel the alarm");
+  expect(html).toContain("Safe: cancel the alarm");
 });
 
 // The 35-min deadline greying still works: live before the deadline, flips itself at it, not before.
