@@ -29,8 +29,8 @@
   "confirm.cancelledBanner": "ನೀವು ಅಲಾರಂ ರದ್ದುಗೊಳಿಸಿದ್ದೀರಿ. ಜಾಗರೂಕರಾಗಿರಿ.",
   "confirm.raiseAlarm": "ಅಲಾರಂ ಎಬ್ಬಿಸಿ",
   "confirm.back": "ಹಿಂದೆ",
-  "confirm.openingVotePage": "ಪಾಲಕ ಪುಟ ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
-  "confirm.openVotePage": "ಪಾಲಕ ಪುಟ ತೆರೆಯಿರಿ",
+  "confirm.openingVotePage": "ಪೋಷಕ ಪುಟ ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
+  "confirm.openVotePage": "ಪೋಷಕ ಪುಟ ತೆರೆಯಿರಿ",
   "status.notTravelling": "ಪ್ರಯಾಣಿಸುತ್ತಿಲ್ಲ",
   "status.countdown": "ಮೇಲ್ವಿಚಾರಣೆ {{time}} ರಲ್ಲಿ ಪ್ರಾರಂಭ",
   "status.armed": "ಮೇಲ್ವಿಚಾರಣೆ ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಾರಂಭ",
@@ -47,101 +47,101 @@
   "countdown.caption": "ಸೆಕೆಂಡುಗಳು",
   "tour": {
     "ring": {
-      "tag": "Safety Status",
-      "title": "Your INNAYA Ring",
-      "body": "This living ring shows your real-time safety status. Violet = standby, green = safe on a journey, amber = being checked in on, red = emergency active. Three of your guardians are always watching."
+      "tag": "ಸುರಕ್ಷತಾ ಸ್ಥಿತಿ",
+      "title": "ನಿಮ್ಮ INNAYA ರಿಂಗ್",
+      "body": "ಈ ರಿಂಗ್ ನಿಮ್ಮ ಸುರಕ್ಷತಾ ಸ್ಥಿತಿಯನ್ನು ತೋರಿಸುತ್ತದೆ."
     },
     "quickActions": {
-      "tag": "Quick Actions",
-      "title": "One-tap Connect",
-      "body": "Call your guardian, start a WhatsApp video check-in, or activate live microphone monitoring. All without unlocking or searching. These appear even mid-journey."
+      "tag": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+      "title": "ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಸಂಪರ್ಕ",
+      "body": "ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ಕರೆ ಮಾಡಿ, WhatsApp ವೀಡಿಯೊ ಚೆಕ್-ಇನ್ ಆರಂಭಿಸಿ, ಅಥವಾ ಲೈವ್ ಮೈಕ್ರೊಫೋನ್ ಮೇಲ್ವಿಚಾರಣೆ ಆನ್ ಮಾಡಿ. ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡದೆ ಅಥವಾ ಹುಡುಕದೆ. ಇವು ಪ್ರಯಾಣದ ನಡುವೆಯೂ ಕಾಣಿಸುತ್ತವೆ."
     },
     "journeyCard": {
-      "tag": "Journey Card",
-      "title": "Plan a Safe Journey",
-      "body": "Tap \"Start safe journey\" before you travel. Guardian tracks your route, sends auto check-ins, and alerts your guardians if you go off-course or don't respond."
+      "tag": "ಪ್ರಯಾಣ ಕಾರ್ಡ್",
+      "title": "ಸುರಕ್ಷಿತ ಪ್ರಯಾಣವನ್ನು ಯೋಜಿಸಿ",
+      "body": "ಪ್ರಯಾಣಕ್ಕೆ ಮೊದಲು \"ಸುರಕ್ಷಿತ ಪ್ರಯಾಣ ಆರಂಭಿಸಿ\" ಟ್ಯಾಪ್ ಮಾಡಿ. INNAYA ನಿಮ್ಮ ಮಾರ್ಗವನ್ನು ಗಮನಿಸುತ್ತದೆ, ತಾನಾಗಿಯೇ ಚೆಕ್-ಇನ್ ಕಳುಹಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಮಾರ್ಗದಿಂದ ದೂರ ಹೋದರೆ ಅಥವಾ ಉತ್ತರಿಸದಿದ್ದರೆ ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತದೆ."
     },
     "tourButton": {
-      "tag": "Tour Button",
-      "title": "This Tour Button",
-      "body": "This \"?\" in the header replays this interactive tour anytime you want a refresher. No need to dig into settings."
+      "tag": "ಪ್ರವಾಸ ಬಟನ್",
+      "title": "ಈ ಪ್ರವಾಸ ಬಟನ್",
+      "body": "ಹೆಡರ್‌ನಲ್ಲಿರುವ ಈ \"?\" ಅನ್ನು ನೀವು ಬಯಸಿದಾಗ ಈ ಸಂವಾದಾತ್ಮಕ ಪ್ರವಾಸವನ್ನು ಮತ್ತೆ ತೋರಿಸುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಹುಡುಕುವ ಅಗತ್ಯವಿಲ್ಲ."
     },
     "sos": {
-      "tag": "Emergency",
-      "title": "SOS. Always Here",
-      "body": "The raised red button in the footer never moves and never hides. Press and hold for 1 second on any screen to instantly alert all your guardians with your live location."
+      "tag": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ",
+      "title": "SOS. ಯಾವಾಗಲೂ ಇಲ್ಲಿ",
+      "body": "ಫೂಟರ್‌ನಲ್ಲಿರುವ ಎತ್ತರದ ಕೆಂಪು ಬಟನ್ ಎಂದಿಗೂ ಜಾಗ ಬದಲಿಸುವುದಿಲ್ಲ ಮತ್ತು ಮರೆಯಾಗುವುದಿಲ್ಲ. ಯಾವುದೇ ಪರದೆಯಲ್ಲಿ 1 ಸೆಕೆಂಡ್ ಒತ್ತಿ ಹಿಡಿದರೆ ನಿಮ್ಮ ಎಲ್ಲಾ ಪೋಷಕರಿಗೆ ನಿಮ್ಮ ನೇರ ಸ್ಥಳದೊಂದಿಗೆ ತಕ್ಷಣ ಎಚ್ಚರಿಕೆ ಹೋಗುತ್ತದೆ."
     },
     "regionsMap": {
-      "tag": "Unsafe Regions",
-      "title": "Live Danger Map",
-      "body": "Red zones are active danger areas. Amber zones need caution. Each pin shows recent reports, police station distance, and crowd safety scores. Updated in real time."
+      "tag": "ಅಸುರಕ್ಷಿತ ಪ್ರದೇಶಗಳು",
+      "title": "ನೇರ ಅಪಾಯ ನಕ್ಷೆ",
+      "body": "ಕೆಂಪು ವಲಯಗಳು ಸಕ್ರಿಯ ಅಪಾಯದ ಪ್ರದೇಶಗಳು. ಆಂಬರ್ ವಲಯಗಳಲ್ಲಿ ಎಚ್ಚರಿಕೆ ಬೇಕು. ಪ್ರತಿ ಪಿನ್ ಇತ್ತೀಚಿನ ವರದಿಗಳು, ಪೊಲೀಸ್ ಠಾಣೆಯ ದೂರ ಮತ್ತು ಜನಸಂದಣಿ ಸುರಕ್ಷತಾ ಸ್ಕೋರ್ ತೋರಿಸುತ್ತದೆ. ನೈಜ ಸಮಯದಲ್ಲಿ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ."
     },
     "regionCards": {
-      "tag": "Region Cards",
-      "title": "Region Detail Cards",
-      "body": "Tap any region card for incident reports, number of recent cases, police contact, and a \"Navigate around\" option that re-routes you away from the zone."
+      "tag": "ಪ್ರದೇಶ ಕಾರ್ಡ್‌ಗಳು",
+      "title": "ಪ್ರದೇಶ ವಿವರ ಕಾರ್ಡ್‌ಗಳು",
+      "body": "ಯಾವುದೇ ಪ್ರದೇಶ ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡಿ ಘಟನೆಯ ವರದಿಗಳು, ಇತ್ತೀಚಿನ ಪ್ರಕರಣಗಳ ಸಂಖ್ಯೆ, ಪೊಲೀಸ್ ಸಂಪರ್ಕ, ಮತ್ತು ನಿಮ್ಮನ್ನು ಆ ವಲಯದಿಂದ ದೂರ ಬೇರೆ ಮಾರ್ಗದಲ್ಲಿ ಕೊಂಡೊಯ್ಯುವ \"ಸುತ್ತಲೂ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ\" ಆಯ್ಕೆ ನೋಡಿ."
     },
     "route": {
-      "tag": "Route Setup",
-      "title": "Start & End Points",
-      "body": "Enter where you're starting from and where you're going. If your route passes a known unsafe area, INNAYA warns you and monitors more closely on that segment."
+      "tag": "ಮಾರ್ಗ ಸೆಟಪ್",
+      "title": "ಆರಂಭ ಮತ್ತು ಅಂತ್ಯ ಸ್ಥಳಗಳು",
+      "body": "ನೀವು ಎಲ್ಲಿಂದ ಹೊರಡುತ್ತಿದ್ದೀರಿ ಮತ್ತು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ ಎಂದು ನಮೂದಿಸಿ. ನಿಮ್ಮ ಮಾರ್ಗವು ತಿಳಿದಿರುವ ಅಸುರಕ್ಷಿತ ಪ್ರದೇಶದ ಮೂಲಕ ಹಾದುಹೋದರೆ, INNAYA ನಿಮಗೆ ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತದೆ ಮತ್ತು ಆ ಭಾಗದಲ್ಲಿ ಹೆಚ್ಚು ಗಮನವಿಡುತ್ತದೆ."
     },
     "cityGps": {
-      "tag": "City & GPS",
-      "title": "City Region Picker",
-      "body": "Select your city from the dropdown so INNAYA loads the correct local unsafe-zone data. Tap the crosshair button to auto-detect your location via GPS in seconds."
+      "tag": "ನಗರ ಮತ್ತು GPS",
+      "title": "ನಗರ ಪ್ರದೇಶ ಆಯ್ಕೆ",
+      "body": "ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ನಗರವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಆಗ INNAYA ಸರಿಯಾದ ಸ್ಥಳೀಯ ಅಸುರಕ್ಷಿತ-ವಲಯ ಡೇಟಾ ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಕೆಲವೇ ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ GPS ಮೂಲಕ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ತಾನಾಗಿಯೇ ಪತ್ತೆಮಾಡಲು ಸ್ಥಳ ಪತ್ತೆ ಬಟನ್ ಒತ್ತಿ."
     },
     "safeWord": {
-      "tag": "Safe Word",
-      "title": "Your Secret Safe Word",
-      "body": "Pick a word only you would naturally say. Not \"okay\" or \"fine\". Say it aloud or type it during any check-in to confirm you're safe. If you don't respond, an alert fires automatically."
+      "tag": "ಸುರಕ್ಷತಾ ಪದ",
+      "title": "ನಿಮ್ಮ ರಹಸ್ಯ ಸುರಕ್ಷತಾ ಪದ",
+      "body": "ಒಂದು ರಹಸ್ಯ ಪದವು ಚೆಕ್-ಇನ್ ಸಮಯದಲ್ಲಿ ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ಸಾಬೀತುಪಡಿಸುತ್ತದೆ."
     },
     "simulate": {
-      "tag": "Practice Mode",
-      "title": "Simulation & Drills",
-      "body": "Run a safety drill to test the full alert chain, start a fake live stream that looks real on social media, or send a test WhatsApp check-in. Practice keeps you ready when it actually matters."
+      "tag": "ಅಭ್ಯಾಸ ಮೋಡ್",
+      "title": "ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು ಡ್ರಿಲ್‌ಗಳು",
+      "body": "ನಿಮ್ಮ ಸುರಕ್ಷತಾ ಸಾಧನಗಳ ಅಭ್ಯಾಸವನ್ನು ಇಲ್ಲಿ ಮಾಡಿ."
     },
     "guardians": {
-      "tag": "Your Guardians",
-      "title": "Guardian Contacts",
-      "body": "Add family and trusted friends here. Primary guardians get alerted first; buffer contacts step in if a primary doesn't answer within 3 minutes. Up to 10 primary + 5 buffer."
+      "tag": "ನಿಮ್ಮ ಪೋಷಕರು",
+      "title": "ಪೋಷಕ ಸಂಪರ್ಕಗಳು",
+      "body": "ಕುಟುಂಬ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಸ್ನೇಹಿತರನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ. ಪ್ರಮುಖ ಪೋಷಕರಿಗೆ ಮೊದಲು ಎಚ್ಚರಿಕೆ ಸಿಗುತ್ತದೆ; ಪ್ರಮುಖರು 3 ನಿಮಿಷದಲ್ಲಿ ಉತ್ತರಿಸದಿದ್ದರೆ ಬಫರ್ ಸಂಪರ್ಕಗಳು ಮುಂದೆ ಬರುತ್ತವೆ. ಗರಿಷ್ಠ 10 ಪ್ರಮುಖ + 5 ಬಫರ್."
     },
     "ui": {
-      "close": "Close tour",
-      "next": "Next →",
-      "done": "Done ✓",
+      "close": "ಪ್ರವಾಸ ಮುಚ್ಚಿ",
+      "next": "ಮುಂದೆ →",
+      "done": "ಮುಗಿದಿದೆ ✓",
       "back": "←",
-      "hint": "← swipe or tap Next to advance →"
+      "hint": "← ಸ್ವೈಪ್ ಮಾಡಿ ಅಥವಾ ಮುಂದೆ ಹೋಗಲು ಮುಂದೆ ಟ್ಯಾಪ್ ಮಾಡಿ →"
     },
     "gTrustees": {
-      "tag": "Your people",
-      "title": "People you protect",
-      "body": "Everyone you protect. Tap her card during her journey to see her live."
+      "tag": "ನಿಮ್ಮ ಜನರು",
+      "title": "ನೀವು ರಕ್ಷಿಸುವವರು",
+      "body": "ನೀವು ರಕ್ಷಿಸುವ ಎಲ್ಲರೂ. ಆಕೆಯ ಪ್ರಯಾಣದ ಸಮಯದಲ್ಲಿ ಆಕೆಯ ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡಿ ಆಕೆಯನ್ನು ನೇರವಾಗಿ ನೋಡಿ."
     },
     "gRequest": {
-      "tag": "Requests",
-      "title": "Can you watch over her?",
-      "body": "When she starts a journey, you may be asked to watch over her. Answer Yes or Can't right now. No answer in 3 minutes counts as no, and the next guardian is asked."
+      "tag": "ವಿನಂತಿಗಳು",
+      "title": "ಆಕೆಯನ್ನು ಗಮನಿಸಬಹುದೇ?",
+      "body": "ಆಕೆ ಪ್ರಯಾಣ ಆರಂಭಿಸಿದಾಗ, ಆಕೆಯನ್ನು ಗಮನಿಸಲು ನಿಮ್ಮನ್ನು ಕೇಳಬಹುದು. \"ಹೌದು\" ಅಥವಾ \"ಈಗ ಸಾಧ್ಯವಿಲ್ಲ\" ಎಂದು ಉತ್ತರಿಸಿ. 3 ನಿಮಿಷದಲ್ಲಿ ಉತ್ತರ ಇಲ್ಲದಿದ್ದರೆ ಅದು \"ಇಲ್ಲ\" ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಮುಂದಿನ ಪೋಷಕರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ."
     },
     "gLive": {
-      "tag": "Live view",
-      "title": "Her live view",
-      "body": "Here you see her location, status and battery. You can check on her, call her or raise SOS. End an alarm only after you have spoken to her yourself."
+      "tag": "ನೇರ ನೋಟ",
+      "title": "ಆಕೆಯ ನೇರ ನೋಟ",
+      "body": "ಇಲ್ಲಿ ನೀವು ಆಕೆಯ ಸ್ಥಳ, ಸ್ಥಿತಿ ಮತ್ತು ಬ್ಯಾಟರಿಯನ್ನು ನೋಡುತ್ತೀರಿ. ನೀವು ಆಕೆಯ ಸ್ಥಿತಿ ನೋಡಬಹುದು, ಕರೆ ಮಾಡಬಹುದು ಅಥವಾ SOS ಕಳುಹಿಸಬಹುದು. ನೀವೇ ಆಕೆಯೊಂದಿಗೆ ಮಾತನಾಡಿದ ನಂತರವೇ ಅಲಾರ್ಮ್ ನಿಲ್ಲಿಸಿ."
     },
     "gSos": {
-      "tag": "Emergency",
-      "title": "SOS for her",
-      "body": "Hold the red button for 1 second to raise SOS for someone you protect. After you confirm, everyone is alerted and you can call 112."
+      "tag": "ತುರ್ತು ಪರಿಸ್ಥಿತಿ",
+      "title": "ಆಕೆಗಾಗಿ SOS",
+      "body": "ನೀವು ರಕ್ಷಿಸುವವರಿಗಾಗಿ SOS ಕಳುಹಿಸಲು ಕೆಂಪು ಬಟನ್ ಅನ್ನು 1 ಸೆಕೆಂಡ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ. ನೀವು ದೃಢೀಕರಿಸಿದ ನಂತರ ಎಲ್ಲರಿಗೂ ಎಚ್ಚರಿಕೆ ಹೋಗುತ್ತದೆ ಮತ್ತು ನೀವು 112 ಗೆ ಕರೆ ಮಾಡಬಹುದು."
     },
     "gLoud": {
-      "tag": "Alerts",
-      "title": "Always alert me loudly",
-      "body": "Turn this on so alarms ring at full volume even when your phone is silent."
+      "tag": "ಎಚ್ಚರಿಕೆಗಳು",
+      "title": "ಯಾವಾಗಲೂ ಜೋರಾಗಿ ಎಚ್ಚರಿಸಿ",
+      "body": "ಇದನ್ನು ಆನ್ ಮಾಡಿ, ಆಗ ಫೋನ್ ಮೌನವಾಗಿದ್ದರೂ ಅಲಾರಂಗಳು ಪೂರ್ಣ ಶಬ್ದದಲ್ಲಿ ಬಾರಿಸುತ್ತವೆ."
     },
     "gHelp": {
-      "tag": "Help",
-      "title": "See this again",
-      "body": "Tap ? to replay this intro any time."
+      "tag": "ಸಹಾಯ",
+      "title": "ಇದನ್ನು ಮತ್ತೆ ನೋಡಿ",
+      "body": "ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಈ ಪರಿಚಯವನ್ನು ಮತ್ತೆ ನೋಡಲು ? ಟ್ಯಾಪ್ ಮಾಡಿ."
     }
   },
   "footer.home": "Home",
@@ -210,7 +210,7 @@
   "perm.battery.title": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿಡಿ",
   "perm.battery.reason": "Android ಹಿನ್ನೆಲೆಯಲ್ಲಿ ನಮ್ಮನ್ನು ವಿರಾಮಗೊಳಿಸಬಹುದು. ಇದನ್ನು ಆಫ್ ಮಾಡುವುದರಿಂದ ಕಾವಲು ಚಾಲನೆಯಲ್ಲಿರುತ್ತದೆ.",
   "profile.title": "ನಿಮ್ಮ ಬಗ್ಗೆ ನಮಗೆ ತಿಳಿಸಿ",
-  "profile.sub": "ಇದು ನಿಮ್ಮ ರಕ್ಷಕರು ನಿಮ್ಮನ್ನು ಬೇಗ ತಲುಪಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಧ್ವನಿಯಿಂದ ಒಂದು ಕ್ಷೇತ್ರವನ್ನು ತುಂಬಲು ಮೈಕ್ ಒತ್ತಿರಿ.",
+  "profile.sub": "ಇದು ನಿಮ್ಮ ಪೋಷಕರು ನಿಮ್ಮನ್ನು ಬೇಗ ತಲುಪಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಧ್ವನಿಯಿಂದ ಒಂದು ಕ್ಷೇತ್ರವನ್ನು ತುಂಬಲು ಮೈಕ್ ಒತ್ತಿರಿ.",
   "profile.aboutYou": "ನಿಮ್ಮ ಬಗ್ಗೆ",
   "profile.name": "ಪೂರ್ಣ ಹೆಸರು",
   "profile.age": "ವಯಸ್ಸು",
@@ -246,8 +246,8 @@
   "profile.saveError": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "profile.errOccupation": "ದಯವಿಟ್ಟು ನಿಮ್ಮನ್ನು ಉತ್ತಮವಾಗಿ ವಿವರಿಸುವುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "profile.errAgeRequired": "ವಯಸ್ಸು ಅಗತ್ಯವಿದೆ.",
-  "profile.errOwnEmail": "ನಿಮ್ಮದೇ ಇಮೇಲ್ ಅನ್ನು ರಕ್ಷಕರ ಇಮೇಲ್ ಆಗಿ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
-  "profile.errOwnNumber": "ನಿಮ್ಮದೇ ಸಂಖ್ಯೆಯನ್ನು ರಕ್ಷಕರಾಗಿ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "profile.errOwnEmail": "ನಿಮ್ಮದೇ ಇಮೇಲ್ ಅನ್ನು ಪೋಷಕರ ಇಮೇಲ್ ಆಗಿ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "profile.errOwnNumber": "ನಿಮ್ಮದೇ ಸಂಖ್ಯೆಯನ್ನು ಪೋಷಕರಾಗಿ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
   "profile.errAgeNumber": "ನಿಮ್ಮ ವಯಸ್ಸನ್ನು ಸಂಖ್ಯೆಗಳಲ್ಲಿ ನಮೂದಿಸಿ.",
   "words.title": "ನಿಮ್ಮ ಸುರಕ್ಷತಾ ಪದಗಳು",
   "words.sub": "ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ, ನಾವು ಮೌನವಾಗಿ ನಿಮ್ಮ ರಕ್ಷಣೆ ಆರಂಭಿಸುತ್ತೇವೆ.",
@@ -369,9 +369,9 @@
   "home.journeyIdlePrompt": "ಇಂದು ಪ್ರಯಾಣಿಸುತ್ತಿದ್ದೀರಾ ಮತ್ತು ನಾವು ನಿಮ್ಮೊಂದಿಗೆ ಇರಬೇಕೇ?",
   "home.planJourney": "ನನ್ನ ಪ್ರಯಾಣ ಯೋಜಿಸಿ",
   "home.orTapSos": "ಅಥವಾ ಯಾವಾಗ ಬೇಕಾದರೂ SOS ಒತ್ತಿರಿ.",
-  "home.guardiansCount": "{{count}} ರಕ್ಷಕರು",
-  "home.guardiansCount_one": "{{count}} ರಕ್ಷಕ",
-  "home.guardiansCount_other": "{{count}} ರಕ್ಷಕರು",
+  "home.guardiansCount": "{{count}} ಪೋಷಕರು",
+  "home.guardiansCount_one": "{{count}} ಪೋಷಕ",
+  "home.guardiansCount_other": "{{count}} ಪೋಷಕರು",
   "home.arrived": "ನಾನು ತಲುಪಿದೆ",
   "home.changeRoute": "ಸಮಯ ಅಥವಾ ಮಾರ್ಗ ಬದಲಿಸಿ",
   "home.shareLink": "ಲೈವ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
@@ -458,7 +458,7 @@
   "appearance.close": "ರೂಪ ಮುಚ್ಚಿ",
   "profile.tabDetails": "ವಿವರಗಳು",
   "profile.tabPrivacy": "ಗೌಪ್ಯತೆ",
-  "profile.tabGuardians": "ರಕ್ಷಕರು",
+  "profile.tabGuardians": "ಪೋಷಕರು",
   "profile.tabVitals": "ಜೀವಸೂಚಕಗಳು",
   "profile.tabHistory": "ಇತಿಹಾಸ",
   "profile.appearance": "ರೂಪ",
@@ -531,8 +531,8 @@
   "journeyNew.retake": "ಮತ್ತೆ ತೆಗೆಯಿರಿ",
   "journeyNew.start": "ನನ್ನ ಮೇಲೆ ಕಣ್ಣಿಡಲು ಆರಂಭಿಸಿ",
   "journeyNew.consentCaption": "ಆರಂಭಿಸುವ ಮೂಲಕ, ಈ ಪ್ರಯಾಣ ನಿಮ್ಮ ಸ್ವಂತ ಸುರಕ್ಷತೆಗಾಗಿ ಎಂದು ಮತ್ತು ನಿಮ್ಮ ಸುತ್ತಮುತ್ತಲಿನ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ನೀವು ಒಪ್ಪುತ್ತೀರಿ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೀರಿ.",
-  "journeyNew.needGuardianEmail": "ಪ್ರಯಾಣ ಆರಂಭಿಸಲು ಕನಿಷ್ಠ ಒಬ್ಬ ರಕ್ಷಕರ ಇಮೇಲ್ ಐಡಿ ಬೇಕು, ಅಗತ್ಯವಿದ್ದಾಗ ಯಾರನ್ನಾದರೂ ಸಂಪರ್ಕಿಸಲು ಇದು ನೆರವಾಗುತ್ತದೆ.",
-  "journeyNew.addGuardianEmail": "ರಕ್ಷಕರ ಇಮೇಲ್ ಸೇರಿಸಿ",
+  "journeyNew.needGuardianEmail": "ಪ್ರಯಾಣ ಆರಂಭಿಸಲು ಕನಿಷ್ಠ ಒಬ್ಬ ಪೋಷಕರ ಇಮೇಲ್ ಐಡಿ ಬೇಕು, ಅಗತ್ಯವಿದ್ದಾಗ ಯಾರನ್ನಾದರೂ ಸಂಪರ್ಕಿಸಲು ಇದು ನೆರವಾಗುತ್ತದೆ.",
+  "journeyNew.addGuardianEmail": "ಪೋಷಕರ ಇಮೇಲ್ ಸೇರಿಸಿ",
   "journeyNew.createError": "ಪ್ರಯಾಣ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "journeyNew.routeError": "ಮಾರ್ಗವನ್ನು ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಕೊನೆಯ ಮಾರ್ಗದೊಂದಿಗೆ ಮೇಲ್ವಿಚಾರಣೆ ಮುಂದುವರಿಯುತ್ತದೆ.",
   "journeyNew.locationError": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ಪಡೆಯಲಾಗಲಿಲ್ಲ. ನಿಖರ ಸ್ಥಳವನ್ನು ಆನ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಸ್ಥಳವನ್ನು ಟೈಪ್ ಮಾಡಿ.",
@@ -564,7 +564,7 @@
   "timeline.routeAway": "ಗಮ್ಯದಿಂದ ದೂರ ಸಾಗುತ್ತಿದ್ದಾರೆ. ಆಕೆಯ ಸುರಕ್ಷತಾ ಪದ ಕೇಳುತ್ತಿದ್ದೇವೆ",
   "timeline.monitorCap": "ಪ್ರಯಾಣ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮುಗಿಯಿತು (ಸಮಯ ಮಿತಿ, ಎಚ್ಚರಿಕೆ ಇಲ್ಲ)",
   "guardian.trustees.title": "ನೀವು ರಕ್ಷಿಸುವವರು",
-  "guardian.trustees.empty": "ಇನ್ನೂ ಯಾರೂ ನಿಮ್ಮನ್ನು ರಕ್ಷಕರಾಗಿ ಸೇರಿಸಿಲ್ಲ.",
+  "guardian.trustees.empty": "ಇನ್ನೂ ಯಾರೂ ನಿಮ್ಮನ್ನು ಪೋಷಕರಾಗಿ ಸೇರಿಸಿಲ್ಲ.",
   "guardian.trustees.notTravelling": "ಪ್ರಯಾಣಿಸುತ್ತಿಲ್ಲ",
   "guardian.detail.route": "ಮಾರ್ಗ",
   "guardian.detail.checkOnHer": "ಆಕೆಯ ಸ್ಥಿತಿ ನೋಡಿ",
@@ -579,7 +579,7 @@
   "guardian.request.no": "ಈಗ ಸಾಧ್ಯವಿಲ್ಲ",
   "guardian.request.expanderTitle": "ನೀವು ಏನು ನೋಡುತ್ತೀರಿ ಮತ್ತು ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ",
   "guardian.request.expanderBody": "ಪ್ರಯಾಣದ ಸಮಯದಲ್ಲಿ ಆಕೆಯ ನೇರ ಸ್ಥಳ ಮತ್ತು ಸ್ಥಿತಿ ನೋಡುತ್ತೀರಿ. ಆಕೆ ಚೆಕ್-ಇನ್‌ಗೆ ಪ್ರತಿಕ್ರಿಯಿಸದಿದ್ದರೆ, ಆಕೆಯನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾವು ಕೇಳುತ್ತೇವೆ. ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಕರೆ, ಸಂದೇಶ ಅಥವಾ ಎಚ್ಚರಿಕೆ ಮಾಡಬಹುದು.",
-  "guardian.request.queue": "ಕೇಳಲಾದ {{total}} ರಕ್ಷಕರಲ್ಲಿ ನೀವು #{{position}}.",
+  "guardian.request.queue": "ಕೇಳಲಾದ {{total}} ಪೋಷಕರಲ್ಲಿ ನೀವು #{{position}}.",
   "guardian.request.error": "ನಿಮ್ಮ ಉತ್ತರ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "guardian.monitor.live": "ನೇರ",
   "guardian.monitor.cameraPaused": "ಕ್ಯಾಮೆರಾ ವಿರಾಮ",
@@ -608,7 +608,7 @@
   "guardian.sos.scriptTitle": "112 ಉತ್ತರಿಸಿದಾಗ, ಹೀಗೆ ಹೇಳಿ:",
   "guardian.sos.script": "ನನ್ನ ಗೆಳತಿ {{name}} ಅಪಾಯದಲ್ಲಿರಬಹುದು. ನನ್ನ ಬಳಿ ಆಕೆಯ ನೇರ ಸ್ಥಳವಿದೆ, ಈಗಲೇ ಹಂಚಿಕೊಳ್ಳುತ್ತೇನೆ.",
   "guardian.sos.raiseFailed": "SOS ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ.",
-  "guardian.profile.title": "ನಿಮ್ಮ ರಕ್ಷಕ ಪ್ರೊಫೈಲ್",
+  "guardian.profile.title": "ನಿಮ್ಮ ಪೋಷಕ ಪ್ರೊಫೈಲ್",
   "guardian.profile.name": "ಹೆಸರು",
   "guardian.profile.phone": "ದೂರವಾಣಿ",
   "guardian.profile.notAdded": "ಸೇರಿಸಿಲ್ಲ",
@@ -634,19 +634,19 @@
   "active.fromTo": "{{from}} → {{to}}",
   "active.elapsedEta": "{{elapsed}} ಕಳೆದಿದೆ · ತಲುಪಲು {{eta}}",
   "active.minutes": "{{n}} ನಿಮಿಷ",
-  "active.watchingN": "ಮೇಲ್ವಿಚಾರಣೆ · {{n}} ಸಂರಕ್ಷಕರು",
+  "active.watchingN": "ಮೇಲ್ವಿಚಾರಣೆ · {{n}} ಪೋಷಕರು",
   "active.watchingClosely": "ಹತ್ತಿರದಿಂದ ಮೇಲ್ವಿಚಾರಣೆ",
   "active.arrived": "ನಾನು ತಲುಪಿದೆ",
   "active.changePlan": "ಸಮಯ ಅಥವಾ ಮಾರ್ಗ ಬದಲಿಸಿ",
   "active.shareLink": "ಲೈವ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
   "active.linkCopied": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",
-  "active.aGuardian": "ಸಂರಕ್ಷಕ",
-  "active.noGuardians": "ಇನ್ನೂ ಯಾವುದೇ ಸಂರಕ್ಷಕರು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುತ್ತಿಲ್ಲ.",
+  "active.aGuardian": "ಪೋಷಕ",
+  "active.noGuardians": "ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುತ್ತಿಲ್ಲ.",
   "active.transport": "ಸಾರಿಗೆ",
   "active.sensorFix.voice": "ಧ್ವನಿ ಮೇಲ್ವಿಚಾರಣೆ ಆಫ್ ಆಗಿದೆ. ಹೋಮ್ ತೆರೆದು ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ, ಇದರಿಂದ ಸಹಾಯದ ಕರೆ ಕೇಳಿಸಿಕೊಳ್ಳಬಹುದು.",
-  "active.sensorFix.gps": "ಸ್ಥಳ ಆಫ್ ಆಗಿದೆ. GPS ಆನ್ ಮಾಡಿ, ಇದರಿಂದ ನಿಮ್ಮ ಸಂರಕ್ಷಕರು ನಿಮ್ಮ ಸ್ಥಳ ನೋಡಬಹುದು.",
+  "active.sensorFix.gps": "ಸ್ಥಳ ಆಫ್ ಆಗಿದೆ. GPS ಆನ್ ಮಾಡಿ, ಇದರಿಂದ ನಿಮ್ಮ ಪೋಷಕರು ನಿಮ್ಮ ಸ್ಥಳ ನೋಡಬಹುದು.",
   "active.sensorFix.camera": "ಕ್ಯಾಮೆರಾ ಆಫ್ ಆಗಿದೆ. ಅದನ್ನು ವಿರಾಮ ಅಥವಾ ಪುನರಾರಂಭಿಸಲು ಕ್ಯಾಮೆರಾ ಪಿಲ್ ಅನ್ನು ಒಂದು ಸೆಕೆಂಡ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
-  "guardians.empty": "ಇನ್ನೂ ಯಾವುದೇ ಸಂರಕ್ಷಕರಿಲ್ಲ. ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಸೆಟಪ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಗಳನ್ನು ಸೇರಿಸಿ.",
+  "guardians.empty": "ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರಿಲ್ಲ. ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಸೆಟಪ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಗಳನ್ನು ಸೇರಿಸಿ.",
   "guardians.online": "ಆ್ಯಪ್ ಇದೆ",
   "guardians.offline": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಇಲ್ಲ",
   "guardians.primary": "ತುರ್ತು",
@@ -702,7 +702,7 @@
   "simulate.title": "ಅಭ್ಯಾಸ ಮತ್ತು ಡ್ರಿಲ್‌ಗಳು",
   "simulate.sub": "ಅಗತ್ಯ ಬೀಳುವ ಮೊದಲೇ ಸಿದ್ಧರಾಗಿ.",
   "simulate.drill.title": "ಸುರಕ್ಷತಾ ಡ್ರಿಲ್ ನಡೆಸಿ",
-  "simulate.drill.body": "ಎಚ್ಚರಿಕೆ ಸರಪಳಿಯ ಸಂಪೂರ್ಣ ಅಭ್ಯಾಸ. ನಿಮ್ಮ ಸಂರಕ್ಷಕರಿಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. ಇದು ಅಭ್ಯಾಸ ಮೋಡ್.",
+  "simulate.drill.body": "ಎಚ್ಚರಿಕೆ ಸರಪಳಿಯ ಸಂಪೂರ್ಣ ಅಭ್ಯಾಸ. ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. ಇದು ಅಭ್ಯಾಸ ಮೋಡ್.",
   "simulate.drill.practice": "ಅಭ್ಯಾಸ",
   "simulate.drill.step0": "ಪ್ರಯಾಣ ಸಜ್ಜುಗೊಂಡಿದೆ",
   "simulate.drill.step1": "ಮೇಲ್ವಿಚಾರಣೆ ಪ್ರಾರಂಭವಾಗಿದೆ",
@@ -717,7 +717,7 @@
   "simulate.drill.busyTitle": "ಪ್ರಯಾಣ ನಡೆಯುತ್ತಿದೆ",
   "simulate.drill.busyBody": "ಡ್ರಿಲ್ ನಡೆಸುವ ಮೊದಲು ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಪ್ರಯಾಣವನ್ನು ಮುಗಿಸಿ ಅಥವಾ ಕೊನೆಗೊಳಿಸಿ. ನಿಗಾವಣೆಯ ಸಮಯದಲ್ಲಿ ಡ್ರಿಲ್ ಸ್ಥಗಿತವಾಗಿರುತ್ತದೆ.",
   "simulate.live.title": "ಅಸುರಕ್ಷಿತ ಅನಿಸುತ್ತಿದೆಯೇ? ನಿಮ್ಮ ಅಭಿಮಾನಿಗಳೊಂದಿಗೆ ಲೈವ್ ಹೋಗಿ",
-  "simulate.live.body": "ಸಾಮಾನ್ಯ ಪ್ರಸಾರದಂತೆ ಕಾಣುವ ಸ್ಟ್ರೀಮ್ ಪ್ರಾರಂಭಿಸಿ. ನೀವು ಅಪಾಯದಲ್ಲಿರಬಹುದೆಂದು ನಿಮ್ಮ ಸಂರಕ್ಷಕರಿಗೆ ಮೌನವಾಗಿ ತಿಳಿಸಲಾಗುತ್ತದೆ.",
+  "simulate.live.body": "ಸಾಮಾನ್ಯ ಪ್ರಸಾರದಂತೆ ಕಾಣುವ ಸ್ಟ್ರೀಮ್ ಪ್ರಾರಂಭಿಸಿ. ನೀವು ಅಪಾಯದಲ್ಲಿರಬಹುದೆಂದು ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ಮೌನವಾಗಿ ತಿಳಿಸಲಾಗುತ್ತದೆ.",
   "simulate.live.cta": "ಲೈವ್ ಹೋಗಿ",
   "simulate.live.badge": "ಲೈವ್",
   "simulate.live.viewers": "{{count}} ವೀಕ್ಷಿಸುತ್ತಿದ್ದಾರೆ",
@@ -725,10 +725,10 @@
   "simulate.live.exitPlaceholder": "ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್",
   "simulate.live.exitWrong": "ಆ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "simulate.live.exit": "ಸ್ಟ್ರೀಮ್ ಕೊನೆಗೊಳಿಸಿ",
-  "simulate.call.title": "WhatsApp ನಲ್ಲಿ ನಿಮ್ಮ ಸಂರಕ್ಷಕರಿಗೆ ವೀಡಿಯೊ ಕರೆ ಮಾಡಿ",
+  "simulate.call.title": "WhatsApp ನಲ್ಲಿ ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ವೀಡಿಯೊ ಕರೆ ಮಾಡಿ",
   "simulate.call.body": "ವೀಡಿಯೊ ಕರೆ ಪ್ರಾರಂಭಿಸಿ",
   "simulate.call.cta": "ವೀಡಿಯೊ ಕರೆ ಪ್ರಾರಂಭಿಸಿ",
-  "simulate.call.none": "ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಪ್ರಾಥಮಿಕ ಸಂರಕ್ಷಕರನ್ನು ಸೇರಿಸಿ.",
+  "simulate.call.none": "ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಪ್ರಾಥಮಿಕ ಪೋಷಕರನ್ನು ಸೇರಿಸಿ.",
   "language.title": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "language.sub": "ನೀವು ಇದನ್ನು ನಂತರ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.",
   "language.englishName.en": "English",
@@ -766,22 +766,22 @@
   "profile.disciplinePlaceholder": "ಉದಾ. ಕರಾಟೆ",
   "profile.durationPlaceholder": "ಉದಾ. 2 ವರ್ಷ",
   "profile.howHeardPlaceholder": "ಉದಾ. ಸ್ನೇಹಿತ, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್",
-  "guardianCare.title": "ನಿಮ್ಮ ಪಾಲಕರು ನಿಮ್ಮನ್ನು ಹೇಗೆ ರಕ್ಷಿಸುತ್ತಾರೆ",
-  "guardianCare.p1": "10 ತುರ್ತು ಪಾಲಕರು ಮತ್ತು 5 ಬಫರ್ ಪಾಲಕರನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "guardianCare.title": "ನಿಮ್ಮ ಪೋಷಕರು ನಿಮ್ಮನ್ನು ಹೇಗೆ ರಕ್ಷಿಸುತ್ತಾರೆ",
+  "guardianCare.p1": "10 ತುರ್ತು ಪೋಷಕರು ಮತ್ತು 5 ಬಫರ್ ಪೋಷಕರನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "guardianCare.p2": "ಸ್ವೀಕರಿಸುವ ಮೊದಲ 3 ಮಂದಿ ನಿಮ್ಮ ಪ್ರಯಾಣವನ್ನು ನೇರವಾಗಿ ವೀಕ್ಷಿಸುತ್ತಾರೆ.",
-  "guardianCare.p3": "ಒಬ್ಬರು ನಿರಾಕರಿಸಿದರೆ, ಉತ್ತರಿಸದಿದ್ದರೆ ಅಥವಾ ಮೌನವಾದರೆ, ಮುಂದಿನ ಪಾಲಕರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
-  "guardianCare.p4": "ತುರ್ತು ಪಾಲಕರು ಮುಗಿದಾಗ, ಬಫರ್ ಪಾಲಕರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
+  "guardianCare.p3": "ಒಬ್ಬರು ನಿರಾಕರಿಸಿದರೆ, ಉತ್ತರಿಸದಿದ್ದರೆ ಅಥವಾ ಮೌನವಾದರೆ, ಮುಂದಿನ ಪೋಷಕರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
+  "guardianCare.p4": "ತುರ್ತು ಪೋಷಕರು ಮುಗಿದಾಗ, ಬಫರ್ ಪೋಷಕರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
   "guardianCare.p5": "ಯಾರೂ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ, ಇನಾಯ ಬೆಂಬಲಕ್ಕೆ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಎಂದಿಗೂ ಒಂಟಿಯಾಗಿರುವುದಿಲ್ಲ.",
   "sosMode.title": "ಈ ಎಚ್ಚರಿಕೆ ಹೇಗೆ ನಡೆಯಬೇಕು?",
-  "sosMode.body": "ನಿಮ್ಮ ಪಾಲಕರಿಗೆ ಈಗಾಗಲೇ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗಿದೆ. ಈ ಫೋನ್ ಹೇಗೆ ವರ್ತಿಸಬೇಕು ಎಂದು ಆರಿಸಿ.",
+  "sosMode.body": "ನಿಮ್ಮ ಪೋಷಕರಿಗೆ ಈಗಾಗಲೇ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗಿದೆ. ಈ ಫೋನ್ ಹೇಗೆ ವರ್ತಿಸಬೇಕು ಎಂದು ಆರಿಸಿ.",
   "sosMode.sirenLabel": "ಸೈರನ್",
   "sosMode.sirenSub": "10 ಸೆಕೆಂಡುಗಳ ನಂತರ ಜೋರಾದ ಅಲಾರಂ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
   "sosMode.silentLabel": "ಮೌನ",
-  "sosMode.silentSub": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಯಾವುದೇ ಅಲಾರಂ ಇಲ್ಲ. ಪಾಲಕರಿಗೆ ಎಲ್ಲವೂ ಸಿಗುತ್ತದೆ.",
+  "sosMode.silentSub": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಯಾವುದೇ ಅಲಾರಂ ಇಲ್ಲ. ಪೋಷಕರಿಗೆ ಎಲ್ಲವೂ ಸಿಗುತ್ತದೆ.",
   "sosMode.autoHint": "{{n}}ಸೆ ನಲ್ಲಿ ಸೈರನ್",
   "silent.title": "ಮೌನ ಎಚ್ಚರಿಕೆ ಚಾಲನೆಯಲ್ಲಿದೆ",
-  "silent.guardians": "{{n}} ಪಾಲಕರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",
-  "silent.sub": "ನಿಮ್ಮ ಪಾಲಕರು ನಿಮ್ಮ ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಆಡಿಯೋ ನೋಡಬಹುದು. ನಿಮ್ಮ ಫೋನ್ ಶಾಂತವಾಗಿರುತ್ತದೆ.",
+  "silent.guardians": "{{n}} ಪೋಷಕರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",
+  "silent.sub": "ನಿಮ್ಮ ಪೋಷಕರು ನಿಮ್ಮ ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಆಡಿಯೋ ನೋಡಬಹುದು. ನಿಮ್ಮ ಫೋನ್ ಶಾಂತವಾಗಿರುತ್ತದೆ.",
   "silent.notEmergency": "ತುರ್ತು ಅಲ್ಲ",
   "silent.switchHint": "ಜೋರಾದ ಸೈರನ್‌ಗಾಗಿ ಮತ್ತೆ SOS ಒತ್ತಿರಿ.",
   "cancelFlow.pwTitle": "ನಿಮ್ಮ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
@@ -796,10 +796,10 @@
   "cancelFlow.wordPlaceholder": "ಸುರಕ್ಷಾ ಪದ",
   "cancelFlow.wordWrong": "ಇದು ಈ ಪ್ರಯಾಣದ ಸುರಕ್ಷಾ ಪದವಲ್ಲ.",
   "cancelFlow.sendFailed": "ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "cancelWait.checking": "ನಿಮ್ಮ ರಕ್ಷಕರನ್ನು ಇನ್ನೂ ಕೇಳಲಾಗುತ್ತಿದೆ",
-  "cancelWait.offline": "ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲ. ನಾವು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತೇವೆ ಮತ್ತು ನೀವು ಆನ್‌ಲೈನ್ ಬಂದಾಗ ನಿಮ್ಮ ರಕ್ಷಕರನ್ನು ಕೇಳುತ್ತೇವೆ.",
-  "cancelWait.noGuardian": "ಈಗ ಯಾವುದೇ ರಕ್ಷಕರನ್ನು ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
-  "cancelWait.approved": "ನಿಮ್ಮ ರಕ್ಷಕರು ಅನುಮೋದಿಸಿದ್ದಾರೆ",
+  "cancelWait.checking": "ನಿಮ್ಮ ಪೋಷಕರನ್ನು ಇನ್ನೂ ಕೇಳಲಾಗುತ್ತಿದೆ",
+  "cancelWait.offline": "ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲ. ನಾವು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತೇವೆ ಮತ್ತು ನೀವು ಆನ್‌ಲೈನ್ ಬಂದಾಗ ನಿಮ್ಮ ಪೋಷಕರನ್ನು ಕೇಳುತ್ತೇವೆ.",
+  "cancelWait.noGuardian": "ಈಗ ಯಾವುದೇ ಪೋಷಕರನ್ನು ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
+  "cancelWait.approved": "ನಿಮ್ಮ ಪೋಷಕರು ಅನುಮೋದಿಸಿದ್ದಾರೆ",
   "photoCleanup.title": "ಉಳಿಸಿದ ಫೋಟೋಗಳನ್ನು ಅಳಿಸಬೇಕೇ?",
   "photoCleanup.body": "ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲದಿದ್ದಾಗ ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಿದ {{count}} ಫೋಟೋಗಳು ಈಗ ಅಪ್‌ಲೋಡ್ ಆಗಿವೆ. ಈ ಫೋನ್‌ನಲ್ಲಿನ ಪ್ರತಿಗಳನ್ನು ಅಳಿಸಬೇಕೇ? ಅಪ್‌ಲೋಡ್ ಆದವು ಉಳಿಯುತ್ತವೆ.",
   "photoCleanup.delete": "ಅಳಿಸಿ",
@@ -809,11 +809,11 @@
   "cancelFlow.forgot": "ಮರೆತಿರಾ",
   "cancelFlow.wordSubmit": "ಮುಂದುವರಿಸಿ",
   "cancelFlow.mediaTitle": "ಬದಲಿಗೆ ಪುರಾವೆ ಕಳುಹಿಸಿ",
-  "cancelFlow.mediaSub": "ಒಬ್ಬ ಪಾಲಕ ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ದೃಢೀಕರಿಸಲು ಫೋಟೋ ಅಥವಾ ಸಣ್ಣ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ.",
+  "cancelFlow.mediaSub": "ಒಬ್ಬ ಪೋಷಕ ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ದೃಢೀಕರಿಸಲು ಫೋಟೋ ಅಥವಾ ಸಣ್ಣ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ.",
   "cancelFlow.photo": "ಫೋಟೋ",
   "cancelFlow.video": "ವೀಡಿಯೊ",
   "cancelFlow.retake": "ಮತ್ತೆ ತೆಗೆಯಿರಿ",
-  "cancelFlow.send": "ಪಾಲಕರಿಗೆ ಕಳುಹಿಸಿ",
+  "cancelFlow.send": "ಪೋಷಕರಿಗೆ ಕಳುಹಿಸಿ",
   "cancelFlow.backToAlarm": "ಅಲಾರಂಗೆ ಹಿಂತಿರುಗಿ",
   "cancelFlow.simNotice": "ಅಭ್ಯಾಸ. ಈ ಪುರಾವೆ {{email}} ಗೆ ಇಮೇಲ್ ಆಗುತ್ತದೆ, ನಿಮ್ಮ ಕಾವಲುಗಾರರಿಗೆ ಅಲ್ಲ.",
   "cancelFlow.simSentTitle": "ಅಭ್ಯಾಸ ಪುರಾವೆ ಕಳುಹಿಸಲಾಗಿದೆ",
@@ -836,5 +836,5 @@
   "guardianSetup.notificationsTitle": "Get her requests and alarms",
   "guardianSetup.notificationsReason": "Requests to watch over her and alarms reach you as notifications. Allow them so you do not miss one.",
   "profile.switchToGuardian": "Switch to Guardian",
-  "guardian.help": "Replay the guardian intro"
+  "guardian.help": "ಪೋಷಕ ಪರಿಚಯವನ್ನು ಮತ್ತೆ ನೋಡಿ"
 }

@@ -47,101 +47,101 @@
   "countdown.caption": "सेकंड",
   "tour": {
     "ring": {
-      "tag": "Safety Status",
-      "title": "Your INNAYA Ring",
-      "body": "This living ring shows your real-time safety status. Violet = standby, green = safe on a journey, amber = being checked in on, red = emergency active. Three of your guardians are always watching."
+      "tag": "सुरक्षा स्थिति",
+      "title": "आपका INNAYA रिंग",
+      "body": "यह रिंग आपकी सुरक्षा स्थिति दिखाती है।"
     },
     "quickActions": {
-      "tag": "Quick Actions",
-      "title": "One-tap Connect",
-      "body": "Call your guardian, start a WhatsApp video check-in, or activate live microphone monitoring. All without unlocking or searching. These appear even mid-journey."
+      "tag": "त्वरित क्रियाएँ",
+      "title": "एक टैप में जुड़ें",
+      "body": "अपने संरक्षक को कॉल करें, WhatsApp वीडियो चेक-इन शुरू करें, या लाइव माइक्रोफ़ोन निगरानी चालू करें। बिना फ़ोन खोले या ढूँढे। ये यात्रा के बीच में भी दिखते हैं।"
     },
     "journeyCard": {
-      "tag": "Journey Card",
-      "title": "Plan a Safe Journey",
-      "body": "Tap \"Start safe journey\" before you travel. Guardian tracks your route, sends auto check-ins, and alerts your guardians if you go off-course or don't respond."
+      "tag": "यात्रा कार्ड",
+      "title": "सुरक्षित यात्रा की योजना बनाएं",
+      "body": "यात्रा से पहले \"सुरक्षित यात्रा शुरू करें\" पर टैप करें। INNAYA आपके मार्ग पर नज़र रखता है, अपने आप चेक-इन भेजता है, और यदि आप मार्ग से भटकती हैं या जवाब नहीं देतीं तो आपके संरक्षकों को अलर्ट करता है।"
     },
     "tourButton": {
-      "tag": "Tour Button",
-      "title": "This Tour Button",
-      "body": "This \"?\" in the header replays this interactive tour anytime you want a refresher. No need to dig into settings."
+      "tag": "टूर बटन",
+      "title": "यह टूर बटन",
+      "body": "हेडर में यह \"?\" जब चाहें इस इंटरैक्टिव टूर को दोबारा चला देता है। सेटिंग्स में ढूँढने की ज़रूरत नहीं।"
     },
     "sos": {
-      "tag": "Emergency",
-      "title": "SOS. Always Here",
-      "body": "The raised red button in the footer never moves and never hides. Press and hold for 1 second on any screen to instantly alert all your guardians with your live location."
+      "tag": "आपातकाल",
+      "title": "SOS. हमेशा मौजूद",
+      "body": "फ़ुटर में उठा हुआ लाल बटन कभी नहीं हटता और कभी नहीं छिपता। किसी भी स्क्रीन पर 1 सेकंड दबाए रखें और आपके सभी संरक्षकों को आपके लाइव स्थान के साथ तुरंत अलर्ट चला जाता है।"
     },
     "regionsMap": {
-      "tag": "Unsafe Regions",
-      "title": "Live Danger Map",
-      "body": "Red zones are active danger areas. Amber zones need caution. Each pin shows recent reports, police station distance, and crowd safety scores. Updated in real time."
+      "tag": "असुरक्षित क्षेत्र",
+      "title": "लाइव खतरे का मानचित्र",
+      "body": "लाल ज़ोन सक्रिय खतरे वाले क्षेत्र हैं। एम्बर ज़ोन में सावधानी चाहिए। हर पिन हाल की रिपोर्ट, पुलिस स्टेशन की दूरी और भीड़ सुरक्षा स्कोर दिखाता है। रियल टाइम में अपडेट होता है।"
     },
     "regionCards": {
-      "tag": "Region Cards",
-      "title": "Region Detail Cards",
-      "body": "Tap any region card for incident reports, number of recent cases, police contact, and a \"Navigate around\" option that re-routes you away from the zone."
+      "tag": "क्षेत्र कार्ड",
+      "title": "क्षेत्र विवरण कार्ड",
+      "body": "किसी भी क्षेत्र कार्ड पर टैप करें और घटना की रिपोर्ट, हाल के मामलों की संख्या, पुलिस संपर्क, और \"आसपास से जाएं\" विकल्प देखें जो आपको उस ज़ोन से दूर नया रास्ता देता है।"
     },
     "route": {
-      "tag": "Route Setup",
-      "title": "Start & End Points",
-      "body": "Enter where you're starting from and where you're going. If your route passes a known unsafe area, INNAYA warns you and monitors more closely on that segment."
+      "tag": "मार्ग सेटअप",
+      "title": "शुरू और अंत के बिंदु",
+      "body": "दर्ज करें कि आप कहाँ से शुरू कर रही हैं और कहाँ जा रही हैं। यदि आपका मार्ग किसी ज्ञात असुरक्षित क्षेत्र से गुज़रता है, तो INNAYA आपको चेतावनी देता है और उस हिस्से पर अधिक ध्यान से नज़र रखता है।"
     },
     "cityGps": {
-      "tag": "City & GPS",
-      "title": "City Region Picker",
-      "body": "Select your city from the dropdown so INNAYA loads the correct local unsafe-zone data. Tap the crosshair button to auto-detect your location via GPS in seconds."
+      "tag": "शहर और GPS",
+      "title": "शहर क्षेत्र चुनें",
+      "body": "सूची से अपना शहर चुनें ताकि INNAYA सही स्थानीय असुरक्षित-ज़ोन डेटा लोड कर सके। कुछ ही सेकंड में GPS से अपना स्थान अपने आप पता लगाने के लिए लोकेशन बटन दबाएँ।"
     },
     "safeWord": {
-      "tag": "Safe Word",
-      "title": "Your Secret Safe Word",
-      "body": "Pick a word only you would naturally say. Not \"okay\" or \"fine\". Say it aloud or type it during any check-in to confirm you're safe. If you don't respond, an alert fires automatically."
+      "tag": "सुरक्षा शब्द",
+      "title": "आपका गुप्त सुरक्षा शब्द",
+      "body": "एक गुप्त शब्द चेक-इन के समय साबित करता है कि आप सुरक्षित हैं।"
     },
     "simulate": {
-      "tag": "Practice Mode",
-      "title": "Simulation & Drills",
-      "body": "Run a safety drill to test the full alert chain, start a fake live stream that looks real on social media, or send a test WhatsApp check-in. Practice keeps you ready when it actually matters."
+      "tag": "अभ्यास मोड",
+      "title": "सिमुलेशन और ड्रिल",
+      "body": "अपने सुरक्षा साधनों का अभ्यास यहाँ करें।"
     },
     "guardians": {
-      "tag": "Your Guardians",
-      "title": "Guardian Contacts",
-      "body": "Add family and trusted friends here. Primary guardians get alerted first; buffer contacts step in if a primary doesn't answer within 3 minutes. Up to 10 primary + 5 buffer."
+      "tag": "आपके संरक्षक",
+      "title": "संरक्षक संपर्क",
+      "body": "परिवार और भरोसेमंद दोस्तों को यहाँ जोड़ें। प्रमुख संरक्षकों को पहले अलर्ट मिलता है; यदि कोई प्रमुख 3 मिनट में जवाब नहीं देता तो बफ़र संपर्क आगे आते हैं। अधिकतम 10 प्रमुख + 5 बफ़र।"
     },
     "ui": {
-      "close": "Close tour",
-      "next": "Next →",
-      "done": "Done ✓",
+      "close": "टूर बंद करें",
+      "next": "आगे →",
+      "done": "हो गया ✓",
       "back": "←",
-      "hint": "← swipe or tap Next to advance →"
+      "hint": "← स्वाइप करें या आगे बढ़ने के लिए आगे टैप करें →"
     },
     "gTrustees": {
-      "tag": "Your people",
-      "title": "People you protect",
-      "body": "Everyone you protect. Tap her card during her journey to see her live."
+      "tag": "आपके लोग",
+      "title": "जिनकी आप रक्षा करते हैं",
+      "body": "जिन सबकी आप रक्षा करते हैं। उसकी यात्रा के दौरान उसका कार्ड टैप करके उसे लाइव देखें।"
     },
     "gRequest": {
-      "tag": "Requests",
-      "title": "Can you watch over her?",
-      "body": "When she starts a journey, you may be asked to watch over her. Answer Yes or Can't right now. No answer in 3 minutes counts as no, and the next guardian is asked."
+      "tag": "अनुरोध",
+      "title": "क्या आप उस पर नज़र रख सकते हैं?",
+      "body": "जब वह यात्रा शुरू करती है, तो आपसे उस पर नज़र रखने को कहा जा सकता है। \"हाँ\" या \"अभी नहीं\" में जवाब दें। 3 मिनट में कोई जवाब न मिलना \"नहीं\" माना जाता है, और अगले संरक्षक से पूछा जाता है।"
     },
     "gLive": {
-      "tag": "Live view",
-      "title": "Her live view",
-      "body": "Here you see her location, status and battery. You can check on her, call her or raise SOS. End an alarm only after you have spoken to her yourself."
+      "tag": "लाइव दृश्य",
+      "title": "उसका लाइव दृश्य",
+      "body": "यहाँ आप उसका स्थान, स्थिति और बैटरी देखते हैं। आप उसका हाल ले सकते हैं, उसे कॉल कर सकते हैं या SOS भेज सकते हैं। अलार्म तभी बंद करें जब आपने खुद उससे बात कर ली हो।"
     },
     "gSos": {
-      "tag": "Emergency",
-      "title": "SOS for her",
-      "body": "Hold the red button for 1 second to raise SOS for someone you protect. After you confirm, everyone is alerted and you can call 112."
+      "tag": "आपातकाल",
+      "title": "उसके लिए SOS",
+      "body": "जिसकी आप रक्षा करते हैं उसके लिए SOS भेजने हेतु लाल बटन को 1 सेकंड दबाए रखें। आपकी पुष्टि के बाद सभी को अलर्ट जाता है और आप 112 पर कॉल कर सकते हैं।"
     },
     "gLoud": {
-      "tag": "Alerts",
-      "title": "Always alert me loudly",
-      "body": "Turn this on so alarms ring at full volume even when your phone is silent."
+      "tag": "अलर्ट",
+      "title": "मुझे हमेशा ज़ोर से अलर्ट करें",
+      "body": "इसे चालू करें ताकि फ़ोन साइलेंट होने पर भी अलार्म पूरी आवाज़ में बजें।"
     },
     "gHelp": {
-      "tag": "Help",
-      "title": "See this again",
-      "body": "Tap ? to replay this intro any time."
+      "tag": "मदद",
+      "title": "इसे फिर से देखें",
+      "body": "किसी भी समय इस परिचय को दोबारा देखने के लिए ? पर टैप करें।"
     }
   },
   "footer.home": "Home",
@@ -836,5 +836,5 @@
   "guardianSetup.notificationsTitle": "Get her requests and alarms",
   "guardianSetup.notificationsReason": "Requests to watch over her and alarms reach you as notifications. Allow them so you do not miss one.",
   "profile.switchToGuardian": "Switch to Guardian",
-  "guardian.help": "Replay the guardian intro"
+  "guardian.help": "संरक्षक परिचय दोबारा देखें"
 }
