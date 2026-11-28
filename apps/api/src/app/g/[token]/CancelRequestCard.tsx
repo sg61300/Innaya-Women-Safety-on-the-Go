@@ -59,8 +59,8 @@ export function CancelRequestCard({
         </p>
       ) : (
         <div className="g-vote__buttons">
-          <SubmitButton action={action} value="true" label="Safe — cancel the alarm" background="#065f46" closed={safeClosed} until={safeUntil} />
-          <SubmitButton action={action} value="false" label="Not safe — keep it on" background="#b91c1c" />
+          <SubmitButton action={action} value="true" label="Safe: cancel the alarm" background="#065f46" closed={safeClosed} until={safeUntil} />
+          <SubmitButton action={action} value="false" label="Not safe: keep it on" background="#b91c1c" />
         </div>
       )}
     </section>

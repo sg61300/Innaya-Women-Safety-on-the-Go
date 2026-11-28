@@ -188,7 +188,7 @@ export default async function GuardianPage({ params, searchParams }: { params: P
       {silent && (
         // Founder 2026-11-25 "Always app style": app midnight bgCard2 + text (palettes.json).
         <div style={{ background: "#2A2238", color: "#F1ECE2", padding: "8px 16px", font: "600 14px system-ui", textAlign: "center" }}>
-          Silent alert — no siren on her phone. Her location, frames and audio are live for you.
+          Silent alert: no siren on her phone. Her location, frames and audio are live for you.
         </div>
       )}
       {/* Founder 2026-11-22 "Restyle to dark": the end-alarm and vote cards sit on the page ground

@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     const to = user.email;
     const html =
       `<p>This was a <strong>practice run</strong> in INNAYA. No guardian was contacted.</p>` +
-      `<p>Your practice proof (${escapeHtml(kind)}) — the link is valid for ${Math.round(SIGNED_TTL_S / 60)} minutes:</p>` +
+      `<p>Your practice proof (${escapeHtml(kind)}). The link is valid for ${Math.round(SIGNED_TTL_S / 60)} minutes:</p>` +
       (link ? `<p><a href="${escapeHtml(link)}">View your practice proof</a></p>` : `<p>(the media link could not be generated)</p>`) +
       `<p>In a real alarm this proof would be sent to your guardians, not to you.</p>` +
       `<p style="color:#888">This went to ${escapeHtml(to)} because it was a simulation.</p>`;
