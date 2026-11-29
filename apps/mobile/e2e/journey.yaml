@@ -1,6 +1,6 @@
 # Runs after onboarding.yaml in the same session (app already on the dashboard,
 # tour dismissed). Plans and starts a monitored journey.
-appId: com.vaira.app
+appId: com.innaya.app
 ---
 - tapOn: { id: "plan-journey" }
 - inputText: { id: "journey-to", text: "MG Road, Bengaluru" }

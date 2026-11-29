@@ -10,7 +10,7 @@
 $vault = "./Design/screens"
 New-Item -ItemType Directory -Force -Path $vault | Out-Null
 foreach ($k in "midnight","violetBloom","rosePetal","blushLavender","oceanMist","goldenIvory","sakuraDawn","darkCherry") {
-  adb shell am start -W -a android.intent.action.VIEW -d "vaira:///gallery?palette=$k" com.vaira.app | Out-Null
+  adb shell am start -W -a android.intent.action.VIEW -d "vaira:///gallery?palette=$k" com.innaya.app | Out-Null
   Start-Sleep -Seconds 3
   adb shell screencap -p /sdcard/gallery-shot.png
   adb pull /sdcard/gallery-shot.png "$vault\gallery-$k.png" | Out-Null

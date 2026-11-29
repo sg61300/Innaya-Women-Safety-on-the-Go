@@ -19,7 +19,7 @@ import path from "path";
 // installed testers and sent links); they are allow-listed below and stripped
 // before the check:
 //   - @vaira/core, @vaira/api      workspace packages
-//   - com.vaira.app                Android package
+//   - com.innaya.app               Android package
 //   - vaira.app / vaira.test       live + test-fixture domains
 //   - vaira.<key>                  SecureStore keys (e.g. vaira.app_password_hash)
 //   - vaira-alarm-2 / -alarm / -alerts / -location   notification channels

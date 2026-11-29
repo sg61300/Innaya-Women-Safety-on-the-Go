@@ -31,7 +31,7 @@ const config = {
     supportsTablet: true,
   },
   android: {
-    package: "com.vaira.app",
+    package: "com.innaya.app",
     // Firebase, needed for push. Git-ignored; CI writes it from the
     // GOOGLE_SERVICES_JSON secret. Required on purpose: prebuild fails without it,
     // so a build can never silently lose push (founder Q90).
