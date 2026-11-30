@@ -1,6 +1,6 @@
 # Runs after journey.yaml in the same session (a journey is active). Fires the
 # hold-to-confirm SOS. Maestro's longPressOn holds ~1.5 s, past the 1 s trigger.
-appId: com.vaira.app
+appId: com.innaya.app
 ---
 - longPressOn: { id: "sos" }
 - assertVisible: "Help is being called."
