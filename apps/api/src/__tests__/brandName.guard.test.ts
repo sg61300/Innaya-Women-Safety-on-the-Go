@@ -36,7 +36,6 @@ const MANIFEST = path.resolve(__dirname, "../../public/manifest.webmanifest");
 
 const ALLOW: RegExp[] = [
   /@vaira\/\w+/gi,
-  /com\.vaira\.app/gi,
   /vaira\.[a-z0-9_.]+/gi, // dotted keys + vaira.app + vaira.test
   /vaira-[a-z0-9-]+/gi, // channels, apk artifact, tester code
   /vairaband/gi,
