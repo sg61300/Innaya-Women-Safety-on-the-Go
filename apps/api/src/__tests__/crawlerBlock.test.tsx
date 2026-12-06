@@ -5,7 +5,7 @@
 import fs from "fs";
 import path from "path";
 import React from "react";
-import { securityHeaders, ROBOTS_TAG, NOINDEX_SOURCES } from "@/lib/securityHeaders";
+import { securityHeaders, globalSecurityHeaders, CSP_REPORT_ONLY, ROBOTS_TAG, NOINDEX_SOURCES } from "@/lib/securityHeaders";
 
 const { renderToStaticMarkup }: { renderToStaticMarkup: (el: React.ReactElement) => string } = require("react-dom/server");
 
@@ -33,6 +33,32 @@ describe("X-Robots-Tag header (next.config)", () => {
   test("does NOT tag the indexable public pages (/ and /products)", () => {
     expect(sources).not.toContain("/:path*");
     expect(sources.some((s) => s === "/" || s === "/products" || s.startsWith("/products"))).toBe(false);
+  });
+});
+
+// F7: baseline security headers on every route, separate from the robots rules so
+// the indexable public pages are unaffected. CSP is report-only (blocks nothing).
+describe("globalSecurityHeaders (F7)", () => {
+  const rule = globalSecurityHeaders()[0];
+  const get = (k: string) => rule.headers.find((h) => h.key === k)?.value;
+
+  test("applies to every path", () => {
+    expect(globalSecurityHeaders()).toHaveLength(1);
+    expect(rule.source).toBe("/:path*");
+  });
+
+  test("sets CSP report-only (never enforcing), with frame-ancestors none", () => {
+    expect(get("Content-Security-Policy-Report-Only")).toBe(CSP_REPORT_ONLY);
+    expect(get("Content-Security-Policy")).toBeUndefined(); // report-only only, nothing enforced
+    expect(CSP_REPORT_ONLY).toContain("frame-ancestors 'none'");
+    expect(CSP_REPORT_ONLY).toContain("object-src 'none'");
+  });
+
+  test("sets clickjacking, MIME, referrer and permissions headers", () => {
+    expect(get("X-Frame-Options")).toBe("DENY");
+    expect(get("X-Content-Type-Options")).toBe("nosniff");
+    expect(get("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
+    expect(get("Permissions-Policy")).toContain("geolocation=()");
   });
 });
 

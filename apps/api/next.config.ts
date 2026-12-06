@@ -1,12 +1,14 @@
 import type { NextConfig } from "next";
-import { securityHeaders } from "./src/lib/securityHeaders";
+import { securityHeaders, globalSecurityHeaders } from "./src/lib/securityHeaders";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@vaira/core"],
-  // Crawler block (founder 2026-09-24): X-Robots-Tag on every route, including the
-  // APK download. Humans are unaffected. See src/lib/securityHeaders.ts.
+  // Crawler block (founder 2026-09-24): X-Robots-Tag on the private/functional
+  // routes, plus the F7 baseline security headers (CSP report-only, frame/MIME/
+  // referrer/permissions) on every route. Humans are unaffected. See
+  // src/lib/securityHeaders.ts.
   async headers() {
-    return securityHeaders();
+    return [...globalSecurityHeaders(), ...securityHeaders()];
   },
 };
 

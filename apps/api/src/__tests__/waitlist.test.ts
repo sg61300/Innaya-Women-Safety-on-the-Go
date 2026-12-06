@@ -1,7 +1,10 @@
-// Products waitlist route: validation, rate limit, duplicate, happy path, plus
-// the product_registered metrics record. The supabase admin() insert is mocked as
-// a chainable builder so .insert().select().single() resolves; its result is
-// configurable per test via mockInsert's resolved value.
+// Products waitlist route: validation, rate limit, duplicate, happy path, plus the
+// product_registered metrics record. The supabase admin() insert is mocked as a
+// chainable builder; rateLimit (shared store, F3) is mocked so tests control
+// allow/block without the DB; clientIp stays real so the limiter key derives from
+// the trusted x-real-ip, never a spoofable x-forwarded-for.
+import { createHash } from "crypto";
+
 const mockInsert = jest.fn();
 jest.mock("@/lib/supabaseAdmin", () => ({
   admin: () => ({
@@ -19,34 +22,35 @@ jest.mock("@/lib/supabaseAdmin", () => ({
   }),
 }));
 
-// The confirmation email is mocked so the route's campaign branch never reaches
-// the real Gmail sender (which would need SMTP creds). It is fire-and-forget in
-// the route, so tests drain() before asserting it was (not) called.
 const mockSendConfirm = jest.fn().mockResolvedValue(undefined);
 jest.mock("@/lib/waitlistEmail", () => ({ sendCampaignConfirmation: (to: string) => mockSendConfirm(to) }));
 
+const mockRateLimit = jest.fn();
+jest.mock("@/lib/rateLimit", () => ({
+  ...jest.requireActual("@/lib/rateLimit"),
+  rateLimit: (...a: unknown[]) => mockRateLimit(...a),
+}));
+
 import { POST } from "@/app/api/waitlist/route";
 
-// Each request uses a distinct IP so the in-memory 5/hour limiter (module-scoped
-// Map, never reset between tests) does not bleed across cases.
-let ipn = 0;
-const post = (body: unknown, ip = `10.0.0.${++ipn}`) =>
+const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
+
+const post = (body: unknown, headers: Record<string, string> = {}) =>
   new Request("http://x/api/waitlist", {
     method: "POST",
-    headers: { "content-type": "application/json", "x-forwarded-for": ip },
-    body: JSON.stringify(body),
+    headers: { "content-type": "application/json", "x-real-ip": "10.0.0.1", ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
   });
 
 const valid = { name: "Asha Rao", email: "asha@example.com", product: "pendant", tier: "standard", consent: true };
 
 beforeEach(() => {
   jest.clearAllMocks();
-  delete process.env.MIXPANEL_TOKEN; // metrics record stays a pure no-op in tests
+  delete process.env.MIXPANEL_TOKEN;
   mockInsert.mockResolvedValue({ data: { id: "hw-1" }, error: null });
+  mockRateLimit.mockResolvedValue({ allowed: true, count: 1, storeError: false });
 });
 
-// Drain the fire-and-forget product_registered IIFE so its insert cannot bleed
-// into the next test's mock call list.
 const drain = () => new Promise((r) => setImmediate(r));
 afterEach(async () => { await drain(); });
 
@@ -96,6 +100,15 @@ describe("validation", () => {
   });
 });
 
+describe("body-size cap (F5)", () => {
+  it("rejects a body over 8 KB with 413 and no DB call", async () => {
+    const big = JSON.stringify({ ...valid, city: "x".repeat(9 * 1024) });
+    const r = await POST(post(big));
+    expect(r.status).toBe(413);
+    expect(mockInsert).not.toHaveBeenCalled();
+  });
+});
+
 describe("happy path", () => {
   it("inserts and returns ok:true, normalising email/phone", async () => {
     const { email, ...p } = valid;
@@ -104,7 +117,6 @@ describe("happy path", () => {
     expect(await r.json()).toEqual({ ok: true });
     const row = mockInsert.mock.calls[0][0];
     expect(row.email).toBe("asha@example.com");
-    // bare 10-digit input normalised to +91XXXXXXXXXX
     expect(row.phone).toBe("+919812345678");
     expect(row.ip_hash).toMatch(/^[a-f0-9]{64}$/);
   });
@@ -121,19 +133,16 @@ describe("product_registered + waitlist_form_submitted metrics", () => {
   it("on a fresh insert writes both events, each carrying product slug + tier", async () => {
     const r = await POST(post({ ...valid, product: "brooch", tier: "luxury", source: "products:brooch", user_id: "11111111-1111-1111-1111-111111111111" }));
     expect(r.status).toBe(200);
-    // first insert = hardware_interest, carrying user_id + source
     const hw = mockInsert.mock.calls[0][0];
     expect(hw.user_id).toBe("11111111-1111-1111-1111-111111111111");
     expect(hw.source).toBe("products:brooch");
     await drain();
-    // then the two site events, product_registered before waitlist_form_submitted
     const reg = mockInsert.mock.calls[1][0];
     expect(reg.type).toBe("product_registered");
     expect(reg.user_id).toBe("11111111-1111-1111-1111-111111111111");
     expect(reg.payload).toMatchObject({ product: "brooch", tier: "luxury", source: "products:brooch" });
     const form = mockInsert.mock.calls[2][0];
     expect(form.type).toBe("waitlist_form_submitted");
-    // R64: the form event must carry the product slug + tier so m9/m10 attribute.
     expect(form.payload).toMatchObject({ product: "brooch", tier: "luxury" });
   });
 
@@ -153,7 +162,6 @@ describe("product_registered + waitlist_form_submitted metrics", () => {
     expect(await r.json()).toEqual({ ok: true, duplicate: true });
     await drain();
     const types = mockInsert.mock.calls.map((c) => c[0].type);
-    // hardware_interest attempt has no `type`; the only event is the form submit.
     expect(types).toContain("waitlist_form_submitted");
     expect(types).not.toContain("product_registered");
     const form = mockInsert.mock.calls.find((c) => c[0].type === "waitlist_form_submitted")?.[0];
@@ -170,22 +178,27 @@ describe("duplicate", () => {
   });
 });
 
-describe("rate limit", () => {
-  it("blocks the 6th request from one IP within the hour", async () => {
-    const ip = "203.0.113.9";
-    for (let i = 0; i < 5; i++) {
-      const r = await POST(post({ ...valid, email: `u${i}@example.com` }, ip));
-      expect(r.status).toBe(200);
-    }
-    const sixth = await POST(post({ ...valid, email: "u6@example.com" }, ip));
-    expect(sixth.status).toBe(429);
-    expect((await sixth.json()).error).toBe("rate_limited");
+describe("rate limit (shared store, F3)", () => {
+  it("returns 429 when the shared limiter blocks, with no DB call", async () => {
+    mockRateLimit.mockResolvedValue({ allowed: false, count: 6, storeError: false });
+    const r = await POST(post({ ...valid, email: "u6@example.com" }));
+    expect(r.status).toBe(429);
+    expect((await r.json()).error).toBe("rate_limited");
+    expect(mockInsert).not.toHaveBeenCalled();
+  });
+
+  it("keys on the trusted x-real-ip (5/hr), ignoring a spoofed leftmost x-forwarded-for", async () => {
+    await POST(post(valid, { "x-real-ip": "9.9.9.9", "x-forwarded-for": "1.1.1.1, 2.2.2.2" }));
+    expect(mockRateLimit).toHaveBeenCalledWith(`waitlist:${sha256("9.9.9.9")}`, 5, 3600);
+  });
+
+  it("fails open: a store error still lets the submit through", async () => {
+    mockRateLimit.mockResolvedValue({ allowed: true, count: null, storeError: true });
+    const r = await POST(post(valid));
+    expect(r.status).toBe(200);
   });
 });
 
-// Campaign landing page path (source:"campaign"): email-only, defaults, no
-// product_registered, confirmation email on fresh insert (founder ruling
-// 2026-09-24 campaign).
 describe("campaign source", () => {
   const camp = (over: Record<string, unknown> = {}) => ({ email: "asha@example.com", consent: true, source: "campaign", ...over });
 
@@ -195,7 +208,7 @@ describe("campaign source", () => {
     expect(await r.json()).toEqual({ ok: true });
     const row = mockInsert.mock.calls[0][0];
     expect(row.email).toBe("asha@example.com");
-    expect(row.name).toBe("asha"); // email local-part fallback
+    expect(row.name).toBe("asha");
     expect(row.product).toBe("kit");
     expect(row.tier).toBe("standard");
     expect(row.city).toBe("Delhi");

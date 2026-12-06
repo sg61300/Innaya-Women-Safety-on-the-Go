@@ -1,35 +1,24 @@
-// health is the one route under app/api/* with no test (QA session 20). It is a
-// public probe: no auth and no request body, so the brief's "one auth failure +
-// one bad input" cases are N/A here — the meaningful coverage is the providers
-// env parsing that the mobile diagnostics screen (V12 / PrivacyTab) consumes.
+// /api/health is a public, unauthenticated probe. F11: it must NOT leak the scorer
+// provider names any more (which AI vendors score frames), so the response is just
+// { ok, ts }. The mobile diagnostics screen (V12 / PrivacyTab) falls back to its
+// curated provider list when no `providers` array is returned, so the card still
+// renders — that fallback is a mobile concern and is covered there.
 import { GET } from "@/app/api/health/route";
 
-const orig = process.env.SCORER_PROVIDERS;
-afterEach(() => {
-  if (orig === undefined) delete process.env.SCORER_PROVIDERS;
-  else process.env.SCORER_PROVIDERS = orig;
-});
-
-test("happy path: ok true, providers parsed, ISO timestamp", async () => {
-  process.env.SCORER_PROVIDERS = "groq,mistral,claude";
+test("returns ok:true and an ISO timestamp", async () => {
   const res = await GET();
   expect(res.status).toBe(200);
   const body = await res.json();
   expect(body.ok).toBe(true);
-  expect(body.providers).toEqual(["groq", "mistral", "claude"]);
   expect(typeof body.ts).toBe("string");
-  expect(new Date(body.ts).toISOString()).toBe(body.ts); // valid ISO
+  expect(new Date(body.ts).toISOString()).toBe(body.ts);
 });
 
-test("unset providers → empty array, still ok", async () => {
+test("does NOT expose provider names (F11)", async () => {
+  process.env.SCORER_PROVIDERS = "groq,mistral,claude";
+  const body = await (await GET()).json();
+  expect(body).not.toHaveProperty("providers");
+  // belt and braces: no provider name leaks through any field
+  expect(JSON.stringify(body)).not.toMatch(/groq|mistral|claude/);
   delete process.env.SCORER_PROVIDERS;
-  const body = await (await GET()).json();
-  expect(body.ok).toBe(true);
-  expect(body.providers).toEqual([]);
-});
-
-test("whitespace and empty segments are trimmed/dropped", async () => {
-  process.env.SCORER_PROVIDERS = " groq , , mistral ,";
-  const body = await (await GET()).json();
-  expect(body.providers).toEqual(["groq", "mistral"]);
 });

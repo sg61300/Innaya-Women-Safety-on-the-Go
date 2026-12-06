@@ -26,3 +26,18 @@ test("malformed tokens return null, not throw", () => {
   expect(verifyGuardianToken("")).toBeNull();
   expect(verifyGuardianToken("a.b.c")).toBeNull();
 });
+
+// F12: the signature compare is now constant-time (timingSafeEqual). Behaviour is
+// unchanged — a tampered signature of the wrong length and a tampered signature of
+// the right length are both rejected.
+test("tampered signatures are rejected whether or not the length matches", () => {
+  process.env.GUARDIAN_LINK_SECRET = "k";
+  const t = signGuardianToken("j9", "c9");
+  const [payload, sig] = t.split(".");
+  // right length, one char flipped
+  const flipped = sig.slice(0, -1) + (sig.slice(-1) === "A" ? "B" : "A");
+  expect(verifyGuardianToken(`${payload}.${flipped}`)).toBeNull();
+  // wrong length
+  expect(verifyGuardianToken(`${payload}.${sig}extra`)).toBeNull();
+  expect(verifyGuardianToken(`${payload}.`)).toBeNull();
+});

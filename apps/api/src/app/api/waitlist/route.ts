@@ -3,6 +3,7 @@ import { z } from "zod";
 import { admin } from "@/lib/supabaseAdmin";
 import { trackOne } from "@/lib/mixpanel";
 import { sendCampaignConfirmation } from "@/lib/waitlistEmail";
+import { rateLimit, clientIp } from "@/lib/rateLimit";
 
 // ── Contract (for the products form lane) ────────────────────────────────────
 // POST /api/waitlist   Content-Type: application/json
@@ -60,24 +61,16 @@ const Body = z
     }
   });
 
-// In-memory per-IP rate limit: 5 requests/hour, keyed by sha256(ip). This is a
-// single-instance pilot limiter, it resets on redeploy and is NOT shared across
-// serverless instances. Move to a shared store (Redis/DB) before scaling out.
+// Per-IP rate limit: 5 requests/hour, keyed by sha256(ip). Backed by the shared
+// Supabase store (Task 34) so the limit holds across serverless instances and
+// redeploys, instead of the old per-instance in-memory Map. F3: the IP is the
+// trusted x-real-ip (see clientIp), never the client-spoofable leftmost
+// x-forwarded-for, so a forged header can no longer bypass the limit.
 const RATE_LIMIT = 5;
-const WINDOW_MS = 60 * 60 * 1000;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ipHash: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ipHash) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) {
-    hits.set(ipHash, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ipHash, recent);
-  return false;
-}
+const WINDOW_SECONDS = 60 * 60;
+// Body-size cap (F5): reject a request body over 8 KB before parsing, so a huge
+// JSON body cannot exhaust memory. A normal signup is a few hundred bytes.
+const MAX_BODY_BYTES = 8 * 1024;
 
 // Fire-and-forget: write a site event row (no journey) and mirror it to Mixpanel.
 // The events row id is the Mixpanel $insert_id so Mixpanel dedupes. Never blocks
@@ -110,19 +103,21 @@ function recordEvent(
 
 export async function POST(req: Request) {
   try {
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
-    const ipHash = sha256(ip);
+    const ipHash = sha256(clientIp(req));
 
-    if (rateLimited(ipHash)) {
+    const rl = await rateLimit(`waitlist:${ipHash}`, RATE_LIMIT, WINDOW_SECONDS);
+    if (!rl.allowed) {
       return Response.json({ ok: false, error: "rate_limited" }, { status: 429 });
+    }
+
+    const text = await req.text();
+    if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, errors: { _body: ["payload too large"] } }, { status: 413 });
     }
 
     let raw: unknown;
     try {
-      raw = await req.json();
+      raw = JSON.parse(text);
     } catch {
       return Response.json({ ok: false, errors: { _body: ["invalid json"] } }, { status: 400 });
     }
