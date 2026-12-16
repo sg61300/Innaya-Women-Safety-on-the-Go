@@ -1,6 +1,19 @@
+import { createHash } from "crypto";
 import { z } from "zod";
 import { admin } from "@/lib/supabaseAdmin";
 import { trackOne } from "@/lib/mixpanel";
+import { rateLimit, clientIp } from "@/lib/rateLimit";
+
+// F2: this public, unauthenticated endpoint inserts an events row (and mirrors a
+// Mixpanel event) on every call, so without a limit an outsider can fill the table
+// and run up Mixpanel cost. Shared per-IP limit: 20 records per IP per hour
+// (founder 2026-12-06 "20 per hour"; this is website-visit counting only). Over
+// the limit → 429, no row, no Mixpanel. F5: cap the request body at 8 KB so a huge
+// JSON body cannot exhaust memory before validation (→ 413).
+const RATE_LIMIT = 20;
+const WINDOW_SECONDS = 60 * 60;
+const MAX_BODY_BYTES = 8 * 1024;
+const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
 // Server-side sink for site (non-journey) funnel events. It records
 // products_opened (the collection open, m6/m8 denominator) and product_viewed (a
@@ -26,9 +39,24 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  // Per-IP shared limit first, so an abusive IP is rejected before any body work.
+  const key = `metrics:${sha256(clientIp(req))}`;
+  const rl = await rateLimit(key, RATE_LIMIT, WINDOW_SECONDS);
+  if (!rl.allowed) {
+    return Response.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
+  // Body-size cap (F5): read the raw text and reject anything over 8 KB before
+  // parsing, so a huge body cannot exhaust memory. A normal beacon is a few hundred
+  // bytes.
+  const text = await req.text();
+  if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
+    return Response.json({ ok: false, error: "payload_too_large" }, { status: 413 });
+  }
+
   let raw: unknown;
   try {
-    raw = await req.json();
+    raw = JSON.parse(text);
   } catch {
     return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }

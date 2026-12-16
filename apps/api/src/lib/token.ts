@@ -1,5 +1,17 @@
-import { createHmac } from "crypto";
+import { createHmac, timingSafeEqual } from "crypto";
 import { CANCEL_GROUP_WINDOW_MS, CANCEL_LATE_SAFE_MS } from "@vaira/core";
+
+// F12: compare the expected HMAC against the token's signature in constant time so
+// a forger cannot recover a valid signature byte-by-byte from response timing. The
+// length check short-circuits only on our own HMAC length (a fixed, public 43-char
+// base64url of sha256), so it leaks no secret; timingSafeEqual needs equal-length
+// buffers.
+function sigEqual(expected: string, got: string): boolean {
+  const a = Buffer.from(expected);
+  const b = Buffer.from(got);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
 
 // Signed, self-contained guardian link token (Task 12/14). No DB row: the payload
 // carries the journey id + expiry, the HMAC (GUARDIAN_LINK_SECRET) makes it
@@ -27,7 +39,7 @@ export function verifyGuardianToken(token: string): { journeyId: string; contact
 export function verifyGuardianTokenAnyAge(token: string): { journeyId: string; contactId: string | null; expired: boolean } | null {
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
-  if (createHmac("sha256", secret()).update(payload).digest("base64url") !== sig) return null;
+  if (!sigEqual(createHmac("sha256", secret()).update(payload).digest("base64url"), sig)) return null;
   try {
     const { j, c, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
     if (typeof j !== "string" || typeof exp !== "number") return null;
@@ -50,7 +62,7 @@ export function signCancelVoteToken(requestId: string, contactId: string, ttlMs 
 export function verifyCancelVoteToken(token: string): { requestId: string; contactId: string } | null {
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
-  if (createHmac("sha256", secret()).update(payload).digest("base64url") !== sig) return null;
+  if (!sigEqual(createHmac("sha256", secret()).update(payload).digest("base64url"), sig)) return null;
   try {
     const { r, c, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
     return typeof r === "string" && typeof c === "string" && Date.now() < exp ? { requestId: r, contactId: c } : null;
