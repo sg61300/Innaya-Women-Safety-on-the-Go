@@ -119,7 +119,10 @@ export const regions = {
   async detail(id: string) {
     const [{ data: r }, { data: reports }] = await Promise.all([
       supabase.from("unsafe_regions").select("*").eq("id", id).single(),
-      supabase.from("unsafe_reports").select("reason, details, time_of_day, ts").eq("region_id", id).order("ts", { ascending: false }),
+      // reporter_id is hidden from other users: this region-detail feed reads the
+      // unsafe_reports_public view (0039), which omits reporter_id. myReports() still
+      // reads the base table for the signed-in user's own rows (RLS = own rows).
+      supabase.from("unsafe_reports_public").select("reason, details, time_of_day, ts").eq("region_id", id).order("ts", { ascending: false }),
     ]);
     const list = (reports as Report[]) ?? [];
     return { region: r as Region | null, reports: list, histogram: histogram(list) };
