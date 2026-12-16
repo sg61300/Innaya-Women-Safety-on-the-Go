@@ -69,9 +69,6 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@expo-google-fonts/inter':
-        specifier: ^0.4.2
-        version: 0.4.2
       '@expo-google-fonts/noto-sans-devanagari':
         specifier: ^0.4.1
         version: 0.4.1
@@ -81,9 +78,6 @@ importers:
       '@expo-google-fonts/noto-serif-devanagari':
         specifier: ^0.4.1
         version: 0.4.1
-      '@expo-google-fonts/plus-jakarta-sans':
-        specifier: ^0.4.2
-        version: 0.4.2
       '@expo-google-fonts/spectral':
         specifier: ^0.4.1
         version: 0.4.1
@@ -783,9 +777,6 @@ packages:
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
-  '@expo-google-fonts/inter@0.4.2':
-    resolution: {integrity: sha512-syfiImMaDmq7cFi0of+waE2M4uSCyd16zgyWxdPOY7fN2VBmSLKEzkfbZgeOjJq61kSqPBNNtXjggiQiSD6gMQ==}
-
   '@expo-google-fonts/material-symbols@0.4.45':
     resolution: {integrity: sha512-D5gd/uFa7KfMJX9S11hvej4GpQnBl27oKiUgyIq3cLTPtyDOWBwRgmeePIdV6+PGcedlDkaCND2BnRgAkxzNaA==}
 
@@ -797,9 +788,6 @@ packages:
 
   '@expo-google-fonts/noto-serif-devanagari@0.4.1':
     resolution: {integrity: sha512-ScMKTrS6iQ7Wx2pYhU5cQOgrRUThCngyBxaAsrmM84SfHIfJabnTb9xJ9wz85Skycd/r1+8zSj544KjXvqGt3w==}
-
-  '@expo-google-fonts/plus-jakarta-sans@0.4.2':
-    resolution: {integrity: sha512-6LYVmVGwjQvH+uzzWlVc9+oMj4lkNQ41aymVDjO+x8aFk8kCye20wOyLomYMZaMezA++Uf1mZRCw3W3Fy/hxEA==}
 
   '@expo-google-fonts/spectral@0.4.1':
     resolution: {integrity: sha512-9bbehW/XUAoHWAsd5rgLYRY/I1+FZFZJOyvbsM1mD9vqNJEB3izviAyZ5k7lEQpYcHV1cxChGg9HpWW+0YkJog==}
@@ -5698,8 +5686,6 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@expo-google-fonts/inter@0.4.2': {}
-
   '@expo-google-fonts/material-symbols@0.4.45': {}
 
   '@expo-google-fonts/noto-sans-devanagari@0.4.1': {}
@@ -5707,8 +5693,6 @@ snapshots:
   '@expo-google-fonts/noto-sans-kannada@0.4.3': {}
 
   '@expo-google-fonts/noto-serif-devanagari@0.4.1': {}
-
-  '@expo-google-fonts/plus-jakarta-sans@0.4.2': {}
 
   '@expo-google-fonts/spectral@0.4.1': {}
 
