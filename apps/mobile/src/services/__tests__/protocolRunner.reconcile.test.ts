@@ -9,7 +9,7 @@ jest.mock("../location", () => ({ location: { start: () => mockLocStart(), stop:
 jest.mock("../camera", () => ({ camera: { start: jest.fn(), stop: jest.fn(), attach: jest.fn(), setPaused: jest.fn() } }));
 const mockSirenStop = jest.fn();
 jest.mock("../siren", () => ({ siren: { speak: jest.fn(), start: jest.fn(), stop: () => mockSirenStop(), hold: jest.fn() } }));
-jest.mock("../secureWords", () => ({ secureWords: { get: async () => [] } }));
+jest.mock("../secureWords", () => ({ secureWords: { get: async () => [], getJourneySafeWord: async () => "campfire" } })); // per-journey cached word
 jest.mock("../feeds", () => ({ feeds: { attach: jest.fn(), detach: jest.fn() } }));
 jest.mock("../frameLoop", () => ({ frameLoop: { pause: jest.fn(), resume: jest.fn() } }));
 jest.mock("../cancelFlow", () => ({ cancelFlow: { start: jest.fn(), startAmberHold: jest.fn(), dispose: jest.fn() } }));
@@ -111,7 +111,7 @@ test("expiry pass → siren off + local resolve, notice stays resolved", async (
   mockTables.current = { journeys: { data: { status: "expired" } } };
   const r = createRunner({});
   await r.reconcile();
-  await r.resolveChallenge("__ui_safe__");
+  await r.resolveChallenge("campfire");
   const s = useJourney.getState();
   expect(mockSirenStop).toHaveBeenCalled();
   expect(s.ctx.state).toBe("RESOLVED");
