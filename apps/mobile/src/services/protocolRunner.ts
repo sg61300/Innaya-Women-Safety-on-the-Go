@@ -148,10 +148,6 @@ export function createRunner(opts: RunnerOpts = {}) {
   }
 
   async function verifySafeWord(input: string): Promise<boolean> {
-    // ADR-043 item 5 (concern 1): the SAFE button sends an internal token the
-    // text field can never produce. It is the explicit "I'm safe" affordance —
-    // not a word — so a coerced "type the word SAFE" can never reproduce it.
-    if (input === "__ui_safe__") return true;
     const currentJourney = store().journey as { id?: unknown; owner_id?: unknown; are_you_safe_word_hash?: unknown } | null;
     const journeyId = typeof currentJourney?.id === "string" ? currentJourney.id : "";
     // With an active journey the word is immutable for that journey's life. ONLY

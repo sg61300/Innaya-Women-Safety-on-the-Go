@@ -15,7 +15,7 @@ jest.mock("../location", () => ({ location: { start: jest.fn(), stop: jest.fn() 
 jest.mock("../camera", () => ({ camera: { start: jest.fn(), stop: jest.fn(), attach: jest.fn(), setPaused: jest.fn() } }));
 const mockSpeak = jest.fn();
 jest.mock("../siren", () => ({ siren: { speak: (...a: unknown[]) => mockSpeak(...a), start: jest.fn(), stop: jest.fn(), hold: jest.fn() } }));
-jest.mock("../secureWords", () => ({ secureWords: { get: async () => [] } }));
+jest.mock("../secureWords", () => ({ secureWords: { get: async () => [], getJourneySafeWord: async () => "campfire" } })); // per-journey cached word
 jest.mock("../feeds", () => ({ feeds: { attach: jest.fn(), detach: jest.fn() } }));
 jest.mock("../cancelFlow", () => ({ cancelFlow: { start: jest.fn(), startAmberHold: jest.fn(), dispose: jest.fn() } }));
 
@@ -54,7 +54,7 @@ test("answering the are-you-safe within 5 s → stays AMBER and arms the 5-min r
   await r.send({ type: "SCORE", score: 1, reasons: ["isolated_location"] });
   expect(state()).toBe("AMBER");
 
-  await r.resolveChallenge("__ui_safe__"); // CHALLENGE_PASSED → stays AMBER, START_RECONFIRM_TIMER (5 min)
+  await r.resolveChallenge("campfire"); // CHALLENGE_PASSED → stays AMBER, START_RECONFIRM_TIMER (5 min)
   expect(state()).toBe("AMBER");
   expect(useJourney.getState().challenge).toBeNull();
 

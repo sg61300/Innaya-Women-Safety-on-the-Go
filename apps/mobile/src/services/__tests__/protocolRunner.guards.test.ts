@@ -11,7 +11,7 @@ jest.mock("../../lib/events", () => ({ events: { log: jest.fn().mockResolvedValu
 jest.mock("../location", () => ({ location: { start: jest.fn(), stop: jest.fn() } }));
 jest.mock("../camera", () => ({ camera: { start: jest.fn(), stop: jest.fn(), attach: jest.fn(), setPaused: jest.fn() } }));
 jest.mock("../siren", () => ({ siren: { speak: jest.fn(), start: jest.fn(), stop: jest.fn() } }));
-jest.mock("../secureWords", () => ({ secureWords: { get: async () => [] } }));
+jest.mock("../secureWords", () => ({ secureWords: { get: async () => ["campfire"] } })); // no journey in these tests: the global history verifies
 const mockAttach = jest.fn(), mockDetach = jest.fn();
 jest.mock("../feeds", () => ({ feeds: { attach: () => mockAttach(), detach: () => mockDetach() } }));
 import { createRunner } from "../protocolRunner";
@@ -30,7 +30,7 @@ test("mockPause flow: request → modal kind mockPause; safe → CHALLENGE_PASSE
   await r.send({ type: "SENSOR_PAUSE_REQUEST", sensor: "cam" });
   expect(modal).toHaveBeenCalledWith(expect.objectContaining({ kind: "pause", speakerPrompt: false, typedOnly: true }));
   reply("SAFE", ["CAMERA_PAUSE", "HEIGHTENED_MODE", "NOTIFY_GUARDIANS_CAMERA_PAUSED"]);
-  await r.resolveChallenge("__ui_safe__");
+  await r.resolveChallenge("campfire");
   expect(mockPost).toHaveBeenLastCalledWith("/api/journey-state", { journeyId: "j1", event: { type: "CHALLENGE_PASSED", pauseSensor: "cam" } });
   expect(mockPause).toHaveBeenCalledTimes(1);
   jest.advanceTimersByTime(15 * 60_000);
@@ -56,7 +56,7 @@ test("away: secondary posts PLAN_CHANGE; stationary pass restarts the feed clock
   reply("SAFE", ["START_CHALLENGE_STATIONARY", "NOTIFY_GUARDIANS_STOPPED"]);
   await r.send({ type: "STATIONARY", tier: 2 });
   reply("SAFE", []);
-  await r.resolveChallenge("__ui_safe__");
+  await r.resolveChallenge("campfire");
   expect(onTier2Passed).toHaveBeenCalledTimes(1);
 });
 
@@ -68,7 +68,7 @@ test("local and server actions are deduplicated: one modal, one mockPause per ev
   await r.send({ type: "SENSOR_PAUSE_REQUEST", sensor: "cam" });
   expect(modal).toHaveBeenCalledTimes(1);
   reply("SAFE", ["CAMERA_PAUSE", "HEIGHTENED_MODE", "NOTIFY_GUARDIANS_CAMERA_PAUSED"]);
-  await r.resolveChallenge("__ui_safe__");
+  await r.resolveChallenge("campfire");
   expect(mockPause).toHaveBeenCalledTimes(1);
   expect(useJourney.getState().ctx.cameraPaused).toBe(true);
   // camera loss while paused is ignored; escalation to CRITICAL auto-resumes (ADR-038)
