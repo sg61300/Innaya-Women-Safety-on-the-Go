@@ -74,7 +74,10 @@ async function settleWithin(jobs: [string, Promise<unknown>][]): Promise<string[
 // not reached is retried, alone, and the status waits for them. Founder Q120: after a closed
 // request nothing ends the alarm automatically: guardians are told, the status stays, and only
 // her SOS or an admin ends it. Returns whether the alarm expired.
-export async function expireSilentAlarm(journeyId: string, lastSeenAt: number | null, now: number, deps: AlarmFanoutDeps = realFanoutDeps()): Promise<boolean> {
+// Task 51 (founder ledger 98): `opts.neverArchive` (PWA journeys) uses the same "alarm stays
+// on" mode: guardians are told once, the status is never set to `expired`. App journeys never
+// pass it and keep today's behaviour exactly.
+export async function expireSilentAlarm(journeyId: string, lastSeenAt: number | null, now: number, deps: AlarmFanoutDeps = realFanoutDeps(), opts: { neverArchive?: boolean } = {}): Promise<boolean> {
   const { db, sendPush, logEvent } = deps;
   const { data: j } = await db.from("journeys").select("owner_id, profiles(name)").eq("id", journeyId).single();
   if (!j) return false;
@@ -84,7 +87,7 @@ export async function expireSilentAlarm(journeyId: string, lastSeenAt: number | 
     await cancelPhoneStopped(journeyId, now);
     return false;
   }
-  const staysOn = req?.verdict === "distress" || req?.verdict === "keep" || req?.verdict === "reraise";
+  const staysOn = opts.neverArchive === true || req?.verdict === "distress" || req?.verdict === "keep" || req?.verdict === "reraise";
   const ownerId = (j as any).owner_id;
   const name = ((j as any)?.profiles?.name as string | undefined)?.split(" ")[0] ?? "She";
   const jobs: [string, Promise<unknown>][] = [];
